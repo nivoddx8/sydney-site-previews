@@ -379,3 +379,28 @@
     } catch (_) { /* keep default label */ }
   }
 })();
+
+/* Preview deterrence: right-click, drag-save, save/view-source/print/DevTools shortcuts, copy outside form fields. */
+(function () {
+  'use strict';
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) {
+    var t = e.target;
+    if (t && /^(IMG|CANVAS|SVG)$/i.test(t.tagName)) e.preventDefault();
+  });
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var mod = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (e.key === 'F12') block = true;
+    else if (mod && !e.shiftKey && !e.altKey && (k === 's' || k === 'u' || k === 'p')) block = true;
+    else if (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    else if (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); e.stopPropagation(); }
+  });
+  document.addEventListener('copy', function (e) {
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    e.preventDefault();
+  });
+})();

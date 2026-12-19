@@ -532,3 +532,8 @@ body.menu-open .nav .brand__mark { color: #f3c9d6; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .marquee__track { animation: none; }
 }
+
+/* Preview deterrence (no visual change) */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+img, canvas { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }

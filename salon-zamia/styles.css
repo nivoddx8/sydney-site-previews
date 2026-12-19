@@ -518,3 +518,8 @@ body.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) and (max-width: 720px) {
   .beats { grid-template-columns: 1fr; }
 }
+
+/* Preview deterrence (no visual change) */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+img, canvas { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }

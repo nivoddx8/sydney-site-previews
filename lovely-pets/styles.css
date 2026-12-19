@@ -526,3 +526,8 @@ a.info-card:hover { box-shadow: 0 26px 50px -26px rgba(60,40,25,.5); }
   .rating__bubbles i:nth-child(1) { width: 160px; height: 160px; left: -80px; top: auto; bottom: 30%; }
   .rating__bubbles i:nth-child(2) { width: 70px; height: 70px; right: 4%; top: 6%; }
 }
+
+/* Preview deterrence (no visual change) */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+img, canvas { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }

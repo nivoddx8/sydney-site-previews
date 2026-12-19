@@ -30,10 +30,11 @@
   var stageNum = $('[data-stage-num]');
   var stageTitle = $('[data-stage-title]');
   var stageText = $('[data-stage-text]');
+  var heroCopy = $('.hero-copy');
 
   var STAGES = [
     { num: '01', title: 'Bay Diagnostics', text: 'Every job starts on the bay floor — inspect, diagnose, then explain what your vehicle actually needs.' },
-    { num: '02', title: 'Isuzu & All-Makes Lift', text: 'Isuzu commercial trucks, cars, 4WDs and utes — serviced and repaired by the same family team.' },
+    { num: '02', title: 'Up on the Hoist', text: 'Cars, 4WDs, utes and Isuzu trucks go up on the hoist — and you are welcome underneath to see exactly what we find.' },
     { num: '03', title: 'Precision Sign-Off', text: 'Checked over before handover, so you drive out of Chicago Ave with confidence.' }
   ];
 
@@ -146,6 +147,9 @@
     var p = heroProgress();
     targetFrame = p * (FRAME_COUNT - 1);
     if (hudFill) hudFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    // Subtle parallax depth: copy drifts up, canvas eases in (transform only)
+    if (heroCopy) heroCopy.style.transform = 'translate3d(0,' + (-p * 28).toFixed(2) + 'px,0)';
+    if (canvas) canvas.style.transform = 'scale(' + (1 + p * 0.045).toFixed(4) + ')';
     setStage(p < 0.34 ? 0 : p < 0.67 ? 1 : 2);
     if (!rafId) rafId = requestAnimationFrame(tick);
   }
@@ -264,7 +268,7 @@
       a.addEventListener('click', function () { close(false); });
     });
     window.addEventListener('resize', function () {
-      if (!drawer.hidden && window.innerWidth > 1080) close(false);
+      if (!drawer.hidden && window.innerWidth > 1240) close(false);
     });
   }
 
@@ -533,16 +537,31 @@
           return el.getBoundingClientRect().top > vh * 0.92; // never hide what's already on screen
         });
         if (!items.length) return;
-        gsap.set(items, { opacity: 0, y: 28 });
+        var steps = items.filter(function (el) { return el.classList.contains('walk-step'); });
+        var plain = items.filter(function (el) { return steps.indexOf(el) === -1; });
+        gsap.set(plain, { opacity: 0, y: 28 });
+        // Walkaround steps: depth reveal — tilt up from below like a car rising on the hoist
+        gsap.set(steps, { opacity: 0, y: 40, rotationX: -14, transformPerspective: 900, transformOrigin: '50% 100%' });
         ST.batch(items, {
           start: 'top 90%',
           once: true,
           onEnter: function (batch) {
-            gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, overwrite: true });
+            gsap.to(batch, {
+              opacity: 1, y: 0, rotationX: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, overwrite: true,
+              clearProps: 'transform,transformPerspective'
+            });
           }
         });
+        // Hoist rail fills as the walkaround steps scroll past
+        var rail = $('[data-walk-steps]');
+        if (rail) {
+          gsap.fromTo(rail, { '--rail': 0 }, {
+            '--rail': 1, ease: 'none',
+            scrollTrigger: { trigger: rail, start: 'top 75%', end: 'bottom 55%', scrub: 0.4 }
+          });
+        }
         // Safety net: anything not yet revealed becomes visible if the tab is backgrounded/printed
-        var reveal = function () { gsap.set(items, { opacity: 1, y: 0 }); };
+        var reveal = function () { gsap.set(items, { opacity: 1, y: 0, rotationX: 0 }); };
         window.addEventListener('beforeprint', reveal);
         return function () {
           window.removeEventListener('beforeprint', reveal);
@@ -555,7 +574,35 @@
   }
 
   /* ======================================================================
-     7. Content protection (deterrence only — no watermark)
+     7. Subtle 3D tilt on cards — fine pointers only, never with reduced motion
+     ====================================================================== */
+  function initTilt() {
+    var fineMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var current = null;
+    var MAX = 4; // degrees
+
+    function reset(el) {
+      if (!el) return;
+      el.style.removeProperty('--rx');
+      el.style.removeProperty('--ry');
+    }
+    doc.addEventListener('pointermove', function (e) {
+      if (!fineMQ.matches || reduceMotionMQ.matches || e.pointerType !== 'mouse') return;
+      var el = e.target.closest ? e.target.closest('.tilt') : null;
+      if (el !== current) { reset(current); current = el; }
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      var x = clamp((e.clientX - r.left) / r.width, 0, 1) - 0.5;
+      var y = clamp((e.clientY - r.top) / r.height, 0, 1) - 0.5;
+      el.style.setProperty('--rx', (-y * MAX).toFixed(2) + 'deg');
+      el.style.setProperty('--ry', (x * MAX).toFixed(2) + 'deg');
+    }, { passive: true });
+    doc.addEventListener('pointerleave', function () { reset(current); current = null; });
+    window.addEventListener('blur', function () { reset(current); current = null; });
+  }
+
+  /* ======================================================================
+     8. Content protection (deterrence only — no watermark)
      ====================================================================== */
   function initProtection() {
     function isFormField(el) {
@@ -588,6 +635,7 @@
     initBooking();
     initStatus();
     initReveals();
+    initTilt();
     initProtection();
   }
 

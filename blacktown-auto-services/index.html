@@ -167,6 +167,27 @@
           <div class="hero-scrim" aria-hidden="true"></div>
         </div>
 
+        <!-- CAD blueprint + hoist telemetry overlay (decorative) -->
+        <div class="hero-cad-hud" aria-hidden="true">
+          <div class="cad-frame">
+            <div class="cad-grid"></div>
+            <svg class="cad-corner cad-corner-tl" viewBox="0 0 28 28" width="28" height="28" focusable="false"><path d="M1 27V1h26"/><path class="cad-tick" d="M1 9h5M9 1v5"/></svg>
+            <svg class="cad-corner cad-corner-tr" viewBox="0 0 28 28" width="28" height="28" focusable="false"><path d="M1 27V1h26"/><path class="cad-tick" d="M1 9h5M9 1v5"/></svg>
+            <svg class="cad-corner cad-corner-bl" viewBox="0 0 28 28" width="28" height="28" focusable="false"><path d="M1 27V1h26"/><path class="cad-tick" d="M1 9h5M9 1v5"/></svg>
+            <svg class="cad-corner cad-corner-br" viewBox="0 0 28 28" width="28" height="28" focusable="false"><path d="M1 27V1h26"/><path class="cad-tick" d="M1 9h5M9 1v5"/></svg>
+            <div class="cad-telemetry mono">
+              <p class="cad-row"><span class="cad-key">Hoist</span> <span class="cad-sep">·</span> <span class="cad-val"><span data-hoist>0.00</span><span class="cad-unit">m</span></span></p>
+              <p class="cad-row cad-status"><span class="cad-live"></span>Bay 02 · Live inspection</p>
+            </div>
+            <div class="cad-elev">
+              <span class="cad-elev-max mono">1.85</span>
+              <div class="cad-elev-rail"><div class="cad-elev-fill"></div><span class="cad-elev-mark"></span></div>
+              <span class="cad-elev-min mono">0.00</span>
+            </div>
+          </div>
+          <div class="cad-scan"></div>
+        </div>
+
         <div class="hero-content container">
           <div class="hero-copy">
             <p class="eyebrow mono"><span>Family-owned · <span class="nb">7 Chicago Ave, Blacktown</span></span></p>
@@ -181,26 +202,35 @@
               <a class="btn btn-outline btn-lg" href="tel:0296768500">Call (02) 9676 8500</a>
             </div>
           </div>
+        </div>
 
-          <aside class="hero-stage" aria-hidden="true">
-            <p class="stage-num mono" data-stage-num>01</p>
-            <p class="stage-title" data-stage-title>Bay Diagnostics</p>
-            <p class="stage-text" data-stage-text>Every job starts on the bay floor — inspect, diagnose, then explain what your vehicle actually needs.</p>
-          </aside>
+        <!-- Bottom-pinned 4-beat chapter pill (decorative; mirrors the scroll story) -->
+        <div class="hero-chapter" aria-hidden="true">
+          <div class="chapter-pill">
+            <span class="chapter-num mono" data-chapter-num>01</span>
+            <span class="chapter-body">
+              <span class="chapter-title mono" data-chapter-title>Bay Entry</span>
+              <span class="chapter-sub">
+                <span class="chapter-sub-long" data-chapter-sub>Drive in · Digital diagnostics &amp; bay floor check</span>
+                <span class="chapter-sub-short" data-chapter-sub-short>Drive in · Digital diagnostics</span>
+              </span>
+            </span>
+          </div>
         </div>
 
         <div class="hero-hud" aria-hidden="true">
           <div class="hud-track"><div class="hud-fill"></div></div>
           <ol class="hud-steps">
-            <li class="hud-step is-active" data-step="0"><span class="mono">01</span> <span class="hud-label"><span class="hud-long">Bay Diagnostics</span><span class="hud-short">Diagnose</span></span></li>
-            <li class="hud-step" data-step="1"><span class="mono">02</span> <span class="hud-label"><span class="hud-long">Up on the Hoist</span><span class="hud-short">On the Hoist</span></span></li>
-            <li class="hud-step" data-step="2"><span class="mono">03</span> <span class="hud-label"><span class="hud-long">Precision Sign-Off</span><span class="hud-short">Sign-Off</span></span></li>
+            <li class="hud-step is-active" data-step="0"><span class="mono">01</span> <span class="hud-label"><span class="hud-long">Bay Entry</span><span class="hud-short">Entry</span></span></li>
+            <li class="hud-step" data-step="1"><span class="mono">02</span> <span class="hud-label"><span class="hud-long">Hoist Lift</span><span class="hud-short">Lift</span></span></li>
+            <li class="hud-step" data-step="2"><span class="mono">03</span> <span class="hud-label"><span class="hud-long">Under-Body Walkaround</span><span class="hud-short">Under</span></span></li>
+            <li class="hud-step" data-step="3"><span class="mono">04</span> <span class="hud-label"><span class="hud-long">Precision Sign-Off</span><span class="hud-short">Sign-Off</span></span></li>
           </ol>
         </div>
 
         <p class="frame-pill mono" role="status" aria-live="polite" hidden>
           <span class="pill-dot" aria-hidden="true"></span>
-          <span>Loading 3D bay <span data-pill-pct>0%</span></span>
+          <span><span class="pill-label">Loading 3D bay </span><span data-pill-pct>0%</span></span>
         </p>
       </div>
     </section>

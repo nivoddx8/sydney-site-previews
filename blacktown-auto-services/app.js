@@ -11,6 +11,11 @@
   function $(sel, ctx) { return (ctx || doc).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  // MediaQueryList change listener with the legacy Safari < 14 fallback
+  function onMediaChange(mq, fn) {
+    if (mq.addEventListener) mq.addEventListener('change', fn);
+    else if (mq.addListener) mq.addListener(fn);
+  }
 
   /* ======================================================================
      1. Scroll-driven hero canvas
@@ -18,6 +23,10 @@
   var FRAME_COUNT = 40;
   var FRAME_PATH = 'assets/frames/frame_';
   var BATCH_SIZE = 4;
+  var FRAME_W = 1024, FRAME_H = 576;   // intrinsic size of every frame (16:9)
+  var LERP = 0.15;                       // rAF damping for frame scrubbing
+  var STUDIO_BG = '#0F141D';
+  var HOIST_MAX = 1.85;                  // metres, shown in the telemetry readout
 
   var hero = $('#hero');
   var sticky = $('.hero-sticky');
@@ -27,15 +36,25 @@
   var hudSteps = $$('.hud-step');
   var pill = $('.frame-pill');
   var pillPct = $('[data-pill-pct]');
-  var stageNum = $('[data-stage-num]');
-  var stageTitle = $('[data-stage-title]');
-  var stageText = $('[data-stage-text]');
   var heroCopy = $('.hero-copy');
+  var heroCtas = $('.hero-ctas');
+  var scrim = $('.hero-scrim');
+  var cadHud = $('.hero-cad-hud');
+  var cadScan = $('.cad-scan');
+  var hoistVal = $('[data-hoist]');
+  var chapter = $('.hero-chapter');
+  var chapterBody = $('.chapter-body');
+  var chapterNum = $('[data-chapter-num]');
+  var chapterTitle = $('[data-chapter-title]');
+  var chapterSub = $('[data-chapter-sub]');
+  var chapterSubShort = $('[data-chapter-sub-short]');
 
-  var STAGES = [
-    { num: '01', title: 'Bay Diagnostics', text: 'Every job starts on the bay floor — inspect, diagnose, then explain what your vehicle actually needs.' },
-    { num: '02', title: 'Up on the Hoist', text: 'Cars, 4WDs, utes and Isuzu trucks go up on the hoist — and you are welcome underneath to see exactly what we find.' },
-    { num: '03', title: 'Precision Sign-Off', text: 'Checked over before handover, so you drive out of Chicago Ave with confidence.' }
+  // Four scroll beats; `from` is the progress value where each one begins
+  var BEATS = [
+    { from: 0, num: '01', title: 'Bay Entry', sub: 'Drive in · Digital diagnostics & bay floor check', short: 'Drive in · Digital diagnostics' },
+    { from: 0.25, num: '02', title: 'Hoist Lift · 1.85m', sub: 'Full two-post lift for cars, 4WDs, utes & Isuzu trucks', short: 'Two-post lift · cars to Isuzu trucks' },
+    { from: 0.55, num: '03', title: 'Under-Body Walkaround', sub: 'Stand under your car with our mechanic — see every part', short: 'Stand under your car with us' },
+    { from: 0.82, num: '04', title: 'Precision Sign-Off', sub: 'Final torque & safety check before handover', short: 'Final torque & safety check' }
   ];
 
   var frames = new Array(FRAME_COUNT);
@@ -44,9 +63,22 @@
   var currentFrame = 0;
   var lastDrawn = -1;
   var rafId = 0;
-  var activeStage = 0;
-  var canvasW = 0, canvasH = 0;
+  var scrollDirty = false;
+  var activeBeat = 0;
+  var canvasW = 0, canvasH = 0, canvasDpr = 1;
   var heroEnabled = false;
+  var heroWired = false;
+  var copyShiftY = 0;        // current translateY of .hero-copy (px)
+  var chapterGuard = false;  // true when the chapter pill would sit on the CTAs at p = 0
+  var lastHoist = '';
+  // Stage geometry in CSS px, used to aim the inspection scanline at the vehicle
+  var stage = { portrait: false, bandTop: 0, bandBottom: 0 };
+
+  // Smoothstep: 0 at e0, 1 at e1, eased in between
+  function smooth(e0, e1, x) {
+    var t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
 
   function frameSrc(i) {
     var n = String(i + 1);
@@ -90,9 +122,95 @@
     if (cw !== canvasW || ch !== canvasH) {
       canvasW = canvas.width = cw;
       canvasH = canvas.height = ch;
+      canvasDpr = w ? cw / w : dpr;
+      updateStage();
       lastDrawn = -1;
       draw(true);
     }
+  }
+
+  /* Where the 16:9 frame lands on the canvas (device px).
+     Portrait: showcase scale inside a studio stage, centred at 46% height.
+     Landscape: full-bleed cover. */
+  function stageGeometry(iw, ih) {
+    var cw = canvasW, ch = canvasH, w, h;
+    if (cw / ch < 1) {
+      var fit = cw / iw;
+      // 18% past fit-width keeps the SUV and both hoist posts in frame; cap the height on squarish screens
+      var s = clamp(fit * 1.18, fit, (ch * 0.62) / ih);
+      w = iw * s; h = ih * s;
+      return { portrait: true, x: (cw - w) / 2, y: ch * 0.46 - h / 2, w: w, h: h };
+    }
+    var c = Math.max(cw / iw, ch / ih);
+    w = iw * c; h = ih * c;
+    return { portrait: false, x: (cw - w) / 2, y: (ch - h) / 2, w: w, h: h };
+  }
+
+  function updateStage() {
+    if (!canvasW || !canvasH) return;
+    var g = stageGeometry(FRAME_W, FRAME_H);
+    stage.portrait = g.portrait;
+    // the vehicle occupies roughly 14%–68% of the frame height across the sequence
+    stage.bandTop = (g.y + g.h * 0.14) / canvasDpr;
+    stage.bandBottom = (g.y + g.h * 0.68) / canvasDpr;
+  }
+
+  // Vertical fade from solid studio colour (at `from`) to clear (at `to`)
+  function featherEdge(from, to) {
+    var grad = ctx.createLinearGradient(0, from, 0, to);
+    grad.addColorStop(0, 'rgba(15, 20, 29, 1)');
+    grad.addColorStop(0.45, 'rgba(15, 20, 29, 0.55)');
+    grad.addColorStop(1, 'rgba(15, 20, 29, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, Math.min(from, to), canvasW, Math.abs(to - from));
+  }
+
+  // Portrait: the frame floats in a dark-slate studio with an overhead spotlight
+  function drawStudio(img, g) {
+    var cw = canvasW, ch = canvasH;
+    ctx.fillStyle = STUDIO_BG;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, g.x, g.y, g.w, g.h);
+
+    // feather top + bottom edges seamlessly into the stage (no letterbox bars)
+    var f = g.h * 0.24;
+    featherEdge(g.y - 1, g.y + f);
+    featherEdge(g.y + g.h + 1, g.y + g.h - f);
+
+    ctx.globalCompositeOperation = 'screen';
+    // soft overhead workshop spotlight
+    var sx = cw / 2, sy = g.y + g.h * 0.1;
+    var spot = ctx.createRadialGradient(sx, sy, 0, sx, sy, Math.max(cw, ch) * 0.7);
+    spot.addColorStop(0, 'rgba(255, 238, 210, 0.16)');
+    spot.addColorStop(0.4, 'rgba(140, 156, 182, 0.07)');
+    spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = spot;
+    ctx.fillRect(0, 0, cw, ch);
+    // warm floor bounce under the hoist
+    ctx.save();
+    ctx.translate(cw / 2, g.y + g.h * 0.92);
+    ctx.scale(1, 0.22);
+    var floor = ctx.createRadialGradient(0, 0, 0, 0, 0, cw * 0.7);
+    floor.addColorStop(0, 'rgba(255, 226, 180, 0.10)');
+    floor.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = floor;
+    ctx.fillRect(-cw, -cw, cw * 2, cw * 2);
+    ctx.restore();
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // Landscape: object-fit: cover plus a subtle warm studio rim-light lift
+  function drawCover(img, g) {
+    var cw = canvasW, ch = canvasH;
+    ctx.drawImage(img, g.x, g.y, g.w, g.h);
+    ctx.globalCompositeOperation = 'screen';
+    var rim = ctx.createRadialGradient(cw / 2, -ch * 0.1, 0, cw / 2, -ch * 0.1, ch * 1.1);
+    rim.addColorStop(0, 'rgba(255, 236, 208, 0.12)');
+    rim.addColorStop(0.55, 'rgba(255, 236, 208, 0.03)');
+    rim.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = rim;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.globalCompositeOperation = 'source-over';
   }
 
   // Nearest loaded frame to the requested index (frames stream in out of order)
@@ -105,22 +223,16 @@
     return -1;
   }
 
-  // object-fit: cover draw math
-  function drawCover(img) {
-    var iw = img.naturalWidth, ih = img.naturalHeight;
-    if (!iw || !ih || !canvasW || !canvasH) return;
-    var scale = Math.max(canvasW / iw, canvasH / ih);
-    var dw = iw * scale, dh = ih * scale;
-    var dx = (canvasW - dw) / 2, dy = (canvasH - dh) / 2;
-    ctx.drawImage(img, dx, dy, dw, dh);
-  }
-
   function draw(force) {
-    if (!ctx) return;
+    if (!ctx || !canvasW || !canvasH) return;
     var idx = nearestFrame(clamp(Math.round(currentFrame), 0, FRAME_COUNT - 1));
     if (idx < 0) return;
     if (!force && idx === lastDrawn) return;
-    drawCover(frames[idx]);
+    var img = frames[idx];
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    if (!iw || !ih) return;
+    var g = stageGeometry(iw, ih);
+    if (g.portrait) drawStudio(img, g); else drawCover(img, g);
     lastDrawn = idx;
   }
 
@@ -131,40 +243,106 @@
     return clamp(-rect.top / total, 0, 1);
   }
 
-  function setStage(i) {
-    if (i === activeStage) return;
-    activeStage = i;
+  function beatFor(p) {
+    for (var i = BEATS.length - 1; i > 0; i--) if (p >= BEATS[i].from) return i;
+    return 0;
+  }
+
+  function setBeat(i) {
+    if (i === activeBeat) return;
+    activeBeat = i;
     hudSteps.forEach(function (el, n) { el.classList.toggle('is-active', n <= i); });
-    if (stageNum) {
-      stageNum.textContent = STAGES[i].num;
-      stageTitle.textContent = STAGES[i].title;
-      stageText.textContent = STAGES[i].text;
+    var b = BEATS[i];
+    if (chapterNum) chapterNum.textContent = b.num;
+    if (chapterTitle) chapterTitle.textContent = b.title;
+    if (chapterSub) chapterSub.textContent = b.sub;
+    if (chapterSubShort) chapterSubShort.textContent = b.short;
+    if (chapterBody) {
+      chapterBody.classList.remove('is-swap');
+      void chapterBody.offsetWidth; // restart the swap animation
+      chapterBody.classList.add('is-swap');
     }
+  }
+
+  // Does the chapter pill overlap the CTAs at rest? (short viewports) Measured on resize.
+  function measureChapterGuard() {
+    if (!chapter || !heroCtas || !chapter.firstElementChild) return;
+    var ctaBottom = heroCtas.getBoundingClientRect().bottom - copyShiftY;
+    chapterGuard = ctaBottom + 12 > chapter.firstElementChild.getBoundingClientRect().top;
+  }
+
+  // All scroll-linked visuals for progress p (0..1)
+  function applyProgress(p) {
+    // 1. Choreographed clear-out: copy lifts + fades, scrim thins (p .04 -> .22)
+    var out = smooth(0.04, 0.22, p);
+    var copyOpacity = 1 - out;
+    copyShiftY = -(mobileMQ.matches ? 64 : 80) * out;
+    if (heroCopy) {
+      heroCopy.style.transform = 'translate3d(0,' + copyShiftY.toFixed(2) + 'px,0)';
+      heroCopy.style.opacity = copyOpacity.toFixed(3);
+      heroCopy.style.pointerEvents = copyOpacity < 0.05 ? 'none' : '';
+    }
+    if (scrim) scrim.style.opacity = (1 - 0.88 * out).toFixed(3);
+
+    // 2. Studio grading lifts with the first beat; landscape gets a subtle 1.00 -> 1.05 zoom
+    if (canvas) {
+      canvas.style.setProperty('--grade-b', (1.26 + 0.08 * smooth(0, 0.25, p)).toFixed(3));
+      canvas.style.transform = stage.portrait ? 'none' : 'scale(' + (1 + 0.05 * p).toFixed(4) + ')';
+    }
+
+    // 3. CAD HUD fades in as the copy clears (p .14 -> .28)
+    if (cadHud) {
+      cadHud.style.opacity = smooth(0.14, 0.28, p).toFixed(3);
+      cadHud.style.setProperty('--elev', p.toFixed(4));
+    }
+    var hoist = (HOIST_MAX * smooth(0.25, 0.55, p)).toFixed(2);
+    if (hoistVal && hoist !== lastHoist) { hoistVal.textContent = hoist; lastHoist = hoist; }
+    if (cadScan) {
+      // one gentle top-to-bottom pass over the vehicle during the walkaround (p .25 -> .85)
+      var t = clamp((p - 0.25) / 0.6, 0, 1);
+      var y = stage.bandTop + (stage.bandBottom - stage.bandTop) * (0.5 - 0.5 * Math.cos(t * Math.PI));
+      var glow = p > 0.25 && p < 0.85 ? Math.min(1, Math.sin(t * Math.PI) * 1.6) * 0.85 : 0;
+      cadScan.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+      cadScan.style.opacity = glow.toFixed(3);
+    }
+
+    // 4. Progress HUD + chapter pill
+    if (hudFill) hudFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    setBeat(beatFor(p));
+    if (chapter) chapter.style.opacity = chapterGuard ? out.toFixed(3) : '';
+  }
+
+  function requestTick() {
+    if (!rafId) rafId = requestAnimationFrame(tick);
   }
 
   function onScroll() {
     if (!heroEnabled) return;
-    var p = heroProgress();
-    targetFrame = p * (FRAME_COUNT - 1);
-    if (hudFill) hudFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    // Subtle parallax depth: copy drifts up, canvas eases in (transform only)
-    if (heroCopy) heroCopy.style.transform = 'translate3d(0,' + (-p * 28).toFixed(2) + 'px,0)';
-    if (canvas) canvas.style.transform = 'scale(' + (1 + p * 0.045).toFixed(4) + ')';
-    setStage(p < 0.34 ? 0 : p < 0.67 ? 1 : 2);
-    if (!rafId) rafId = requestAnimationFrame(tick);
+    scrollDirty = true;
+    requestTick();
   }
 
-  // Lerped rAF loop — eases the frame index toward the scroll target
+  // rAF loop: applies scroll visuals once per frame, lerps the frame index toward the target
   function tick() {
+    rafId = 0;
+    if (!heroEnabled) return;
+    if (scrollDirty) {
+      scrollDirty = false;
+      var p = heroProgress();
+      targetFrame = p * (FRAME_COUNT - 1);
+      applyProgress(p);
+    }
     var diff = targetFrame - currentFrame;
-    currentFrame += diff * 0.16;
+    currentFrame += diff * LERP;
     if (Math.abs(diff) < 0.02) currentFrame = targetFrame;
     draw(false);
-    if (currentFrame !== targetFrame) {
-      rafId = requestAnimationFrame(tick);
-    } else {
-      rafId = 0;
-    }
+    if (currentFrame !== targetFrame) requestTick();
+  }
+
+  function onResize() {
+    sizeCanvas();
+    measureChapterGuard();
+    onScroll();
   }
 
   function streamRemaining() {
@@ -185,37 +363,69 @@
     nextBatch();
   }
 
+  function enableHero() {
+    heroEnabled = true;
+    hero.classList.add('is-live');
+    sizeCanvas();
+    measureChapterGuard();
+    onScroll();
+  }
+
+  // Back to the static poster: clear every inline style the scroll choreography wrote
+  function disableHero() {
+    heroEnabled = false;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    hero.classList.remove('is-live');
+    [heroCopy, scrim, canvas, cadHud, cadScan, chapter, hudFill].forEach(function (el) {
+      if (el) el.removeAttribute('style');
+    });
+  }
+
   function initHero() {
-    if (!hero || !canvas || !ctx) return;
-    if (reduceMotionMQ.matches) return;
+    if (!hero || !sticky || !canvas || !ctx) return;
     var conn = navigator.connection;
     if (conn && conn.saveData) return; // keep the static poster for data savers
 
-    heroEnabled = true;
-    if (pill) pill.hidden = false;
-    updatePill();
-    sizeCanvas();
+    function wire() {
+      heroWired = true;
+      if (pill) pill.hidden = false;
+      updatePill();
 
-    // Frame 1 first, then the remaining 39 in small batches once the page has loaded
-    loadFrame(0).then(function (img) {
-      if (img) {
-        sizeCanvas();
-        draw(true);
-        canvas.classList.add('is-ready');
+      // Frame 1 first, then the remaining 39 in small batches once the page has loaded
+      loadFrame(0).then(function (img) {
+        if (img) {
+          sizeCanvas();
+          draw(true);
+          canvas.classList.add('is-ready');
+        }
+        onScroll();
+        var startStream = function () { setTimeout(streamRemaining, 120); };
+        if (doc.readyState === 'complete') startStream();
+        else window.addEventListener('load', startStream, { once: true });
+      });
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(onResize).observe(canvas);
+      } else {
+        window.addEventListener('resize', onResize);
       }
-      onScroll();
-      var startStream = function () { setTimeout(streamRemaining, 120); };
-      if (doc.readyState === 'complete') startStream();
-      else window.addEventListener('load', startStream, { once: true });
-    });
+      onMediaChange(mobileMQ, onResize);
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(function () { sizeCanvas(); onScroll(); }).observe(canvas);
-    } else {
-      window.addEventListener('resize', function () { sizeCanvas(); onScroll(); });
+      // Keyboard users tabbing into a faded CTA: bring the hero copy back into view
+      if (heroCopy) heroCopy.addEventListener('focusin', function () {
+        if (!heroEnabled || heroProgress() < 0.04) return;
+        window.scrollTo({ top: window.pageYOffset + hero.getBoundingClientRect().top });
+      });
+      enableHero();
     }
-    onScroll();
+
+    onMediaChange(reduceMotionMQ, function (e) {
+      if (e.matches) disableHero();
+      else if (heroWired) enableHero();
+      else wire();
+    });
+    if (!reduceMotionMQ.matches) wire();
   }
 
   /* ======================================================================

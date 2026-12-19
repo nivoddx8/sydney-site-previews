@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jackson &amp; Perram Smash Repairs — Panel, Paint &amp; Collision Repair · Camperdown, Sydney</title>
+  <meta name="description" content="Jackson & Perram Smash Repairs, 3 Layton St, Camperdown — Inner West Sydney auto body and car repair workshop rated 4.9 on Google. Accident repairs, panel and paint, colour-matched resprays and written insurance quotes. Call (02) 9557 4032.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preload" as="image" href="./hero-poster.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="Jackson &amp; Perram Smash Repairs — back to top">
+        <svg class="brand__mark" viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="41" height="41" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+          <path d="M7 1.5v4M14 1.5v2.5M22 1.5v4M30 1.5v2.5M37 1.5v4" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+          <text x="22" y="29" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="15" letter-spacing="-.5" fill="currentColor">J<tspan fill="#ff9d4a">&amp;</tspan>P</text>
+        </svg>
+        <span class="brand__word"><span>Jackson <span class="amp">&amp;</span> Perram</span><small>Smash Repairs · Camperdown</small></span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#workshop">Workshop</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="btn btn--amber nav__cta magnetic" href="tel:0295574032">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z" fill="currentColor"/></svg>
+        <span>(02) 9557 4032</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Mobile">
+        <a href="#workshop"><span>01</span>Workshop</a>
+        <a href="#services"><span>02</span>Services</a>
+        <a href="#process"><span>03</span>Process</a>
+        <a href="#reviews"><span>04</span>Reviews</a>
+        <a href="#visit"><span>05</span>Visit</a>
+      </nav>
+      <div class="mobile-menu__foot">
+        <a class="btn btn--amber btn--block" href="tel:0295574032">Call (02) 9557 4032</a>
+        <p class="mono">3 Layton St, Camperdown NSW 2050<br>Mon–Fri 7:00 am – 4:30 pm · Sat–Sun closed</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO (scroll-scrubbed) ================= -->
+    <section class="hero" id="top" aria-label="Jackson &amp; Perram Smash Repairs — introduction">
+      <div class="hero__sticky">
+        <img class="hero__poster" src="./hero-poster.webp" alt="" width="1280" height="720" fetchpriority="high">
+        <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="hero__grid" aria-hidden="true"></div>
+
+        <!-- technical HUD -->
+        <div class="hud" aria-hidden="true">
+          <span class="hud__corner hud__corner--tl"></span><span class="hud__corner hud__corner--tr"></span>
+          <span class="hud__corner hud__corner--bl"></span><span class="hud__corner hud__corner--br"></span>
+          <div class="hud__read hud__read--l">
+            <span>FRM <b id="hud-frame">001</b>/097</span>
+            <span>ORBIT <b id="hud-angle">000.0</b>°</span>
+          </div>
+          <div class="hud__read hud__read--r">
+            <span>3 LAYTON ST</span>
+            <span>CAMPERDOWN · NSW 2050</span>
+          </div>
+          <div class="hud__ruler"><i id="hero-progress"></i></div>
+        </div>
+
+        <div class="hero__loader" id="loader" role="status" aria-live="polite">
+          <span class="hero__loader-label">Calibrating</span>
+          <span class="hero__loader-bar"><i id="loader-bar"></i></span>
+          <span class="hero__loader-num" id="loader-num">0%</span>
+        </div>
+
+        <div class="chapters">
+          <div class="chapter chapter--1" data-in="-0.2" data-out="0.23">
+            <p class="tag"><span class="tag__idx">00</span>Smash repairs · Camperdown, Inner West Sydney</p>
+            <h1 class="chapter__title">Jackson <span class="amp">&amp;</span> Perram<span class="chapter__sub">Bodywork, measured to the millimetre.</span></h1>
+            <p class="chapter__lede">From minor bumper scuffs to full collision restoration — precision panel and paint work from a workshop on Layton Street, Camperdown.</p>
+            <div class="chapter__ctas">
+              <a class="btn btn--amber magnetic" href="tel:0295574032">Call (02) 9557 4032</a>
+              <a class="btn btn--ghost magnetic" href="#services">See services</a>
+            </div>
+          </div>
+
+          <div class="chapter chapter--2 chapter--right" data-in="0.26" data-out="0.49">
+            <p class="tag"><span class="tag__idx">01</span>Assess</p>
+            <h2 class="chapter__h">Straight answers before a single panel comes off.</h2>
+            <p class="chapter__p">Straightforward assessments, written insurance quotes and transparent communication — you know what’s being done, and why.</p>
+          </div>
+
+          <div class="chapter chapter--3" data-in="0.52" data-out="0.75">
+            <p class="tag"><span class="tag__idx">02</span>Align &amp; refinish</p>
+            <h2 class="chapter__h">Gaps true. Colour matched. Finish <em>clean</em>.</h2>
+            <p class="chapter__p">Meticulous panel alignment, colour-matched resprays and clean finishing before every handover.</p>
+          </div>
+
+          <div class="chapter chapter--4 chapter--right" data-in="0.78" data-out="1.3">
+            <p class="tag"><span class="tag__idx">03</span>Hand over</p>
+            <h2 class="chapter__h">Rated <span class="amber">4.9</span> by drivers across the Inner West.</h2>
+            <p class="chapter__p">14 Google reviews point to the same three things: precision workmanship, genuine advice and fair pricing.</p>
+            <div class="chapter__ctas">
+              <a class="btn btn--amber magnetic" href="tel:0295574032">Call the workshop</a>
+              <a class="btn btn--ghost magnetic" href="#visit">Hours &amp; location</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__hint" id="hero-hint" aria-hidden="true"><span>Scroll to orbit</span><i></i></div>
+      </div>
+    </section>
+
+    <!-- ================= WORKSHOP ================= -->
+    <section class="workshop" id="workshop" aria-labelledby="workshop-title">
+      <div class="wrap workshop__grid">
+        <div class="workshop__copy">
+          <p class="tag reveal"><span class="tag__idx">A</span>The workshop</p>
+          <h2 class="display reveal" id="workshop-title">An Inner West body shop that sweats the <em>last tenth</em>.</h2>
+          <p class="lead reveal">Jackson &amp; Perram is a smash repair workshop at 3 Layton St, Camperdown — rated 4.9 by drivers for precision workmanship, genuine advice and fair pricing.</p>
+          <p class="reveal">From a scuffed bumper to full collision restoration, the work is the same: panels aligned meticulously, resprays matched to your car’s colour, and a clean finish before the keys go back in your hand.</p>
+          <dl class="spec reveal">
+            <div><dt>Listed as</dt><dd>Auto body shop · Car repair shop</dd></div>
+            <div><dt>Address</dt><dd>3 Layton St, Camperdown NSW 2050</dd></div>
+            <div><dt>Doors open</dt><dd>7:00 am, Monday to Friday</dd></div>
+          </dl>
+        </div>
+        <figure class="workshop__media reveal">
+          <div class="workshop__frame tilt">
+            <img class="parallax" data-speed="0.08" src="./smash-hero.jpg" alt="Illustrative image: a bright workshop interior with a car body shell on a stand beneath skylights, tool cabinets along the wall" width="1280" height="720" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="mono"><span>FIG. 01</span> Illustrative workshop concept — real job photos added at launch.</figcaption>
+        </figure>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Accident repairs</span><b></b><span>Panel &amp; paint</span><b></b><span>Colour-matched resprays</span><b></b><span>Bumpers &amp; scratches</span><b></b><span>Insurance quotes</span><b></b><span>Camperdown NSW 2050</span><b></b>
+          <span>Accident repairs</span><b></b><span>Panel &amp; paint</span><b></b><span>Colour-matched resprays</span><b></b><span>Bumpers &amp; scratches</span><b></b><span>Insurance quotes</span><b></b><span>Camperdown NSW 2050</span><b></b>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STACKING SHOWCASE ================= -->
+    <section class="stack" aria-labelledby="stack-title">
+      <div class="wrap stack__head">
+        <p class="tag reveal"><span class="tag__idx">B</span>Standards</p>
+        <h2 class="display reveal" id="stack-title">Four things we check before you <em>check</em> anything.</h2>
+      </div>
+      <div class="wrap stack__cards">
+        <article class="card" style="--i:0">
+          <div class="card__media"><img src="./smash-detail.jpg" alt="Illustrative image: close-up of glossy dark grey bodywork with crisp light reflections running across a panel line" width="1152" height="864" loading="lazy" decoding="async"></div>
+          <div class="card__body">
+            <div class="card__meta mono"><span>01 / 04</span><span>Tolerance</span></div>
+            <h3>Panel alignment</h3>
+            <p>Shut lines and panel gaps brought back into line, so doors, bonnet and boot sit true again.</p>
+            <ul class="card__ticks mono" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+          </div>
+        </article>
+        <article class="card card--steel" style="--i:1">
+          <div class="card__media"><img src="./editorial.webp" alt="Illustrative image: macro of a glossy black wheel arch with an amber light reflection tracing its curve" width="1280" height="720" loading="lazy" decoding="async" style="object-position:40% 50%"></div>
+          <div class="card__body">
+            <div class="card__meta mono"><span>02 / 04</span><span>Colour</span></div>
+            <h3>Colour-matched resprays</h3>
+            <p>Paint matched to your car, so a repaired panel reads as one with the rest of the body from any angle.</p>
+            <ul class="card__ticks mono" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+          </div>
+        </article>
+        <article class="card" style="--i:2">
+          <div class="card__media"><img src="./frames/frame_0061.webp" alt="Illustrative image: a graphite sports car in profile in a dark studio, lit by amber floor strips" width="1280" height="720" loading="lazy" decoding="async" style="object-position:55% 60%"></div>
+          <div class="card__body">
+            <div class="card__meta mono"><span>03 / 04</span><span>Finish</span></div>
+            <h3>Clean finishing</h3>
+            <p>Finished and polished before handover — the repair should be the one thing you can’t find.</p>
+            <ul class="card__ticks mono" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+          </div>
+        </article>
+        <article class="card card--amber" style="--i:3">
+          <div class="card__media"><img src="./frames/frame_0085.webp" alt="Illustrative image: rear three-quarter view of a graphite sports car with glowing tail lights in a dark studio" width="1280" height="720" loading="lazy" decoding="async" style="object-position:50% 60%"></div>
+          <div class="card__body">
+            <div class="card__meta mono"><span>04 / 04</span><span>Communication</span></div>
+            <h3>Straight talk</h3>
+            <p>Genuine advice, written insurance quotes and clear updates. As one Google reviewer put it: “honest, helpful and professional.”</p>
+            <ul class="card__ticks mono" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES (sample) ================= -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="tag reveal"><span class="tag__idx">C</span>Services</p>
+            <h2 class="display reveal" id="services-title">Every kind of <em>damage</em>, one workshop.</h2>
+          </div>
+          <p class="note reveal"><span class="sample">Sample layout</span> Service list to be confirmed by Jackson &amp; Perram. Call to talk through your specific repair.</p>
+        </div>
+        <ol class="svc">
+          <li class="svc__item reveal tilt">
+            <span class="svc__no mono">S-01</span>
+            <h3>Accident repairs</h3>
+            <p>Collision damage assessed and repaired, from minor knocks to full restoration.</p>
+            <span class="svc__arrow" aria-hidden="true">↗</span>
+          </li>
+          <li class="svc__item reveal tilt">
+            <span class="svc__no mono">S-02</span>
+            <h3>Panel &amp; paint</h3>
+            <p>Dent repair, panel replacement and colour-matched resprays.</p>
+            <span class="svc__arrow" aria-hidden="true">↗</span>
+          </li>
+          <li class="svc__item reveal tilt">
+            <span class="svc__no mono">S-03</span>
+            <h3>Bumpers &amp; scratches</h3>
+            <p>Scuffed, cracked or scratched bumpers and paintwork brought back to clean.</p>
+            <span class="svc__arrow" aria-hidden="true">↗</span>
+          </li>
+          <li class="svc__item reveal tilt">
+            <span class="svc__no mono">S-04</span>
+            <h3>Finishing &amp; polish</h3>
+            <p>Clean finishing and polish so the repair blends into the rest of the car.</p>
+            <span class="svc__arrow" aria-hidden="true">↗</span>
+          </li>
+          <li class="svc__item reveal tilt">
+            <span class="svc__no mono">S-05</span>
+            <h3>Insurance quotes</h3>
+            <p>Written quotes for your insurer, with a straightforward assessment of the damage.</p>
+            <span class="svc__arrow" aria-hidden="true">↗</span>
+          </li>
+          <li class="svc__item reveal tilt">
+            <span class="svc__no mono">S-06</span>
+            <h3>Mechanical work</h3>
+            <p>Also listed as a car repair shop — ask about mechanical work when you call.</p>
+            <span class="svc__arrow" aria-hidden="true">↗</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= PARALLAX BAND ================= -->
+    <section class="band" aria-label="Precision finishing">
+      <div class="band__media" aria-hidden="true">
+        <img class="parallax" data-speed="0.18" src="./editorial.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+      </div>
+      <div class="band__scrim" aria-hidden="true"></div>
+      <div class="wrap band__inner">
+        <p class="tag reveal"><span class="tag__idx">D</span>Under the light</p>
+        <p class="band__quote reveal">The reflection should run <em>unbroken</em> — across the panel, past the repair, and out the other side.</p>
+        <div class="band__gauge reveal mono" aria-hidden="true">
+          <span>0.0</span><i></i><span>Panel gap</span><i></i><span>Flush</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS (sample) ================= -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="tag reveal"><span class="tag__idx">E</span>Process</p>
+            <h2 class="display reveal" id="process-title">Four steps from <em>dented</em> to done.</h2>
+          </div>
+          <p class="note reveal"><span class="sample">Sample layout</span> Four-step process to be confirmed by Jackson &amp; Perram.</p>
+        </div>
+        <div class="steps" id="steps">
+          <div class="steps__rail" aria-hidden="true"><i id="steps-fill"></i></div>
+          <ol class="steps__list">
+            <li class="step reveal">
+              <span class="step__no">01</span>
+              <h3>Get in touch</h3>
+              <p>Call <a href="tel:0295574032">(02) 9557 4032</a> or share details of the damage.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step__no">02</span>
+              <h3>Assessment</h3>
+              <p>Bring the car in for a straightforward assessment and a written quote.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step__no">03</span>
+              <h3>Repair</h3>
+              <p>Panel, paint and repair work carried out to spec.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step__no">04</span>
+              <h3>Pick up</h3>
+              <p>Collect your finished car.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap reviews__grid">
+        <div class="rating reveal">
+          <p class="tag"><span class="tag__idx">F</span>Google rating</p>
+          <h2 class="sr-only" id="reviews-title">Reviews</h2>
+          <div class="rating__dial" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <circle class="rating__track" cx="100" cy="100" r="86"/>
+              <circle class="rating__arc" id="rating-arc" cx="100" cy="100" r="86" pathLength="100"/>
+              <g class="rating__ticks"></g>
+            </svg>
+            <div class="rating__num"><span data-count="4.9" data-decimals="1">4.9</span><small>/ 5</small></div>
+          </div>
+          <p class="rating__line">Rated <strong>4.9 stars</strong> from <strong><span data-count="14">14</span> Google reviews</strong>.</p>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+        </div>
+        <div class="quotes">
+          <figure class="quote reveal tilt">
+            <blockquote><p>“Good workmanship, fair price and great to deal with.”</p></blockquote>
+            <figcaption class="mono">— Google Review</figcaption>
+          </figure>
+          <figure class="quote reveal tilt">
+            <blockquote><p>“Honest, helpful and professional. Will be back. Thanks”</p></blockquote>
+            <figcaption class="mono">— Google Review</figcaption>
+          </figure>
+          <figure class="quote quote--amber reveal tilt">
+            <blockquote><p>“The guys here were fab! Quick, honest &amp; genuine.”</p></blockquote>
+            <figcaption class="mono">— Google Review</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VISIT ================= -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit__grid">
+        <div>
+          <p class="tag reveal"><span class="tag__idx">G</span>Visit</p>
+          <h2 class="display reveal" id="visit-title">3 Layton St, <em>Camperdown</em>.</h2>
+          <p class="lead reveal">Inner West Sydney, NSW 2050. Doors open 7:00 am on weekdays — call ahead and bring the car in for an assessment.</p>
+          <div class="status reveal" id="open-status-wrap">
+            <span class="status__dot" aria-hidden="true"></span>
+            <span id="open-status">Mon–Fri 7:00 am – 4:30 pm</span>
+            <span class="status__clock mono" id="syd-clock" aria-hidden="true"></span>
+          </div>
+          <div class="visit__ctas reveal">
+            <a class="btn btn--amber magnetic" href="tel:0295574032">Call (02) 9557 4032</a>
+            <a class="btn btn--ghost magnetic" href="https://www.google.com/maps/search/?api=1&amp;query=Jackson+%26+Perram+Smash+Repairs+3+Layton+St+Camperdown+NSW+2050" target="_blank" rel="noopener">Open in Google Maps <span class="sr-only">(opens in a new tab)</span></a>
+          </div>
+        </div>
+        <div class="hours reveal">
+          <div class="hours__head mono"><span>Hours</span><span>AEST / AEDT</span></div>
+          <table>
+            <caption class="sr-only">Opening hours</caption>
+            <tbody>
+              <tr data-day="1"><th scope="row">Monday</th><td>7:00 am – 4:30 pm</td></tr>
+              <tr data-day="2"><th scope="row">Tuesday</th><td>7:00 am – 4:30 pm</td></tr>
+              <tr data-day="3"><th scope="row">Wednesday</th><td>7:00 am – 4:30 pm</td></tr>
+              <tr data-day="4"><th scope="row">Thursday</th><td>7:00 am – 4:30 pm</td></tr>
+              <tr data-day="5"><th scope="row">Friday</th><td>7:00 am – 4:30 pm</td></tr>
+              <tr data-day="6" class="is-closed"><th scope="row">Saturday</th><td>Closed</td></tr>
+              <tr data-day="0" class="is-closed"><th scope="row">Sunday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CLOSING CTA ================= -->
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="closing__bg" aria-hidden="true">
+        <img class="parallax" data-speed="0.12" src="./frames/frame_0097.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+      </div>
+      <div class="closing__scrim" aria-hidden="true"></div>
+      <div class="wrap closing__inner">
+        <p class="tag reveal"><span class="tag__idx">H</span>Talk to the workshop</p>
+        <h2 class="closing__title reveal" id="closing-title">Dinged, dented or <em>written off</em> in your head?</h2>
+        <p class="lead reveal">Ring the workshop for a straightforward assessment and a written insurance quote.</p>
+        <a class="closing__phone reveal magnetic" href="tel:0295574032"><span class="mono">Call</span>(02) 9557 4032</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <p class="footer__name">Jackson <span class="amp">&amp;</span> Perram</p>
+        <p class="mono">Smash Repairs · Camperdown</p>
+      </div>
+      <div>
+        <p class="footer__label mono">Workshop</p>
+        <p>3 Layton St<br>Camperdown NSW 2050</p>
+      </div>
+      <div>
+        <p class="footer__label mono">Contact</p>
+        <p><a href="tel:0295574032">(02) 9557 4032</a></p>
+      </div>
+      <div>
+        <p class="footer__label mono">Hours</p>
+        <p>Mon–Fri 7:00 am – 4:30 pm<br>Sat–Sun closed</p>
+      </div>
+    </div>
+    <div class="wrap footer__legal">
+      <p class="disclaimer">Private design concept preview. Hero 3D motion sequence and studio automotive visuals are AI-generated illustrative concepts (before/after photos of real workshop jobs would be added on launch). Service list and four-step process are sample layouts to be confirmed by Jackson &amp; Perram. Business details sourced from public listings (Google Maps, Birdeye, Chamber of Commerce).</p>
+      <p class="mono">© <span id="year">2026</span> Jackson &amp; Perram Smash Repairs · Concept preview</p>
+    </div>
+  </footer>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>

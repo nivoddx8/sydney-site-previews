@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lovely Pets Grooming Salon — Dog &amp; Cat Grooming · Penshurst NSW</title>
+  <meta name="description" content="Lovely Pets Grooming Salon is a dog and cat grooming salon and pet shop at 13 The Strand, Penshurst NSW. Bathing, clipping, nails, ears and de-shedding with gentle hands. Appointments by phone on 0449 686 810.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbf4ea">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preload" as="image" href="./hero-poster.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="nav__bar">
+      <a class="brand" href="#top" aria-label="Lovely Pets Grooming Salon — back to top">
+        <svg class="brand__mark" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" fill="#f6d9d2"/>
+          <circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <g fill="currentColor">
+            <ellipse cx="22" cy="27" rx="6.2" ry="5"/>
+            <ellipse cx="14.6" cy="20" rx="2.4" ry="3"/>
+            <ellipse cx="19.2" cy="15.4" rx="2.4" ry="3"/>
+            <ellipse cx="24.8" cy="15.4" rx="2.4" ry="3"/>
+            <ellipse cx="29.4" cy="20" rx="2.4" ry="3"/>
+          </g>
+          <circle cx="34" cy="10" r="3.2" fill="#fffaf3" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <span class="brand__word"><span>Lovely <em>Pets</em></span><small>Grooming Salon</small></span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#salon">Salon</a>
+        <a href="#care">Care</a>
+        <a href="#services">Services</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="btn btn--ink nav__cta magnetic" href="tel:0449686810">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" fill="currentColor"/></svg>
+        <span>0449 686 810</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Mobile">
+        <a href="#salon"><span>01</span>Salon</a>
+        <a href="#care"><span>02</span>Care</a>
+        <a href="#services"><span>03</span>Services</a>
+        <a href="#visit"><span>04</span>Visit</a>
+      </nav>
+      <div class="mobile-menu__foot">
+        <a class="btn btn--ink" href="tel:0449686810">Call 0449 686 810</a>
+        <p>13 The Strand, Penshurst NSW 2222<br>Appointments by phone · call to confirm hours</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO (scroll-scrubbed canvas) ================= -->
+    <section class="hero" id="top" aria-label="Lovely Pets Grooming Salon — introduction">
+      <div class="hero__sticky">
+        <div class="hero__media" aria-hidden="true">
+          <img class="hero__poster" src="./hero-poster.webp" alt="" width="1280" height="720" fetchpriority="high">
+          <canvas class="hero__canvas" id="hero-canvas"></canvas>
+          <div class="hero__scrim"></div>
+          <div class="hero__bubbles">
+            <i style="--x:8%;--y:72%;--s:46px;--k:.6"></i>
+            <i style="--x:86%;--y:22%;--s:30px;--k:1.1"></i>
+            <i style="--x:74%;--y:80%;--s:64px;--k:.4"></i>
+            <i style="--x:20%;--y:18%;--s:22px;--k:1.4"></i>
+            <i style="--x:93%;--y:60%;--s:18px;--k:1.7"></i>
+          </div>
+        </div>
+
+        <div class="hero__loader" id="loader" role="status" aria-live="polite">
+          <span class="hero__loader-label">Warming the water</span>
+          <span class="hero__loader-bar"><i id="loader-bar"></i></span>
+          <span class="hero__loader-num" id="loader-num">0%</span>
+        </div>
+
+        <div class="chapters">
+          <article class="chapter chapter--1" data-in="-0.2" data-out="0.245">
+            <p class="eyebrow">Grooming salon &amp; pet shop · Penshurst NSW</p>
+            <h1 class="chapter__title">Lovely <em>Pets</em></h1>
+            <p class="chapter__lede">Gentle hands for dogs and cats of every breed, coat and size.</p>
+            <div class="chapter__row">
+              <a class="btn btn--ink magnetic" href="tel:0449686810">Call 0449 686 810</a>
+              <span class="rating-chip"><span class="rating-chip__star" aria-hidden="true">★</span> <strong>4.4</strong> · 63 Google reviews</span>
+            </div>
+          </article>
+
+          <article class="chapter chapter--2" data-in="0.255" data-out="0.495">
+            <p class="eyebrow"><span class="num">01</span> Bath, brush &amp; bubbles</p>
+            <h2 class="chapter__title chapter__title--md">A warm bath,<br><em>never a rush.</em></h2>
+            <p class="chapter__lede">Bathing, drying and brushing with pet-safe products chosen for each animal’s skin and personality.</p>
+          </article>
+
+          <article class="chapter chapter--3" data-in="0.505" data-out="0.745">
+            <p class="eyebrow"><span class="num">02</span> Every coat, every size</p>
+            <h2 class="chapter__title chapter__title--md">Trims that suit<br><em>the breed.</em></h2>
+            <p class="chapter__lede">Breed-specific cuts and tidy trims, gentle first puppy grooms and calm, unhurried cat grooming.</p>
+          </article>
+
+          <article class="chapter chapter--4" data-in="0.755" data-out="1.2">
+            <p class="eyebrow"><span class="num">03</span> Fresh, fluffy, home</p>
+            <h2 class="chapter__title chapter__title--md">Book a groom<br><em>with a quick call.</em></h2>
+            <p class="chapter__lede">Appointments are arranged directly by phone — chat with the salon about your pet’s next visit.</p>
+            <div class="chapter__row">
+              <a class="btn btn--ink magnetic" href="tel:0449686810">Call 0449 686 810</a>
+              <a class="btn btn--ghost" href="#salon">Meet the salon</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="hero__hint" id="hero-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+        <div class="hero__progress" aria-hidden="true"><i id="hero-progress"></i></div>
+      </div>
+    </section>
+
+    <!-- ================= SALON / INTRO ================= -->
+    <section class="salon" id="salon" aria-labelledby="salon-title">
+      <div class="bubble-deco bubble-deco--a" data-speed="-0.12" aria-hidden="true"></div>
+      <div class="bubble-deco bubble-deco--b" data-speed="0.08" aria-hidden="true"></div>
+      <div class="wrap salon__grid">
+        <div class="salon__copy">
+          <p class="eyebrow reveal">A little salon on The Strand</p>
+          <h2 class="display reveal" id="salon-title">Clean, calm and <em>so very</em> fluffy.</h2>
+          <p class="lead reveal">Lovely Pets is a grooming salon and pet shop in Penshurst, caring for dogs and cats of every breed, coat and size with gentle hands.</p>
+          <p class="reveal">Bathing, clipping, nail trimming, ear cleaning and de-shedding — with pet-safe products chosen for each animal’s skin and personality, so every visit feels a little more like a spa day.</p>
+          <ul class="tags reveal" aria-label="At a glance">
+            <li>Dogs &amp; cats</li>
+            <li>Every breed &amp; size</li>
+            <li>Pet-safe products</li>
+            <li>Pet shop</li>
+          </ul>
+        </div>
+        <figure class="salon__media reveal">
+          <div class="arch tilt">
+            <img src="./editorial.webp" alt="Amber grooming bottles, folded sage towels and a wooden brush on a stone counter in a soft sage and cream spa setting" width="1280" height="720" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="salon__badge" data-speed="-0.06">
+            <span class="salon__badge-k">Pet-safe</span>
+            <span>products picked for skin &amp; coat</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= STACKING CARDS ================= -->
+    <section class="care" id="care" aria-labelledby="care-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal">The Lovely Pets way</p>
+          <h2 class="display reveal" id="care-title">Four gentle <em>promises.</em></h2>
+        </header>
+
+        <div class="stack">
+          <article class="card card--sage">
+            <div class="card__copy">
+              <span class="card__num">01</span>
+              <h3>Every breed, coat <em>&amp; size.</em></h3>
+              <p>From little lap dogs to big fluffy friends — breed-specific trims or a simple tidy-up, shaped around your dog’s coat and comfort.</p>
+              <ul class="card__list"><li>Breed-specific cuts</li><li>Tidy trims</li><li>Clipping &amp; styling</li></ul>
+            </div>
+            <div class="card__media"><img src="./pets-hero.jpg" alt="A fluffy white small dog sitting on a mint grooming table beside pastel towels and brushes" width="1280" height="720" loading="lazy" decoding="async"></div>
+          </article>
+
+          <article class="card card--blush">
+            <div class="card__copy">
+              <span class="card__num">02</span>
+              <h3>Calm, unhurried <em>cat grooming.</em></h3>
+              <p>Cats get a quieter, patient approach — brushing, de-matting and nail care at a pace that suits them.</p>
+              <ul class="card__list"><li>Cat grooming</li><li>Nails &amp; ears</li><li>De-shedding</li></ul>
+            </div>
+            <div class="card__media"><img src="./pets-detail.jpg" alt="A tabby cat sitting on a pale table beside grooming scissors and a slicker brush" width="1152" height="864" loading="lazy" decoding="async"></div>
+          </article>
+
+          <article class="card card--butter">
+            <div class="card__copy">
+              <span class="card__num">03</span>
+              <h3>Products chosen <em>for them.</em></h3>
+              <p>Pet-safe shampoos and conditioning coat treatments, picked for each animal’s skin and personality — not one bottle for everyone.</p>
+              <ul class="card__list"><li>Bath &amp; dry</li><li>Coat treatments</li><li>Pet-safe products</li></ul>
+            </div>
+            <div class="card__media"><img src="./editorial.webp" alt="Amber dropper bottles, a natural-bristle brush and folded towels on a stone counter" width="1280" height="720" loading="lazy" decoding="async"></div>
+          </article>
+
+          <article class="card card--ink">
+            <div class="card__copy">
+              <span class="card__num">04</span>
+              <h3>Gentle first <em>puppy grooms.</em></h3>
+              <p>A soft, positive introduction to the salon — so grooming becomes something your puppy looks forward to for life.</p>
+              <ul class="card__list"><li>Puppy grooms</li><li>Grooming salon</li><li>Pet shop</li></ul>
+            </div>
+            <div class="card__media"><img src="./frames/frame_0060.webp" alt="A freshly groomed apricot poodle sitting on a stone pedestal among floating bubbles" width="1280" height="720" loading="lazy" decoding="async"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal">Services</p>
+            <h2 class="display reveal" id="services-title">Everything for a <em>fresh</em> groom.</h2>
+          </div>
+          <p class="section-head__note reveal">Service list partly based on public directory descriptions — please call the salon to confirm what’s right for your pet.</p>
+        </header>
+
+        <ul class="svc-grid">
+          <li class="svc reveal tilt">
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4c5 6.5 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8.5 8-15Z"/><path d="M12.5 20a3.5 3.5 0 0 0 3.5 3.5"/></svg></span>
+            <h3>Bath &amp; Dry</h3>
+            <p>A warm wash, rinse and fluff-dry with products suited to the coat.</p>
+          </li>
+          <li class="svc reveal tilt">
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="8" cy="24" r="3.5"/><circle cx="16" cy="26" r="3.5"/><path d="M10.5 21.5 26 6M13.8 23.3 22 8"/></svg></span>
+            <h3>Clipping &amp; Styling</h3>
+            <p>Breed-specific cuts and tidy trims, shaped to suit your pet.</p>
+          </li>
+          <li class="svc reveal tilt">
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="21" rx="6" ry="5"/><circle cx="8.5" cy="13.5" r="2.4"/><circle cx="13" cy="8.5" r="2.4"/><circle cx="19" cy="8.5" r="2.4"/><circle cx="23.5" cy="13.5" r="2.4"/></svg></span>
+            <h3>Puppy Grooms</h3>
+            <p>Gentle first grooms that build confidence from day one.</p>
+          </li>
+          <li class="svc reveal tilt">
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="8" width="16" height="8" rx="3"/><path d="M8 16v5M11 16v5M14 16v5M17 16v5M21 12h6.5"/></svg></span>
+            <h3>De-Shedding</h3>
+            <p>Loosens and lifts undercoat to keep shedding under control.</p>
+          </li>
+          <li class="svc reveal tilt">
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 26V9l5 5h8l5-5v17a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2Z"/><circle cx="12.5" cy="19" r="1"/><circle cx="19.5" cy="19" r="1"/></svg></span>
+            <h3>Cat Grooming</h3>
+            <p>Calm, patient brushing and tidying at a cat-friendly pace.</p>
+          </li>
+          <li class="svc reveal tilt">
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4v6M16 22v6M4 16h6M22 16h6M8 8l3.5 3.5M20.5 20.5 24 24M24 8l-3.5 3.5M11.5 20.5 8 24"/></svg></span>
+            <h3>Nails &amp; Ears</h3>
+            <p>Nail trimming and gentle ear cleaning for comfort and hygiene.</p>
+          </li>
+          <li class="svc reveal tilt">
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M11 12h10v14a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2Z"/><path d="M13 12V8h6v4M14 4h4v4h-4z"/></svg></span>
+            <h3>Coat Treatments</h3>
+            <p>Conditioning treatments that leave coats soft and glossy.</p>
+          </li>
+          <li class="svc reveal tilt">
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 11h20l-1.5 15a2 2 0 0 1-2 1.8h-13a2 2 0 0 1-2-1.8Z"/><path d="M11 14V9a5 5 0 0 1 10 0v5"/></svg></span>
+            <h3>Pet Shop</h3>
+            <p>A grooming salon and pet shop — ask in store for what’s on the shelves.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PRICE GUIDE (placeholder) ================= -->
+    <section class="prices" id="prices" aria-labelledby="prices-title">
+      <div class="wrap prices__grid">
+        <div class="prices__intro">
+          <p class="eyebrow reveal">Price guide</p>
+          <h2 class="display reveal" id="prices-title">Every pet is <em>different.</em></h2>
+          <p class="reveal">Coat type, size and condition all shape a groom. No verified prices have been published by the salon, so this is a sample layout only — call for an accurate quote.</p>
+          <a class="btn btn--ink reveal magnetic" href="tel:0449686810">Call for a quote</a>
+        </div>
+        <div class="price-card reveal tilt">
+          <span class="price-card__badge">Sample layout · placeholder only</span>
+          <table>
+            <caption class="sr-only">Example price guide layout with placeholder prices</caption>
+            <thead><tr><th scope="col">Service</th><th scope="col">From</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bath &amp; dry <small>small · medium · large</small></th><td>$—</td></tr>
+              <tr><th scope="row">Full groom &amp; clip <small>breed-specific or tidy trim</small></th><td>$—</td></tr>
+              <tr><th scope="row">Puppy groom <small>first visits</small></th><td>$—</td></tr>
+              <tr><th scope="row">Cat groom</th><td>$—</td></tr>
+              <tr><th scope="row">De-shedding</th><td>$—</td></tr>
+              <tr><th scope="row">Nails &amp; ears</th><td>$—</td></tr>
+            </tbody>
+          </table>
+          <p class="price-card__foot">$— = placeholder. Call 0449 686 810 for an accurate quote.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RATING ================= -->
+    <section class="rating" id="reviews" aria-labelledby="rating-title">
+      <div class="rating__bubbles" aria-hidden="true">
+        <i data-speed="-0.18"></i><i data-speed="0.1"></i><i data-speed="-0.06"></i>
+      </div>
+      <div class="wrap rating__inner">
+        <p class="eyebrow eyebrow--light reveal">Loved locally</p>
+        <h2 class="sr-only" id="rating-title">Google rating</h2>
+        <div class="rating__score reveal" aria-label="Rated 4.4 out of 5 from 63 Google reviews">
+          <span class="rating__num" data-count="4.4" data-decimals="1" aria-hidden="true">4.4</span>
+          <div class="rating__meta" aria-hidden="true">
+            <span class="stars" style="--fill:88%"><span class="stars__bg">★★★★★</span><span class="stars__fg">★★★★★</span></span>
+            <span class="rating__count">from <strong data-count="63" data-decimals="0">63</strong> Google reviews</span>
+          </div>
+        </div>
+        <p class="rating__note reveal">Rating and review count as shown on Google at the time of this preview.</p>
+        <a class="btn btn--cream reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Lovely+Pets+Grooming+Salon+13+The+Strand+Penshurst+NSW" target="_blank" rel="noopener">Read reviews on Google <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <!-- ================= VISIT ================= -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit__grid">
+        <div class="visit__copy">
+          <p class="eyebrow reveal">Visit &amp; book</p>
+          <h2 class="display reveal" id="visit-title">Find us on <em>The Strand.</em></h2>
+          <p class="lead reveal">Appointments are arranged directly by phone — there’s no online booking. Give the salon a call to find a time that suits you and your pet.</p>
+          <div class="status reveal" id="status">
+            <span class="status__dot" aria-hidden="true"></span>
+            <span class="status__text"><strong>Call to confirm today’s hours</strong><span id="sydney-clock">Penshurst · Sydney time</span></span>
+          </div>
+        </div>
+        <div class="visit__cards">
+          <a class="info-card reveal tilt" href="https://www.google.com/maps/search/?api=1&amp;query=13+The+Strand+Penshurst+NSW+2222" target="_blank" rel="noopener">
+            <span class="info-card__k">Address</span>
+            <span class="info-card__v">13 The Strand<br>Penshurst NSW 2222</span>
+            <span class="info-card__go">Get directions <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="info-card info-card--sage reveal tilt" href="tel:0449686810">
+            <span class="info-card__k">Phone</span>
+            <span class="info-card__v">0449 686 810</span>
+            <span class="info-card__go">Tap to call <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="info-card info-card--blush reveal">
+            <span class="info-card__k">Hours</span>
+            <span class="info-card__v info-card__v--sm">Please call to confirm</span>
+            <span class="info-card__note">Public listings disagree on opening hours, so we haven’t shown them here.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CLOSING ================= -->
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="closing__card">
+        <div class="closing__bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="eyebrow reveal">Ready when you are</p>
+        <h2 class="closing__title reveal" id="closing-title">Time for a <em>fresh&nbsp;groom?</em></h2>
+        <p class="reveal">Dogs and cats of every breed, coat and size — welcomed with gentle hands.</p>
+        <a class="btn btn--ink btn--lg reveal magnetic" href="tel:0449686810">Call 0449 686 810</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__brand">Lovely <em>Pets</em></p>
+        <p>Grooming salon &amp; pet shop<br>13 The Strand, Penshurst NSW 2222<br><a href="tel:0449686810">0449 686 810</a></p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#salon">Salon</a>
+        <a href="#care">Care</a>
+        <a href="#services">Services</a>
+        <a href="#prices">Price guide</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <p class="footer__note">Private design concept preview. Hero 3D motion sequence and editorial photography are AI-generated illustrative visuals. Example price guide is placeholder only — no verified prices have been published by the salon, and opening hours are omitted because public listings disagree. Business details sourced from public listings (Google Maps, dlook).</p>
+      <p class="footer__copy">© <span id="year">2026</span> Lovely Pets Grooming Salon · Concept preview</p>
+    </div>
+  </footer>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>

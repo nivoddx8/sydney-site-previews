@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Antiko Ristorante Pizzeria | Woodfired Pizza, Balkan Grill & Live Music | Beverly Hills NSW</title>
+<meta name="description" content="Antiko Ristorante Pizzeria in Beverly Hills NSW: artisan woodfired pizza, Balkan and Mediterranean charcoal grill, and free-entry live music Friday and Saturday from 8 PM until 3 AM.">
+<meta name="theme-color" content="#110E0C">
+<link rel="preload" as="image" href="./frames/frame_0001.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Restaurant", "MusicVenue"],
+  "name": "Antiko Ristorante Pizzeria",
+  "description": "Woodfired pizzeria, Balkan and Mediterranean kitchen and charcoal grill, with free-entry live music on Friday and Saturday nights from 8 PM.",
+  "servesCuisine": ["Pizza", "Italian", "Balkan", "Mediterranean"],
+  "telephone": "+61431747835",
+  "image": "./images/hero-still.webp",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "415B King Georges Rd",
+    "addressLocality": "Beverly Hills",
+    "addressRegion": "NSW",
+    "postalCode": "2209",
+    "addressCountry": "AU"
+  },
+  "sameAs": ["https://www.instagram.com/antikobvh/"],
+  "acceptsReservations": "True",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.7",
+    "bestRating": "5",
+    "reviewCount": "15"
+  },
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Thursday", "opens": "18:00", "closes": "00:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Friday", "opens": "18:00", "closes": "03:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Saturday", "opens": "18:00", "closes": "03:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Sunday", "opens": "18:00", "closes": "00:00"}
+  ]
+}
+</script>
+
+<style>
+:root{
+  --terra:#C85532;
+  --terra-deep:#A9431F;
+  --olive:#1E261A;
+  --olive-2:#2A3424;
+  --obsidian:#110E0C;
+  --gold:#E5B567;
+  --cream:#F3ECE1;
+  --ink:#1A1512;
+  --muted:#CFC4B4;
+  --f-serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --f-display:"Space Grotesk", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --nav-h:68px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  margin:0;background:var(--obsidian);color:var(--cream);
+  font-family:var(--f-body);font-size:1rem;line-height:1.6;
+  overflow-x:clip;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  -webkit-font-smoothing:antialiased;
+}
+img,canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;display:block;max-width:100%}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+button,a{-webkit-touch-callout:default}
+a{color:inherit}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--gold);color:var(--obsidian);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+main,section,header,footer{overflow-x:clip}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:50px;padding:0 22px;border-radius:999px;
+  font-family:var(--f-display);font-weight:700;font-size:.98rem;letter-spacing:.02em;
+  text-decoration:none;cursor:pointer;border:2px solid transparent;
+  transition:transform .25s var(--ease),background-color .25s,color .25s,border-color .25s,box-shadow .25s;
+  white-space:nowrap;
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--terra-deep);color:#FFF7EE;box-shadow:0 10px 30px -12px rgba(200,85,50,.8)}
+.btn-primary:hover{background:var(--terra);transform:translateY(-2px)}
+.btn-ghost{background:rgba(17,14,12,.35);color:var(--cream);border-color:rgba(229,181,103,.75)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--obsidian)}
+.btn-gold:hover{background:#F0C77E;transform:translateY(-2px)}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:60;height:var(--nav-h);
+  display:flex;align-items:center;
+  background:linear-gradient(180deg,rgba(17,14,12,.82),rgba(17,14,12,.45));
+  -webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
+  border-bottom:1px solid rgba(229,181,103,.14);
+}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#E9784F,var(--terra-deep) 70%);
+  font-family:var(--f-serif);font-weight:800;font-style:italic;color:#FFF3E4;font-size:1.25rem;
+  box-shadow:0 0 0 2px rgba(229,181,103,.4),0 0 24px -4px rgba(200,85,50,.8);
+}
+.brand-name{font-family:var(--f-serif);font-weight:600;font-size:1.2rem;letter-spacing:.01em;line-height:1.05}
+.brand-name small{display:block;font-family:var(--f-display);font-weight:600;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0}
+.nav-links a{font-family:var(--f-display);font-weight:500;font-size:.9rem;text-decoration:none;color:var(--muted);letter-spacing:.03em;padding:8px 2px}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.live-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;
+  font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.04em;
+  color:var(--gold);border:1px solid rgba(229,181,103,.45);background:rgba(30,38,26,.6);white-space:nowrap;
+}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#FF7A4D;box-shadow:0 0 0 0 rgba(255,122,77,.7);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,77,.6)}70%{box-shadow:0 0 0 9px rgba(255,122,77,0)}100%{box-shadow:0 0 0 0 rgba(255,122,77,0)}}
+.nav .btn{min-height:44px;padding:0 18px;font-size:.9rem}
+@media (max-width:1080px){.nav-links{display:none}}
+@media (max-width:720px){.live-badge{display:none}.brand-name{font-size:1.05rem}}
+@media (max-width:360px){.brand-name small{display:none}.nav .btn{padding:0 14px}}
+
+/* ---------- Hero scroll stage ---------- */
+.hero-track{position:relative;height:320vh;height:320svh;background:var(--obsidian)}
+@media (max-width:900px){.hero-track{height:260vh;height:260svh}}
+.hero-sticky{position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:clip;background:#140F0C}
+#stage{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{
+  position:absolute;left:0;bottom:0;z-index:3;
+  width:min(680px,100%);
+  padding:0 clamp(20px,4vw,64px) clamp(104px,15vh,150px);
+  will-change:transform,opacity;
+}
+.hero-scrim{
+  position:absolute;z-index:2;left:0;bottom:0;pointer-events:none;
+  width:min(1040px,100%);height:min(88svh,820px);
+  background:radial-gradient(110% 100% at 0% 100%,rgba(17,14,12,.95) 0%,rgba(17,14,12,.86) 42%,rgba(17,14,12,.5) 64%,rgba(17,14,12,0) 84%);
+  will-change:opacity;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+}
+.eyebrow .bar{width:28px;height:2px;background:var(--terra)}
+.hero-name{font-family:var(--f-serif);font-style:italic;font-weight:600;font-size:clamp(1.15rem,2.2vw,1.5rem);color:#F6D9A6;margin:14px 0 6px}
+.hero h1{
+  font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(2.1rem,6.2vw,4.9rem);line-height:.94;letter-spacing:-.01em;margin:0 0 16px;
+  text-shadow:0 4px 30px rgba(0,0,0,.55);
+}
+.hero h1 em{font-family:var(--f-serif);font-style:italic;font-weight:600;text-transform:none;color:#EE8A63;letter-spacing:0}
+.hero-sub{font-size:clamp(.98rem,1.4vw,1.1rem);color:#EDE3D4;max-width:34em;margin:0 0 18px;text-shadow:0 1px 12px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
+.proof{text-shadow:0 1px 10px rgba(0,0,0,.8)}
+section[id],footer[id]{scroll-margin-top:var(--nav-h)}
+.proof{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 22px;font-family:var(--f-display);font-weight:600;font-size:.9rem}
+.stars{color:var(--gold);letter-spacing:2px}
+.proof .sep{width:4px;height:4px;border-radius:50%;background:var(--terra)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+
+.chapters{
+  position:absolute;z-index:4;left:50%;transform:translateX(-50%);
+  bottom:max(22px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;
+}
+.pill{
+  position:relative;height:44px;min-width:232px;padding:0 18px 0 8px;border-radius:999px;
+  display:flex;align-items:center;gap:10px;
+  background:rgba(30,38,26,.55);border:1px solid rgba(243,236,225,.22);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.6);
+}
+.pill-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--terra-deep);color:#FFF3E4;font-family:var(--f-display);font-weight:700;font-size:.78rem}
+.pill-label{font-family:var(--f-display);font-weight:600;font-size:.9rem;letter-spacing:.03em;white-space:nowrap;transition:opacity .3s}
+.ticks{display:flex;gap:6px}
+.ticks i{width:22px;height:3px;border-radius:3px;background:rgba(243,236,225,.3);transition:background .3s,width .3s}
+.ticks i.on{background:var(--gold);width:34px}
+.scroll-hint{position:absolute;z-index:3;right:clamp(20px,4vw,64px);bottom:30px;font-family:var(--f-display);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;display:flex;align-items:center;gap:10px}
+.scroll-hint::after{content:"";width:1px;height:46px;background:linear-gradient(var(--gold),transparent)}
+@media (max-width:900px){
+  .hero-copy{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  .scroll-hint{display:none}
+  .hero-scrim{width:100%;height:80svh;background:linear-gradient(0deg,rgba(17,14,12,.92) 0%,rgba(17,14,12,.78) 42%,rgba(17,14,12,.3) 72%,rgba(17,14,12,0) 100%)}
+}
+@media (max-width:380px){
+  .hero h1{font-size:1.95rem}
+  .hero-sub{font-size:.95rem;margin-bottom:12px}
+  .btn{padding:0 18px;font-size:.92rem}
+  .pill{min-width:0}
+}
+@media (max-height:640px) and (max-width:900px){.hero-sub{display:none}}
+
+/* ---------- Gig-poster strip ---------- */
+.poster{background:var(--terra-deep);color:#FFF7EE;position:relative}
+.ticker{background:var(--obsidian);color:var(--gold);border-block:2px solid var(--gold);overflow:clip;white-space:nowrap}
+.ticker-inner{display:inline-flex;gap:38px;padding:12px 0;font-family:var(--f-display);font-weight:700;font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;animation:tick 38s linear infinite}
+.ticker-inner span::after{content:"✦";margin-left:38px;color:var(--terra)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.poster-head{padding:64px 0 26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px}
+.poster-head h2{font-family:var(--f-display);font-weight:700;text-transform:uppercase;font-size:clamp(2rem,6vw,4.6rem);line-height:.9;margin:0;letter-spacing:-.01em}
+.poster-head h2 em{font-family:var(--f-serif);font-style:italic;font-weight:600;text-transform:none;color:#FFE3B5}
+.poster-head p{max-width:30em;margin:0;color:#FFEBDD;font-size:1rem}
+.gigs{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid #FFF7EE;margin-bottom:64px}
+.gig{padding:26px 22px 30px;border-right:2px dashed rgba(255,247,238,.45);display:flex;flex-direction:column;gap:6px;position:relative}
+.gig:last-child{border-right:0}
+.gig-day{font-family:var(--f-display);font-weight:700;font-size:clamp(3rem,6vw,5.2rem);line-height:.85;letter-spacing:-.03em}
+.gig-title{font-family:var(--f-serif);font-style:italic;font-weight:600;font-size:1.45rem;color:#FFE3B5;margin-top:6px}
+.gig-time{font-family:var(--f-display);font-weight:700;font-size:1.1rem;letter-spacing:.04em}
+.gig-tag{align-self:flex-start;margin-top:8px;font-family:var(--f-display);font-weight:700;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:4px;background:var(--obsidian);color:var(--gold)}
+.gig.live{background:rgba(17,14,12,.22)}
+.gig.live .gig-tag{background:var(--gold);color:var(--obsidian)}
+.closed-note{font-family:var(--f-display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:#FFEBDD;padding:0 0 40px}
+@media (max-width:900px){
+  .gigs{grid-template-columns:1fr 1fr}
+  .gig:nth-child(2){border-right:0}
+  .gig:nth-child(-n+2){border-bottom:2px dashed rgba(255,247,238,.45)}
+}
+@media (max-width:480px){
+  .gigs{grid-template-columns:1fr}
+  .gig{border-right:0;border-bottom:2px dashed rgba(255,247,238,.45);display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}
+  .gig:last-child{border-bottom:0}
+  .gig-day{grid-row:span 3;font-size:3.2rem}
+  .gig-title,.gig-time,.gig-tag{grid-column:2;margin-top:0}
+}
+
+/* ---------- Kitchen showcase ---------- */
+.kitchen{padding:96px 0;background:var(--obsidian)}
+.sec-head{max-width:760px;margin-bottom:44px}
+.sec-head h2{font-family:var(--f-serif);font-weight:600;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.04;margin:12px 0 14px;letter-spacing:-.01em}
+.sec-head h2 em{color:var(--gold);font-style:italic}
+.sec-head p{color:var(--muted);margin:0;font-size:1.05rem}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.plate{border-radius:22px;overflow:clip;display:flex;flex-direction:column}
+.plate figure{margin:0;aspect-ratio:4/3;overflow:clip;position:relative}
+.plate figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.plate:hover figure img{transform:scale(1.04)}
+.plate-body{padding:30px clamp(22px,3vw,40px) 36px}
+.plate h3{font-family:var(--f-serif);font-weight:600;font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.1;margin:8px 0 12px}
+.plate .lbl{font-family:var(--f-display);font-weight:700;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+.plate ul{list-style:none;padding:0;margin:20px 0 0}
+.plate li{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid}
+.plate li b{font-family:var(--f-display);font-weight:700;min-width:2.2em}
+.parchment{background:var(--cream);color:var(--ink)}
+.parchment .lbl{color:#9A3A1A}
+.parchment li{border-color:rgba(26,21,18,.16)}
+.parchment li b{color:#9A3A1A}
+.parchment p{color:#3B322B}
+.olive{background:var(--olive);color:var(--cream);border:1px solid rgba(229,181,103,.18)}
+.olive .lbl{color:var(--gold)}
+.olive li{border-color:rgba(243,236,225,.14)}
+.olive li b{color:var(--gold)}
+.olive p{color:#D8CEBF}
+.plate .btn{margin-top:22px}
+@media (max-width:860px){.kgrid{grid-template-columns:1fr}}
+
+/* ---------- Stacking nights ---------- */
+.nights{padding:96px 0 120px;background:linear-gradient(180deg,var(--obsidian),var(--olive) 30%,var(--olive) 80%,var(--obsidian))}
+.stack{display:flex;flex-direction:column;gap:28px;perspective:1400px}
+.ncard{position:sticky;top:calc(96px + var(--i) * 22px)}
+.ncard-inner{
+  display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;
+  min-height:300px;padding:clamp(26px,4vw,52px);border-radius:26px;
+  border:1px solid rgba(229,181,103,.25);
+  box-shadow:0 -18px 50px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);
+  transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s;
+  position:relative;overflow:clip;
+}
+.ncard-inner::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 100% 0%,rgba(229,181,103,.16),transparent 60%);pointer-events:none}
+.ncard:nth-child(1) .ncard-inner{background:#2A1A12}
+.ncard:nth-child(2) .ncard-inner{background:#25301F}
+.ncard:nth-child(3) .ncard-inner{background:#3A1D13}
+.ncard:nth-child(4) .ncard-inner{background:#1A1714}
+.n-num{font-family:var(--f-display);font-weight:700;font-size:clamp(3.6rem,8vw,6.4rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.ncard h3{font-family:var(--f-serif);font-weight:600;font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.08;margin:6px 0 10px}
+.ncard p{margin:0;color:#DCD2C3;max-width:36em}
+.n-tag{font-family:var(--f-display);font-weight:700;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.n-icon{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(229,181,103,.4);color:var(--gold)}
+.n-icon svg{width:38px;height:38px}
+@media (hover:hover) and (min-width:901px){
+  .ncard-inner:hover{box-shadow:0 30px 60px -24px rgba(0,0,0,.8),0 0 0 1px rgba(229,181,103,.5)}
+}
+@media (max-width:900px){
+  .ncard{position:relative;top:auto}
+  .ncard-inner{grid-template-columns:1fr;gap:14px;min-height:0}
+  .n-icon{display:none}
+}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- RSVP builder ---------- */
+.rsvp{padding:100px 0;background:var(--obsidian)}
+.rsvp-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.rsvp-grid>*,.fields>*{min-width:0}
+.builder{background:var(--olive);border:1px solid rgba(229,181,103,.2);border-radius:24px;padding:clamp(22px,3.5vw,40px)}
+fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}
+legend,.flabel{font-family:var(--f-display);font-weight:700;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{
+  display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;cursor:pointer;
+  border:1.5px solid rgba(243,236,225,.3);font-family:var(--f-display);font-weight:600;font-size:.95rem;
+  transition:background .2s,border-color .2s,color .2s;
+  text-align:center;line-height:1.25;padding-block:8px;
+}
+.chip span small{font-weight:500;font-size:.75rem;margin-left:8px;color:var(--gold)}
+.chip input:checked + span{background:var(--cream);color:var(--obsidian);border-color:var(--cream)}
+.chip input:checked + span small{color:#9A3A1A}
+.chip input:focus-visible + span{outline:2px solid var(--gold);outline-offset:3px}
+.chip span:hover{border-color:var(--gold)}
+.size-row{display:flex;align-items:center;gap:14px}
+.size-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(243,236,225,.35);background:transparent;color:var(--cream);font-size:1.4rem;cursor:pointer;display:grid;place-items:center;flex:none}
+.size-btn:hover{border-color:var(--gold);color:var(--gold)}
+.size-out{font-family:var(--f-display);font-weight:700;font-size:2rem;min-width:3.2ch;text-align:center}
+input[type=range]{flex:1;min-width:0;accent-color:var(--terra);height:48px;cursor:pointer}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.field label{display:block;font-family:var(--f-display);font-weight:600;font-size:.85rem;margin-bottom:6px;color:var(--muted)}
+.field input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(243,236,225,.28);background:rgba(17,14,12,.45);color:var(--cream);font:inherit;color-scheme:dark}
+.field input:focus-visible{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:1px}
+@media (max-width:520px){.fields{grid-template-columns:1fr}}
+
+.ticket{
+  position:sticky;top:96px;background:var(--cream);color:var(--ink);border-radius:24px;padding:30px clamp(22px,3vw,34px);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.8);
+}
+.ticket::before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:10px;background:radial-gradient(circle at 8px -2px,var(--obsidian) 7px,transparent 8px) 0 0/22px 10px repeat-x}
+.ticket .lbl{font-family:var(--f-display);font-weight:700;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#9A3A1A}
+.ticket h3{font-family:var(--f-serif);font-weight:600;font-size:1.8rem;line-height:1.1;margin:8px 0 16px}
+.ticket dl{margin:0 0 18px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;border-top:1.5px dashed rgba(26,21,18,.3);padding-top:16px}
+.ticket dt{font-family:var(--f-display);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#5A4A3E}
+.ticket dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.ticket .note{font-size:.92rem;color:#4A3D33;margin:0 0 20px;padding:12px 14px;background:rgba(200,85,50,.1);border-left:3px solid var(--terra);border-radius:6px}
+.ticket .actions{display:grid;gap:10px}
+.ticket .btn{width:100%}
+.btn-dark{background:var(--obsidian);color:var(--cream)}
+.btn-dark:hover{background:#2A221D;transform:translateY(-2px)}
+.btn-line{background:transparent;color:var(--ink);border-color:rgba(26,21,18,.45)}
+.btn-line:hover{border-color:#9A3A1A;color:#9A3A1A}
+.copied{font-size:.85rem;color:#2F5A2A;min-height:1.3em;margin:8px 0 0;text-align:center;font-weight:600}
+.ticket .btn{white-space:normal;text-align:center;line-height:1.2;padding-block:10px}
+@media (max-width:960px){.rsvp-grid{grid-template-columns:minmax(0,1fr)}.ticket{position:relative;top:auto}}
+
+/* ---------- Footer ---------- */
+.foot{background:linear-gradient(180deg,var(--obsidian),#0B0908);border-top:1px solid rgba(229,181,103,.18);padding:84px 0 calc(40px + env(safe-area-inset-bottom))}
+.foot-big{font-family:var(--f-display);font-weight:700;text-transform:uppercase;font-size:clamp(2.2rem,7.5vw,6.4rem);line-height:.9;letter-spacing:-.02em;margin:0 0 46px;overflow-wrap:anywhere}
+.foot-big em{font-family:var(--f-serif);font-style:italic;font-weight:600;text-transform:none;color:var(--gold)}
+.foot-grid{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:36px}
+.foot h3{font-family:var(--f-display);font-weight:700;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.foot address{font-style:normal;font-family:var(--f-serif);font-size:1.4rem;line-height:1.3}
+.foot a.link{color:var(--cream);text-decoration:underline;text-decoration-color:rgba(229,181,103,.6);text-underline-offset:4px;display:inline-flex;min-height:44px;align-items:center}
+.foot a.link:hover{color:var(--gold)}
+.hours{width:100%;border-collapse:collapse;font-size:.98rem}
+.hours th,.hours td{text-align:left;padding:9px 0;border-bottom:1px solid rgba(243,236,225,.1);vertical-align:top}
+.hours th{font-weight:600;padding-right:14px;white-space:nowrap}
+.hours td{color:var(--muted)}
+.hours td small{display:block;color:var(--gold);font-size:.82rem}
+.hours tr.today th,.hours tr.today td{color:var(--gold)}
+.foot-bottom{margin-top:56px;padding-top:22px;border-top:1px solid rgba(243,236,225,.1);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;color:#A89C8C;font-size:.88rem}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr}}
+
+/* ---------- Mobile thumb bar ---------- */
+.thumb{
+  position:fixed;z-index:70;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
+  display:none;grid-template-columns:1fr 1.4fr;gap:8px;padding:8px;border-radius:20px;
+  background:rgba(17,14,12,.86);border:1px solid rgba(229,181,103,.3);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transform:translateY(110%);opacity:0;pointer-events:none;
+  transition:transform .45s var(--ease),opacity .35s;
+}
+.thumb.show{transform:none;opacity:1;pointer-events:auto}
+.thumb .btn{min-height:52px;padding:0 12px;width:100%}
+@media (max-width:900px){.thumb{display:grid}.chapters{transition:bottom .45s var(--ease)}.thumb-on .chapters{bottom:calc(96px + env(safe-area-inset-bottom))}}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero-track{height:100vh;height:100svh}
+  .reveal{opacity:1;transform:none}
+  .ticker-inner{animation:none}
+  .ncard{position:relative;top:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" role="banner">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Antiko Ristorante Pizzeria, back to top">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name">Antiko<small>Ristorante Pizzeria</small></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#schedule">Live Nights</a></li>
+        <li><a href="#kitchen">Kitchen</a></li>
+        <li><a href="#nights">Events</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Thu-Sun · Fri &amp; Sat till 3 AM</span>
+      <a class="btn btn-primary" href="#rsvp">RSVP Table</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero scroll stage -->
+  <section class="hero hero-track" id="top" aria-label="Antiko Ristorante Pizzeria introduction">
+    <div class="hero-sticky">
+      <canvas id="stage" role="img" aria-label="Glowing woodfired pizza hearth embers revealing a candlelit late-night Balkan and Mediterranean supper-club table"></canvas>
+      <div class="hero-scrim" id="heroScrim" aria-hidden="true"></div>
+      <div class="hero-copy" id="heroCopy">
+        <span class="eyebrow"><span class="bar" aria-hidden="true"></span>Beverly Hills NSW · Woodfire · Balkan grill</span>
+        <p class="hero-name">Antiko Ristorante Pizzeria</p>
+        <h1>Woodfired pizza, Balkan grill &amp; <em>live music</em> till 3 AM</h1>
+        <p class="hero-sub">A late-night supper club on King Georges Rd. Artisan pizza from the woodfire, Balkan and Mediterranean plates off the charcoal, and free-entry live music every Friday and Saturday from 8 PM.</p>
+        <div class="proof">
+          <span><span class="stars" aria-hidden="true">★★★★★</span> 4.7 from 15 public reviews</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span>Open Thu-Sun from 6 PM</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="heroCta" href="#rsvp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            RSVP a Table
+          </a>
+          <a class="btn btn-ghost" href="#schedule">See Live Music Nights</a>
+        </div>
+      </div>
+      <div class="chapters" id="chapters">
+        <div class="pill"><span class="pill-num" id="pillNum">01</span><span class="pill-label" id="pillLabel">Woodfired Hearth</span></div>
+        <div class="ticks" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+      <span class="scroll-hint" aria-hidden="true">Scroll</span>
+    </div>
+  </section>
+
+  <!-- Poster schedule strip -->
+  <section class="poster" id="schedule" aria-labelledby="schedTitle">
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-inner">
+        <span>Live music Fri &amp; Sat from 8 PM</span><span>Free entry</span><span>Open till 3 AM</span><span>Woodfired pizza</span><span>Balkan charcoal grill</span><span>Bookings recommended</span>
+        <span>Live music Fri &amp; Sat from 8 PM</span><span>Free entry</span><span>Open till 3 AM</span><span>Woodfired pizza</span><span>Balkan charcoal grill</span><span>Bookings recommended</span>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="poster-head reveal">
+        <h2 id="schedTitle">This week <em>at</em><br>Antiko</h2>
+        <p>Four nights, one hearth. Weekend live music is free entry from 8 PM and tables fill fast, so bookings are recommended.</p>
+      </div>
+      <div class="gigs" role="list">
+        <article class="gig reveal" role="listitem">
+          <span class="gig-day">THU</span>
+          <span class="gig-title">Supper</span>
+          <span class="gig-time">6 PM - 12 AM</span>
+          <span class="gig-tag">Woodfire &amp; grill</span>
+        </article>
+        <article class="gig live reveal" role="listitem">
+          <span class="gig-day">FRI</span>
+          <span class="gig-title">Live Music</span>
+          <span class="gig-time">8 PM - 3 AM</span>
+          <span class="gig-tag">Free entry</span>
+        </article>
+        <article class="gig live reveal" role="listitem">
+          <span class="gig-day">SAT</span>
+          <span class="gig-title">Live Music</span>
+          <span class="gig-time">8 PM - 3 AM</span>
+          <span class="gig-tag">Free entry</span>
+        </article>
+        <article class="gig reveal" role="listitem">
+          <span class="gig-day">SUN</span>
+          <span class="gig-title">Family Table</span>
+          <span class="gig-time">6 PM - 12 AM</span>
+          <span class="gig-tag">Family-style sharing</span>
+        </article>
+      </div>
+      <p class="closed-note">Kitchen doors open 6 PM Thu-Sun · Closed Mon-Wed</p>
+    </div>
+  </section>
+
+  <!-- Kitchen showcase -->
+  <section class="kitchen" id="kitchen" aria-labelledby="kitchenTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="bar" aria-hidden="true"></span>The kitchen &amp; the room</span>
+        <h2 id="kitchenTitle">Two fires, one table: <em>woodfire and charcoal</em></h2>
+        <p>Italian pizza craft meets the Balkan grill. Come for dinner, stay for the band.</p>
+      </div>
+      <div class="kgrid">
+        <article class="plate parchment reveal">
+          <figure><img src="./images/mezze.webp" alt="Overhead view of charcoal-grilled Balkan and Mediterranean platters, woodfired flatbread and artisan pizza by candlelight" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <div class="plate-body">
+            <span class="lbl">Plate I · The Kitchen</span>
+            <h3>Woodfired Pizzeria &amp; Balkan Charcoal Kitchen</h3>
+            <p>Artisan pizzas blistered in the woodfired oven, alongside an authentic Balkan and Mediterranean kitchen working over real charcoal. Made for sharing across the table.</p>
+            <ul>
+              <li><b>01</b><span>Artisan woodfired pizzas</span></li>
+              <li><b>02</b><span>Balkan &amp; Mediterranean charcoal grill</span></li>
+              <li><b>03</b><span>Woodfired flatbread &amp; shared platters</span></li>
+            </ul>
+            <a class="btn btn-primary" href="#rsvp">Book dinner</a>
+          </div>
+        </article>
+        <article class="plate olive reveal">
+          <figure><img src="./images/stage.webp" alt="Intimate supper-club corner with a vintage brass microphone, amber spotlights and dark olive banquettes" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <div class="plate-body">
+            <span class="lbl">Plate II · The Room</span>
+            <h3>Late-Night Supper Club &amp; Live Stage</h3>
+            <p>When the plates clear on Friday and Saturday, the stage lights up. Live international music from 8 PM, free entry, and the doors stay open until 3 AM.</p>
+            <ul>
+              <li><b>FRI</b><span>Live music 8 PM - 3 AM · Free entry</span></li>
+              <li><b>SAT</b><span>Live music 8 PM - 3 AM · Free entry</span></li>
+              <li><b>RSVP</b><span>Bookings recommended for live nights</span></li>
+            </ul>
+            <a class="btn btn-gold" href="#rsvp">Reserve a live music table</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stacking cards -->
+  <section class="nights" id="nights" aria-labelledby="nightsTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="bar" aria-hidden="true"></span>Nights at Antiko</span>
+        <h2 id="nightsTitle">Dinner, a dance floor, <em>or the whole room</em></h2>
+        <p>However you want the night to go, the hearth is lit from 6 PM.</p>
+      </div>
+      <div class="stack">
+        <article class="ncard" style="--i:0">
+          <div class="ncard-inner reveal">
+            <span class="n-num" aria-hidden="true">01</span>
+            <div>
+              <span class="n-tag">Thu-Sun from 6 PM</span>
+              <h3>Woodfired &amp; Balkan Kitchen</h3>
+              <p>Artisan pizza straight from the woodfire and an authentic Balkan and Mediterranean menu off the charcoal grill. Pull up a chair, order for the table.</p>
+            </div>
+            <span class="n-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c2 3 5 4.5 5 9a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-6 1 1 2 2 3 4 .5-2 0-4.5 0-7Z"/><path d="M4 21h16"/></svg></span>
+          </div>
+        </article>
+        <article class="ncard" style="--i:1">
+          <div class="ncard-inner reveal">
+            <span class="n-num" aria-hidden="true">02</span>
+            <div>
+              <span class="n-tag">Fri &amp; Sat · 8 PM - 3 AM · Free entry</span>
+              <h3>Live International Music Until 3 AM</h3>
+              <p>Weekend nights turn into a supper-club show. Live music from 8 PM, no cover charge, and a kitchen and bar that keep going late. Bookings recommended.</p>
+            </div>
+            <span class="n-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></span>
+          </div>
+        </article>
+        <article class="ncard" style="--i:2">
+          <div class="ncard-inner reveal">
+            <span class="n-num" aria-hidden="true">03</span>
+            <div>
+              <span class="n-tag">Private events &amp; functions</span>
+              <h3>Birthdays &amp; Private Celebrations</h3>
+              <p>Birthdays, engagements, family milestones and work nights. Talk to the team about private events and functions for groups large and small.</p>
+            </div>
+            <span class="n-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V11h16v10M2 21h20M12 11V7M12 7c-1.2 0-2-.8-2-2s2-3 2-3 2 1.8 2 3-.8 2-2 2ZM4 15c2.7 0 2.7 2 5.3 2s2.7-2 5.4-2 2.6 2 5.3 2"/></svg></span>
+          </div>
+        </article>
+        <article class="ncard" style="--i:3">
+          <div class="ncard-inner reveal">
+            <span class="n-num" aria-hidden="true">04</span>
+            <div>
+              <span class="n-tag">Catering</span>
+              <h3>Full Event Catering</h3>
+              <p>Bring the Antiko kitchen to your event. Ask about catering for parties, celebrations and gatherings away from the restaurant.</p>
+            </div>
+            <span class="n-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 8V6M10 6h4M2 20h20"/></svg></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP builder -->
+  <section class="rsvp" id="rsvp" aria-labelledby="rsvpTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="bar" aria-hidden="true"></span>RSVP builder</span>
+        <h2 id="rsvpTitle">Build your night, <em>then call or text it in</em></h2>
+        <p>Pick a night, your party size and the experience. We will put it into one message for the team at 0431 747 835.</p>
+      </div>
+      <div class="rsvp-grid">
+        <form class="builder reveal" id="builder" novalidate onsubmit="return false">
+          <fieldset>
+            <legend>Night</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="night" value="Thursday Supper" data-hours="6 PM - 12 AM" checked><span>Thu</span></label>
+              <label class="chip"><input type="radio" name="night" value="Friday Live Music" data-hours="6 PM - 3 AM · Live music from 8 PM, free entry"><span>Fri Live<small>8 PM</small></span></label>
+              <label class="chip"><input type="radio" name="night" value="Saturday Live Music" data-hours="6 PM - 3 AM · Live music from 8 PM, free entry"><span>Sat Live<small>8 PM</small></span></label>
+              <label class="chip"><input type="radio" name="night" value="Sunday" data-hours="6 PM - 12 AM"><span>Sun</span></label>
+              <label class="chip"><input type="radio" name="night" value="Private Function" data-hours="Date and time to confirm with the team"><span>Private Function</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend id="sizeLegend">Party size</legend>
+            <div class="size-row">
+              <button type="button" class="size-btn" id="sizeDown" aria-label="Decrease party size">−</button>
+              <input type="range" id="size" min="2" max="41" value="4" aria-labelledby="sizeLegend" aria-valuetext="4 guests">
+              <button type="button" class="size-btn" id="sizeUp" aria-label="Increase party size">+</button>
+              <output class="size-out" id="sizeOut" for="size">4</output>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Experience</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="exp" value="Dinner & Woodfired Pizza" checked><span>Dinner &amp; Woodfired Pizza</span></label>
+              <label class="chip"><input type="radio" name="exp" value="Live Music Table"><span>Live Music Table</span></label>
+              <label class="chip"><input type="radio" name="exp" value="Private Celebration"><span>Private Celebration</span></label>
+            </div>
+          </fieldset>
+
+          <div class="fields">
+            <div class="field"><label for="fname">Your name (optional)</label><input id="fname" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Maria"></div>
+            <div class="field"><label for="fdate">Preferred date (optional)</label><input id="fdate" type="date"></div>
+          </div>
+        </form>
+
+        <aside class="ticket reveal" aria-labelledby="ticketTitle">
+          <span class="lbl">Your RSVP summary</span>
+          <h3 id="ticketTitle">Table for <span id="tSize">4</span></h3>
+          <dl>
+            <dt>Night</dt><dd id="tNight">Thursday Supper</dd>
+            <dt>Hours</dt><dd id="tHours">6 PM - 12 AM</dd>
+            <dt>Guests</dt><dd id="tGuests">4 guests</dd>
+            <dt>Experience</dt><dd id="tExp">Dinner &amp; Woodfired Pizza</dd>
+            <dt>Date</dt><dd id="tDate">To confirm</dd>
+          </dl>
+          <p class="note" id="tNote">Tap call or text below and the team will confirm your table.</p>
+          <div class="actions">
+            <a class="btn btn-primary" id="callBtn" href="tel:+61431747835">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+              Call to RSVP: 0431 747 835
+            </a>
+            <a class="btn btn-dark" id="smsBtn" href="sms:+61431747835">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+              Text this RSVP
+            </a>
+            <button type="button" class="btn btn-line" id="copyBtn">Copy summary</button>
+            <a class="btn btn-line" href="https://www.instagram.com/antikobvh/" target="_blank" rel="noopener">Message @antikobvh on Instagram</a>
+          </div>
+          <p class="copied" id="copied" role="status"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="visit" aria-labelledby="visitTitle">
+  <div class="wrap">
+    <p class="foot-big" aria-hidden="true">Late nights, <em>Beverly Hills</em></p>
+    <div class="foot-grid">
+      <div>
+        <h2 class="sr-only" id="visitTitle">Visit Antiko Ristorante Pizzeria</h2>
+        <h3>Find us</h3>
+        <address>Antiko Ristorante Pizzeria<br>415B King Georges Rd<br>Beverly Hills NSW 2209</address>
+        <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=415B+King+Georges+Rd+Beverly+Hills+NSW+2209" target="_blank" rel="noopener">Get directions</a></p>
+      </div>
+      <div>
+        <h3>Late-night hours</h3>
+        <table class="hours" id="hoursTable">
+          <caption class="sr-only">Opening hours</caption>
+          <tbody>
+            <tr data-day="4"><th scope="row">Thursday</th><td>6:00 PM - 12:00 AM</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td>6:00 PM - 3:00 AM<small>Live music from 8 PM · Free entry</small></td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td>6:00 PM - 3:00 AM<small>Live music from 8 PM · Free entry</small></td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td>6:00 PM - 12:00 AM</td></tr>
+            <tr data-day="1,2,3"><th scope="row">Mon - Wed</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Bookings &amp; events</h3>
+        <p style="margin:0 0 6px"><a class="link" href="tel:+61431747835">Phone / RSVP: 0431 747 835</a></p>
+        <p style="margin:0 0 6px"><a class="link" href="https://www.instagram.com/antikobvh/" target="_blank" rel="noopener">Instagram: @antikobvh</a></p>
+        <p style="color:var(--muted);margin:10px 0 18px">Private events, functions and catering enquiries welcome. Bookings recommended for live music nights.</p>
+        <a class="btn btn-primary" href="#rsvp">RSVP Table</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> Antiko Ristorante Pizzeria · Beverly Hills NSW</span>
+      <span>Woodfired Pizzeria · Balkan &amp; Mediterranean · Live Music Supper Club</span>
+    </div>
+  </div>
+</footer>
+
+<div class="thumb" id="thumb" aria-label="Quick actions">
+  <a class="btn btn-ghost" href="tel:+61431747835" aria-label="Call Antiko on 0431 747 835">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+    Call
+  </a>
+  <a class="btn btn-primary" href="#rsvp">RSVP Table</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Anti-steal ---------- */
+  document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  document.addEventListener("dragstart", function(e){ e.preventDefault(); });
+  document.addEventListener("keydown", function(e){
+    var k = (e.key || "").toLowerCase();
+    var mod = e.ctrlKey || e.metaKey;
+    if (e.key === "F12" ||
+        (mod && (k === "s" || k === "u")) ||
+        (mod && e.shiftKey && (k === "i" || k === "j" || k === "c"))) {
+      e.preventDefault(); e.stopPropagation();
+    }
+  }, true);
+
+  /* ---------- Hero canvas scroll stage ---------- */
+  var FRAMES = 40;
+  var canvas = document.getElementById("stage");
+  var ctx = canvas.getContext("2d", { alpha: false });
+  var track = document.querySelector(".hero-track");
+  var copy = document.getElementById("heroCopy");
+  var scrim = document.getElementById("heroScrim");
+  var pillNum = document.getElementById("pillNum");
+  var pillLabel = document.getElementById("pillLabel");
+  var ticks = document.querySelectorAll(".ticks i");
+  var CHAPTERS = ["Woodfired Hearth", "Artisan Crust", "Balkan & Italian Table", "Late-Night Live Stage"];
+  var BG = "#140F0C";
+  var band = document.createElement("canvas");
+  var bctx = band.getContext("2d");
+  var imgs = new Array(FRAMES);
+  var cssW = 0, cssH = 0, dpr = 1;
+  var target = 0, smooth = 0, drawn = -1, chapter = -1;
+  var heroFaded = false;
+
+  function src(i){ return "./frames/frame_" + String(i + 1).padStart(4, "0") + ".webp"; }
+
+  function load(i, cb){
+    var im = new Image();
+    im.decoding = "async";
+    im.onload = function(){ imgs[i] = im; if (cb) cb(); };
+    im.src = src(i);
+  }
+
+  function size(){
+    var r = canvas.getBoundingClientRect();
+    cssW = Math.max(1, r.width); cssH = Math.max(1, r.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    drawn = -1;
+  }
+
+  function nearest(i){
+    if (imgs[i]) return imgs[i];
+    for (var d = 1; d < FRAMES; d++){
+      if (i - d >= 0 && imgs[i - d]) return imgs[i - d];
+      if (i + d < FRAMES && imgs[i + d]) return imgs[i + d];
+    }
+    return null;
+  }
+
+  function draw(i){
+    var im = nearest(i);
+    if (!im) return;
+    var W = canvas.width, H = canvas.height;
+    var iw = im.naturalWidth, ih = im.naturalHeight;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+    if (cssW >= cssH){
+      var s = Math.max(W / iw, H / ih);
+      var dw = iw * s, dh = ih * s;
+      ctx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    } else {
+      /* Portrait: soft ambient backdrop, then a 1.26x-width subject band with feathered edges */
+      var cs = Math.max(W / iw, H / ih);
+      ctx.globalAlpha = 0.22;
+      ctx.drawImage(im, (W - iw * cs) / 2, (H - ih * cs) / 2, iw * cs, ih * cs);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "rgba(20,15,12,0.62)"; ctx.fillRect(0, 0, W, H);
+      var bw = W * 1.26, bh = bw * ih / iw;
+      var bx = (W - bw) / 2, by = (H - bh) / 2 - H * 0.06;
+      var bwR = Math.round(bw), bhR = Math.round(bh);
+      if (band.width !== bwR || band.height !== bhR){ band.width = bwR; band.height = bhR; }
+      bctx.globalCompositeOperation = "source-over";
+      bctx.clearRect(0, 0, bwR, bhR);
+      bctx.imageSmoothingQuality = "high";
+      bctx.drawImage(im, 0, 0, bwR, bhR);
+      bctx.globalCompositeOperation = "destination-in";
+      var m = bctx.createLinearGradient(0, 0, 0, bhR);
+      m.addColorStop(0, "rgba(0,0,0,0)"); m.addColorStop(0.2, "rgba(0,0,0,1)");
+      m.addColorStop(0.8, "rgba(0,0,0,1)"); m.addColorStop(1, "rgba(0,0,0,0)");
+      bctx.fillStyle = m; bctx.fillRect(0, 0, bwR, bhR);
+      ctx.drawImage(band, Math.round(bx), Math.round(by));
+    }
+    /* soft edge vignette in stage tone */
+    var v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.hypot(W, H) * 0.6);
+    v.addColorStop(0, "rgba(20,15,12,0)"); v.addColorStop(1, "rgba(20,15,12,0.55)");
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    drawn = i;
+  }
+
+  function progress(){
+    var r = track.getBoundingClientRect();
+    var total = r.height - window.innerHeight;
+    if (total <= 0) return 0;
+    return Math.min(1, Math.max(0, -r.top / total));
+  }
+
+  function setChapter(c){
+    if (c === chapter) return;
+    chapter = c;
+    pillNum.textContent = "0" + (c + 1);
+    pillLabel.textContent = CHAPTERS[c];
+    for (var t = 0; t < ticks.length; t++) ticks[t].classList.toggle("on", t === c);
+  }
+
+  function applyCopy(p){
+    var k = Math.min(1, Math.max(0, (p - 0.04) / 0.18));
+    var e = k * k * (3 - 2 * k);
+    var op = 1 - e;
+    copy.style.opacity = op.toFixed(3);
+    copy.style.transform = "translate3d(0," + (-32 * e).toFixed(2) + "px,0)";
+    scrim.style.opacity = op.toFixed(3);
+    var off = op < 0.05;
+    copy.style.pointerEvents = off ? "none" : "";
+    copy.style.visibility = op <= 0.001 ? "hidden" : "";
+    if (off !== heroFaded){ heroFaded = off; updateThumb(); }
+  }
+
+  function tick(){
+    target = progress();
+    smooth += (target - smooth) * 0.14;
+    if (Math.abs(target - smooth) < 0.0005) smooth = target;
+    var idx = Math.min(FRAMES - 1, Math.max(0, Math.round(smooth * (FRAMES - 1))));
+    if (idx !== drawn) draw(idx);
+    applyCopy(smooth);
+    setChapter(Math.min(3, Math.floor(smooth * 4)));
+    requestAnimationFrame(tick);
+  }
+
+  size();
+  if (reduce){
+    load(FRAMES - 1, function(){ draw(FRAMES - 1); });
+    setChapter(3);
+    window.addEventListener("resize", function(){ size(); draw(FRAMES - 1); });
+  } else {
+    load(0, function(){
+      if (drawn === -1) draw(0);
+      for (var i = 1; i < FRAMES; i++) load(i, null);
+    });
+    window.addEventListener("resize", function(){ size(); draw(Math.round(smooth * (FRAMES - 1))); });
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- Reveal ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)){
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); ro.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    reveals.forEach(function(el){ ro.observe(el); });
+  }
+
+  /* ---------- 3D tilt on stacking cards ---------- */
+  if (!reduce && window.matchMedia("(hover: hover) and (min-width: 901px)").matches){
+    document.querySelectorAll(".ncard-inner").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg) translateZ(6px)";
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+    });
+  }
+
+  /* ---------- Mobile thumb bar ---------- */
+  var thumb = document.getElementById("thumb");
+  var ctaVisible = true, footVisible = false;
+  function updateThumb(){
+    var show = (!ctaVisible || heroFaded) && !footVisible;
+    thumb.classList.toggle("show", show);
+    document.body.classList.toggle("thumb-on", show);
+    thumb.setAttribute("aria-hidden", show ? "false" : "true");
+    thumb.querySelectorAll("a").forEach(function(a){ a.tabIndex = show ? 0 : -1; });
+  }
+  updateThumb();
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(en){ ctaVisible = en[0].isIntersecting; updateThumb(); })
+      .observe(document.getElementById("heroCta"));
+    new IntersectionObserver(function(en){ footVisible = en[0].isIntersecting; updateThumb(); })
+      .observe(document.getElementById("visit"));
+  }
+
+  /* ---------- RSVP builder ---------- */
+  var form = document.getElementById("builder");
+  var range = document.getElementById("size");
+  var out = document.getElementById("sizeOut");
+  var el = function(id){ return document.getElementById(id); };
+  var lastText = "";
+
+  function guests(v){ return v >= 41 ? "40+" : String(v); }
+  function fmtDate(s){
+    if (!s) return "";
+    var d = new Date(s + "T12:00:00");
+    if (isNaN(d)) return "";
+    return d.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  }
+
+  function update(){
+    var nightEl = form.querySelector("input[name=night]:checked");
+    var night = nightEl.value, hours = nightEl.getAttribute("data-hours");
+    var exp = form.querySelector("input[name=exp]:checked").value;
+    var v = parseInt(range.value, 10);
+    var g = guests(v);
+    var name = el("fname").value.trim();
+    var date = fmtDate(el("fdate").value);
+    out.textContent = g;
+    range.setAttribute("aria-valuetext", g + " guests");
+    el("tSize").textContent = g;
+    el("tNight").textContent = night;
+    el("tHours").textContent = hours;
+    el("tGuests").textContent = g + " guests";
+    el("tExp").textContent = exp;
+    el("tDate").textContent = date || "To confirm";
+    var note = "Tap call or text below and the team will confirm your table.";
+    if (night.indexOf("Live") > -1) note = "Live music from 8 PM, free entry. Weekend tables fill fast, so bookings are recommended.";
+    if (night === "Private Function" || exp === "Private Celebration" || v >= 21) note = "For larger groups and private functions, call the team to talk through the night, set-up and catering.";
+    el("tNote").textContent = note;
+
+    lastText = "Hi Antiko, I'd like to RSVP." +
+      (name ? " Name: " + name + "." : "") +
+      " Night: " + night + "." +
+      (date ? " Date: " + date + "." : "") +
+      " Guests: " + g + "." +
+      " Experience: " + exp + ". Thank you!";
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    el("smsBtn").href = "sms:+61431747835" + (ios ? "&" : "?") + "body=" + encodeURIComponent(lastText);
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  el("sizeDown").addEventListener("click", function(){ range.value = Math.max(2, +range.value - 1); update(); });
+  el("sizeUp").addEventListener("click", function(){ range.value = Math.min(41, +range.value + 1); update(); });
+  el("copyBtn").addEventListener("click", function(){
+    var done = function(){ el("copied").textContent = "Summary copied. Paste it into a text or DM to @antikobvh."; };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastText).then(done, function(){ el("copied").textContent = lastText; });
+    } else { el("copied").textContent = lastText; }
+  });
+  update();
+
+  /* ---------- Today's hours highlight ---------- */
+  var today = new Date().getDay();
+  document.querySelectorAll("#hoursTable tr").forEach(function(tr){
+    if (tr.getAttribute("data-day").split(",").indexOf(String(today)) > -1) tr.classList.add("today");
+  });
+  el("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

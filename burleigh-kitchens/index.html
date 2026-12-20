@@ -200,8 +200,8 @@ legend b{font:600 16px/1.3 var(--sans)}
 .sheet ul li{position:relative;padding-left:20px;font-size:15px;line-height:1.5;color:#2A2826}
 .sheet ul li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border:1.5px solid var(--bronze-ink);transform:rotate(45deg)}
 .sheet ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:0}
-.sheet ol li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line-light);font-size:15px;color:#2A2826}
-.sheet ol li::before{content:counter(s,decimal-leading-zero);font:500 12px/1.9 var(--mono);color:var(--bronze-ink)}
+.sheet ol li{counter-increment:s;position:relative;padding:9px 0 9px 36px;border-top:1px solid var(--line-light);font-size:15px;line-height:1.55;color:#2A2826}
+.sheet ol li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:10px;font:500 12px/1.6 var(--mono);color:var(--bronze-ink)}
 .sheet ol li b{font-weight:700}
 .sheet .note{font-size:13.5px;color:var(--ink-soft);margin-top:14px}
 .sheet-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}

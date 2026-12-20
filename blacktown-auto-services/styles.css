@@ -856,6 +856,27 @@ main:focus { outline: none; }
   #panel-all .service-card--feature { grid-column: span 2; }
   #panel-all .service-card--feature h3 { font-size: 2.1rem; }
 }
+/* 13 air con regas: cool-tinted card; full-width closing row in All, fills the Blue Slips row in Cars / Isuzu */
+.service-card--aircon { background: linear-gradient(160deg, #FFFFFF 0%, #F2F6FA 55%, #E4ECF3 100%); }
+@media (min-width: 600px) {
+  #panel-all .service-card--aircon { grid-column: 1 / -1; }
+  #panel-all .service-card--aircon h3 { min-height: 0; }
+}
+@media (min-width: 1024px) {
+  #panel-cars .service-card--aircon, #panel-isuzu .service-card--aircon { grid-column: span 2; }
+  #panel-cars .service-card--aircon h3, #panel-isuzu .service-card--aircon h3 { min-height: 0; }
+  #panel-all .service-card--aircon {
+    display: grid; align-items: center; column-gap: 32px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) auto;
+    grid-template-areas: "top text action" "title text action" "title chips action";
+    padding: 26px 30px 24px;
+  }
+  #panel-all .service-card--aircon .card-top { grid-area: top; margin-bottom: 14px; }
+  #panel-all .service-card--aircon h3 { grid-area: title; align-self: start; margin-bottom: 0; }
+  #panel-all .service-card--aircon > p { grid-area: text; margin: 0 0 14px; align-self: end; }
+  #panel-all .service-card--aircon .card-chips { grid-area: chips; margin: 0; align-self: start; }
+  #panel-all .service-card--aircon .card-action { grid-area: action; margin: 22px 0 0; align-self: center; }
+}
 @media (max-width: 380px) {
   .service-card { padding: 20px 16px 18px; }
   .card-index { top: 14px; right: 12px; }

@@ -81,7 +81,8 @@
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Brakes & transmission servicing" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tyres — supply, fitting, balancing & repairs" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Engine Rebuild / Major Diagnostics" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "General Mechanical Repair" } }
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "General Mechanical Repair" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Auto Air Conditioning Regassing" } }
       ]
     }
   }
@@ -422,7 +423,7 @@
           <li class="lane">
             <p class="lane-tag mono">Lane 01</p>
             <p class="lane-title">All makes</p>
-            <p class="lane-text">Cars, 4WDs &amp; utes — logbook servicing, brakes, tyres, pink &amp; blue slips, repairs.</p>
+            <p class="lane-text">Cars, 4WDs &amp; utes — logbook servicing, brakes, tyres, air con regas, pink &amp; blue slips, repairs.</p>
           </li>
           <li class="lane lane--isuzu">
             <p class="lane-tag mono">Lane 02</p>
@@ -576,6 +577,17 @@
                 <ul class="card-chips mono" aria-label="Highlights"><li>In-house engine rebuilds</li></ul>
                 <a class="card-action" href="#book" data-service="Engine Rebuild / Major Diagnostics" aria-label="Book this service: Full Engine Rebuilds"><span>Book this service</span><span class="card-arrow" aria-hidden="true">→</span></a>
               </li>
+              <li class="service-card service-card--aircon tilt" data-cats="cars isuzu">
+                <span class="card-index mono" aria-hidden="true">13</span>
+                <div class="card-top">
+                  <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.5 4.7L12 7.2l2.5-2.5M17.07 6.19l-.91 3.41 3.41.92M19.57 13.49l-3.41.91.91 3.42M14.5 19.3L12 16.8l-2.5 2.5M6.93 17.81l.91-3.41-3.41-.92M4.43 10.51l3.41-.91-.91-3.42"/></svg></span>
+                  <p class="card-tag mono">Air conditioning</p>
+                </div>
+                <h3>Auto Air Conditioning Regassing</h3>
+                <p>Air con not blowing cold? We regas your vehicle's air conditioning, check the system for leaks and pressure, and test compressor and cabin cooling performance so you know exactly what is going on.</p>
+                <ul class="card-chips mono" aria-label="Highlights"><li>A/C regas</li><li>Leak &amp; pressure check</li><li>Compressor &amp; cabin cooling check</li></ul>
+                <a class="card-action" href="#book" data-service="Auto Air Conditioning Regassing" aria-label="Book this service: Auto Air Conditioning Regassing"><span>Book this service</span><span class="card-arrow" aria-hidden="true">→</span></a>
+              </li>
             </ul>
           </div>
           <div class="tabpanel" role="tabpanel" id="panel-cars" aria-labelledby="tab-cars" tabindex="0" hidden><ul class="service-grid" data-service-target="cars"></ul></div>
@@ -688,6 +700,7 @@
                 <option>Blue Slip (AUVIS)</option>
                 <option>Brakes / Transmission Service</option>
                 <option>Tyres</option>
+                <option>Auto Air Conditioning Regassing</option>
                 <option>Engine Rebuild / Major Diagnostics</option>
                 <option>General Mechanical Repair</option>
               </select>

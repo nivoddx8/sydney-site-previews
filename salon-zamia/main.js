@@ -1,35 +1,36 @@
-/* Salon Zamia — scroll-scrubbed hero + editorial motion (vanilla JS) */
+/* Salon Zamia: scroll-scrubbed hero, appointment planner and editorial motion (vanilla JS) */
 (() => {
   'use strict';
 
-  const FRAME_COUNT = 97;
+  const FRAME_COUNT = 40;
   const framePath = (i) => `./frames/frame_${String(i + 1).padStart(4, '0')}.webp`;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
   const root = document.documentElement;
 
   if (!reduced) root.classList.add('js-motion');
 
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
   /* ---------------------------------------------------------
-     HERO — canvas frame scrubbing
+     HERO: canvas frame scrubbing
      --------------------------------------------------------- */
   const hero = document.querySelector('.hero');
   const canvas = document.getElementById('hero-canvas');
   const ctx = canvas ? canvas.getContext('2d', { alpha: false }) : null;
+  const loaderEl = document.getElementById('loader');
   const loaderBar = document.getElementById('loader-bar');
   const loaderNum = document.getElementById('loader-num');
   const progressBar = document.getElementById('hero-progress');
-  const hint = document.getElementById('hero-hint');
-  const chapterMarks = Array.from(document.querySelectorAll('.hero__chapters [data-ch]'));
-  const beats = Array.from(document.querySelectorAll('.beat')).map((el) => ({
-    el,
-    inAt: parseFloat(el.dataset.in),
-    outAt: parseFloat(el.dataset.out),
-    lastO: -1,
-  }));
+  const heroCopy = document.getElementById('hero-copy');
+  const heroMist = document.getElementById('hero-mist');
+  const heroCtas = heroCopy ? heroCopy.querySelector('.hero__ctas') : null;
+  const chapterPill = document.getElementById('hero-chapter');
+  const chapterText = document.getElementById('hero-chapter-text');
+  const CHAPTERS = [
+    { at: 0, label: 'The consultation' },
+    { at: 0.45, label: 'Shaping the waves' },
+    { at: 0.72, label: 'The luminous finish' },
+  ];
 
   const frames = new Array(FRAME_COUNT);
   const loaded = new Uint8Array(FRAME_COUNT);
@@ -64,54 +65,63 @@
     return -1;
   }
 
-  // object-fit: cover; the subject sits centrally in every frame, portrait keeps it centred
-  function drawFrame(index) {
+  // Cover-fit draw. On portrait screens the focus point follows the subject
+  // (right of frame at the start, centred by the end) with a gentle push-in.
+  function drawFrame(index, p) {
     const idx = nearestLoaded(index);
     if (idx < 0) return false;
     const img = frames[idx];
     const iw = img.naturalWidth, ih = img.naturalHeight;
-    const portrait = ch > cw;
-    const scale = Math.max(cw / iw, ch / ih);
+    const portrait = cw < ch;
+    const zoom = portrait ? 1 + 0.06 * p : 1;
+    const scale = Math.max(cw / iw, ch / ih) * zoom;
     const dw = iw * scale, dh = ih * scale;
-    const focusX = portrait ? 0.49 : 0.5;
+    const focusX = portrait ? lerp(0.72, 0.47, p) : lerp(0.56, 0.5, p);
+    const focusY = portrait ? 0.42 : 0.5;
     let dx = cw * 0.5 - dw * focusX;
-    let dy = ch * 0.5 - dh * 0.5;
+    let dy = ch * 0.5 - dh * focusY;
     dx = clamp(dx, cw - dw, 0);
     dy = clamp(dy, ch - dh, 0);
-    ctx.fillStyle = '#ece1cf';
+    ctx.fillStyle = '#EAE1D4';
     ctx.fillRect(0, 0, cw, ch);
     ctx.drawImage(img, dx, dy, dw, dh);
     return idx === index;
   }
 
   function setLoader(n) {
-    const p = n / FRAME_COUNT;
-    if (loaderBar) loaderBar.style.transform = `scaleX(${p})`;
-    if (loaderNum) loaderNum.textContent = `${Math.round(p * 100)}%`;
+    const pct = Math.min(100, Math.round((n / FRAME_COUNT) * 100));
+    if (loaderBar) loaderBar.style.transform = `scaleX(${pct / 100})`;
+    if (loaderNum) loaderNum.textContent = `${pct}%`;
   }
 
   function loadFrame(i) {
     return new Promise((resolve) => {
+      if (loaded[i] || frames[i]) { resolve(); return; }
       const img = new Image();
       img.decoding = 'async';
-      img.src = framePath(i);
+      frames[i] = img;
       let settled = false;
-      const done = () => {
+      const finish = (ok) => {
         if (settled) return; settled = true;
-        frames[i] = img; loaded[i] = 1; loadedCount++;
-        setLoader(loadedCount); needsDraw = true; resolve();
+        if (ok) loaded[i] = 1;
+        loadedCount = Math.min(FRAME_COUNT, loadedCount + 1);
+        setLoader(loadedCount);
+        needsDraw = true;
+        resolve();
       };
-      const fail = () => { if (settled) return; settled = true; loadedCount++; setLoader(loadedCount); resolve(); };
-      if (img.decode) img.decode().then(done, () => (img.complete && img.naturalWidth ? done() : fail()));
-      else { img.onload = done; img.onerror = fail; }
+      img.onload = () => {
+        if (img.decode) img.decode().then(() => finish(true), () => finish(true));
+        else finish(true);
+      };
+      img.onerror = () => finish(false);
+      img.src = framePath(i);
     });
   }
 
   async function preloadFrames() {
-    // priority: first frame → every 6th (usable coarse scrub) → last → everything else
-    const order = [0];
-    for (let i = 6; i < FRAME_COUNT; i += 6) order.push(i);
-    order.push(FRAME_COUNT - 1);
+    // frame 1 first, then keyframes for a usable coarse scrub, then the rest
+    const keyframes = [9, 19, 29, FRAME_COUNT - 1, 4, 14, 24, 34];
+    const order = [0, ...keyframes];
     const seen = new Set(order);
     for (let i = 0; i < FRAME_COUNT; i++) if (!seen.has(i)) order.push(i);
 
@@ -121,8 +131,10 @@
 
     let ptr = 1;
     const worker = async () => { while (ptr < order.length) await loadFrame(order[ptr++]); };
-    await Promise.all(Array.from({ length: 6 }, worker));
+    await Promise.all(Array.from({ length: 4 }, worker));
+    setLoader(FRAME_COUNT);
     hero.classList.add('is-loaded');
+    if (loaderEl) loaderEl.setAttribute('aria-hidden', 'true');
   }
 
   function heroProgress() {
@@ -131,50 +143,53 @@
     return total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
   }
 
-  const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
-  function updateBeats(p) {
-    const fade = 0.045;
-    let active = 0;
-    beats.forEach((b, i) => {
-      let o;
-      if (p < b.inAt) o = 0;
-      else if (p < b.inAt + fade) o = (p - b.inAt) / fade;
-      else if (p <= b.outAt - fade) o = 1;
-      else if (p < b.outAt) o = (b.outAt - p) / fade;
-      else o = 0;
-      o = easeIO(clamp(o, 0, 1));
-      if (p >= b.inAt) active = i;
-      if (Math.abs(o - b.lastO) < 0.001) return;
-      b.lastO = o;
-      const mid = (b.inAt + b.outAt) / 2;
-      const y = (1 - o) * (p < mid ? 36 : -36);
-      const blur = (1 - o) * 6;
-      b.el.style.opacity = o.toFixed(3);
-      b.el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-      b.el.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : '';
-      b.el.setAttribute('aria-hidden', o < 0.05 ? 'true' : 'false');
-      b.el.inert = o < 0.5;
-    });
-    chapterMarks.forEach((m, i) => m.classList.toggle('is-active', i === active));
+  // Hero clearing contract: copy + mist fully visible at 0 to 4%, cleared by 22%
+  let lastCopyO = -1;
+  let lastChapter = '';
+  function updateHeroUI(p) {
+    const k = easeInOut(clamp((p - 0.04) / 0.18, 0, 1));
+    const o = 1 - k;
+    if (Math.abs(o - lastCopyO) > 0.001) {
+      lastCopyO = o;
+      if (heroCopy) {
+        const desktop = window.innerWidth > 720;
+        const baseY = desktop ? '-46%' : '0px';
+        heroCopy.style.opacity = o.toFixed(3);
+        heroCopy.style.transform = `translate3d(0, calc(${baseY} - ${(k * 90).toFixed(1)}px), 0)`;
+        const hidden = o < 0.05;
+        heroCopy.style.pointerEvents = hidden ? 'none' : '';
+        if (heroCtas) heroCtas.inert = hidden;
+      }
+      if (heroMist) heroMist.style.opacity = o.toFixed(3);
+    }
+
+    if (chapterPill) {
+      const on = p > 0.2 && p < 0.97;
+      chapterPill.classList.toggle('is-on', on);
+      let label = CHAPTERS[0].label;
+      CHAPTERS.forEach((c) => { if (p >= c.at) label = c.label; });
+      if (label !== lastChapter && chapterText) { chapterText.textContent = label; lastChapter = label; }
+    }
   }
 
   let heroVisible = true;
   function tick() {
-    if (heroVisible || Math.abs(heroProgress() - smoothProgress) > 0.0005) {
-      const target = heroProgress();
+    const target = heroProgress();
+    if (heroVisible || Math.abs(target - smoothProgress) > 0.0005 || needsDraw) {
       const delta = target - smoothProgress;
-      smoothProgress += Math.abs(delta) < 0.0005 ? delta : delta * 0.14;
+      smoothProgress += Math.abs(delta) < 0.0005 ? delta : delta * 0.16;
 
       const frameIndex = Math.round(smoothProgress * (FRAME_COUNT - 1));
-      if (frameIndex !== currentFrame || needsDraw) {
-        const exact = drawFrame(frameIndex);
+      const portrait = cw < ch;
+      if (frameIndex !== currentFrame || needsDraw || (portrait && Math.abs(delta) > 0.00001)) {
+        const exact = drawFrame(frameIndex, smoothProgress);
         if (exact) currentFrame = frameIndex;
         needsDraw = !exact;
       }
-      updateBeats(smoothProgress);
+      updateHeroUI(smoothProgress);
       if (progressBar) progressBar.style.transform = `scaleX(${smoothProgress.toFixed(4)})`;
-      if (hint) hint.style.opacity = smoothProgress > 0.02 ? '0' : '';
     }
     requestAnimationFrame(tick);
   }
@@ -185,20 +200,17 @@
     let rt;
     window.addEventListener('resize', () => {
       clearTimeout(rt);
-      rt = setTimeout(() => { sizeCanvas(); currentFrame = -1; }, 80);
+      rt = setTimeout(() => { sizeCanvas(); currentFrame = -1; lastCopyO = -1; }, 80);
     });
     new IntersectionObserver((entries) => { heroVisible = entries[0].isIntersecting; }).observe(hero);
-    updateBeats(0);
+    updateHeroUI(0);
     requestAnimationFrame(tick);
   } else if (hero) {
-    // Reduced motion: crisp static frame, every chapter visible, nothing hidden
-    beats.forEach((b) => { b.el.style.opacity = '1'; b.el.style.transform = 'none'; b.el.removeAttribute('aria-hidden'); });
-    const loader = document.getElementById('loader');
-    if (loader) loader.hidden = true;
+    if (loaderEl) loaderEl.hidden = true;
   }
 
   /* ---------------------------------------------------------
-     NAV — frosted on scroll, hide on down-scroll, active link
+     NAV: frosted on scroll, hide on down-scroll, active link
      --------------------------------------------------------- */
   const nav = document.getElementById('nav');
   const toggle = nav.querySelector('.nav__toggle');
@@ -256,10 +268,109 @@
       navLinks.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === `#${en.target.id}` ? 'true' : 'false'));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['approach', 'services', 'reviews', 'visit'].forEach((id) => { const s = document.getElementById(id); if (s) sectionIO.observe(s); });
+  ['lookbook', 'planner', 'reviews', 'visit'].forEach((id) => { const s = document.getElementById(id); if (s) sectionIO.observe(s); });
 
   /* ---------------------------------------------------------
-     REVEALS + ANIMATED RATING COUNTER
+     MOBILE ACTION BAR: appears only after the hero call CTA
+     has scrolled out of view, hides near the footer
+     --------------------------------------------------------- */
+  const bar = document.getElementById('mobile-bar');
+  const heroCall = document.getElementById('hero-call');
+  const footer = document.getElementById('footer');
+  const closing = document.getElementById('closing');
+  if (bar) {
+    let pastHero = false;
+    let nearEnd = false;
+    const sync = () => {
+      const show = pastHero && !nearEnd;
+      bar.classList.toggle('is-visible', show);
+      bar.inert = !show;
+    };
+    sync();
+    if (heroCall) {
+      new IntersectionObserver(([en]) => {
+        pastHero = !en.isIntersecting && en.boundingClientRect.top < 0;
+        sync();
+      }).observe(heroCall);
+    }
+    const endIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { en.target.dataset.vis = en.isIntersecting ? '1' : ''; });
+      nearEnd = [footer, closing].some((el) => el && el.dataset.vis === '1');
+      sync();
+    }, { rootMargin: '0px 0px 0px 0px' });
+    [footer, closing].forEach((el) => el && endIO.observe(el));
+  }
+
+  /* ---------------------------------------------------------
+     APPOINTMENT PLANNER
+     --------------------------------------------------------- */
+  const form = document.getElementById('planner-form');
+  if (form) {
+    const SERVICES = {
+      cut: {
+        title: 'Precision Cut & Blow Dry',
+        mins: { short: [45, 60], medium: [60, 75], long: [75, 90] },
+        includes: ['Unhurried consultation on shape and texture', 'Shampoo and conditioning', 'Precision cut tailored to how you wear your hair', 'Tailored blow dry finish'],
+      },
+      foils: {
+        title: 'Luminous Foils & Balayage',
+        mins: { short: [105, 135], medium: [135, 165], long: [165, 210] },
+        includes: ['Colour consultation and placement plan', 'Partial or full-head foils, or hand-painted balayage', 'Toning for a seamless, luminous result', 'Blow dry finish'],
+      },
+      gloss: {
+        title: 'Gloss, Colour & Toning',
+        mins: { short: [60, 75], medium: [75, 105], long: [90, 120] },
+        includes: ['Colour consultation and shade match', 'All-over colour, root touch-up or gloss', 'Toning to refine warmth and shine', 'Blow dry finish'],
+      },
+      repair: {
+        title: 'Keratin & Repair Ritual',
+        mins: { short: [75, 105], medium: [105, 135], long: [135, 180] },
+        includes: ['Condition check of lengths and ends', 'Conditioning and repair treatment', 'Smoothing blow dry', 'Personalised aftercare plan to take home'],
+      },
+    };
+    const LENGTHS = { short: 'Short / Bob', medium: 'Medium / Shoulder', long: 'Long / Thick' };
+    const GOALS = {
+      fresh: { label: 'Fresh Maintenance', add: 0, note: 'A clean-up of shape and ends to keep your style fresh' },
+      bright: { label: 'Dimensional Brightening', add: 15, note: 'Brightness placed around the face for dimension' },
+      restore: { label: 'Restorative Smoothness', add: 15, note: 'Extra conditioning time for softness and shine' },
+    };
+
+    const fmt = (m) => {
+      const h = Math.floor(m / 60), r = m % 60;
+      if (!h) return `${r} min`;
+      return r ? `${h} hr ${r} min` : `${h} hr`;
+    };
+
+    const live = document.getElementById('plan-live');
+    const elTitle = document.getElementById('plan-title');
+    const elMeta = document.getElementById('plan-meta');
+    const elTime = document.getElementById('plan-time');
+    const elList = document.getElementById('plan-list');
+
+    const render = () => {
+      const data = new FormData(form);
+      const s = SERVICES[data.get('service')] || SERVICES.cut;
+      const len = data.get('length') || 'medium';
+      const g = GOALS[data.get('goal')] || GOALS.fresh;
+      const [lo, hi] = s.mins[len];
+      elTitle.textContent = s.title;
+      elMeta.textContent = `${LENGTHS[len]} · ${g.label}`;
+      elTime.textContent = `About ${fmt(lo + g.add)} to ${fmt(hi + g.add)}`;
+      elList.replaceChildren(...[...s.includes, g.note].map((t) => {
+        const li = document.createElement('li'); li.textContent = t; return li;
+      }));
+    };
+
+    form.addEventListener('change', () => {
+      if (reduced || !live) { render(); return; }
+      live.classList.add('is-swapping');
+      setTimeout(() => { render(); live.classList.remove('is-swapping'); }, 160);
+    });
+    render();
+  }
+
+  /* ---------------------------------------------------------
+     REVEALS + RATING COUNTER
      --------------------------------------------------------- */
   if (!reduced) {
     const revealIO = new IntersectionObserver((entries) => {
@@ -274,10 +385,6 @@
     });
 
     const counters = document.querySelectorAll('[data-count]');
-    counters.forEach((el) => {
-      const dec = parseInt(el.dataset.decimals || '0', 10);
-      el.textContent = (0).toFixed(dec);
-    });
     const countIO = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
@@ -285,11 +392,10 @@
         const el = en.target;
         const end = parseFloat(el.dataset.count);
         const dec = parseInt(el.dataset.decimals || '0', 10);
-        const t0 = performance.now(), dur = 1800;
+        const t0 = performance.now(), dur = 1600;
         const step = (t) => {
           const k = clamp((t - t0) / dur, 0, 1);
-          const v = end * (1 - Math.pow(1 - k, 4));
-          el.textContent = v.toFixed(dec);
+          el.textContent = (end * (1 - Math.pow(1 - k, 4))).toFixed(dec);
           if (k < 1) requestAnimationFrame(step); else el.textContent = end.toFixed(dec);
         };
         requestAnimationFrame(step);
@@ -299,47 +405,26 @@
   }
 
   /* ---------------------------------------------------------
-     SCROLL-LINKED: stacking cards, parallax, ribbon
+     SCROLL-LINKED: parallax, ribbon (transform only)
      --------------------------------------------------------- */
-  const cards = Array.from(document.querySelectorAll('.card'));
   const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
   const ribbon = document.querySelector('[data-ribbon]');
-
   if (!reduced) {
     let ticking = false;
-    const vh = () => window.innerHeight;
     const update = () => {
       ticking = false;
-      const h = vh();
-
-      // stacking cards: as the next card slides over, recede in 3D
-      cards.forEach((card, i) => {
-        const next = cards[i + 1];
-        if (!next) return;
-        const r = card.getBoundingClientRect();
-        const nr = next.getBoundingClientRect();
-        const k = clamp(1 - (nr.top - r.top) / r.height, 0, 1);
-        if (k <= 0.001) { card.style.transform = ''; card.style.filter = ''; return; }
-        card.style.transform = `scale(${(1 - k * 0.07).toFixed(4)}) rotateX(${(k * 5).toFixed(2)}deg)`;
-        card.style.filter = `brightness(${(1 - k * 0.18).toFixed(3)})`;
-      });
-
-      // parallax layers
+      const h = window.innerHeight;
       parallaxEls.forEach((el) => {
         const host = el.parentElement.getBoundingClientRect();
         if (host.bottom < -200 || host.top > h + 200) return;
         const centre = host.top + host.height / 2 - h / 2;
-        const speed = parseFloat(el.dataset.parallax) || 0;
-        el.style.transform = `translate3d(0, ${(centre * speed).toFixed(1)}px, 0)`;
+        el.style.transform = `translate3d(0, ${(centre * (parseFloat(el.dataset.parallax) || 0)).toFixed(1)}px, 0)`;
       });
-
-      // ribbon drifts with scroll
       if (ribbon) {
         const r = ribbon.getBoundingClientRect();
         if (r.bottom > 0 && r.top < h) {
           const half = ribbon.scrollWidth / 2;
-          const x = -((window.scrollY * 0.35) % half);
-          ribbon.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+          ribbon.style.transform = `translate3d(${(-((window.scrollY * 0.35) % half)).toFixed(1)}px, 0, 0)`;
         }
       }
     };
@@ -350,31 +435,7 @@
   }
 
   /* ---------------------------------------------------------
-     MICRO-INTERACTIONS — magnetic buttons, perspective tilt
-     --------------------------------------------------------- */
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!reduced && finePointer) {
-    document.querySelectorAll('.magnetic').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--bx', `${((e.clientX - r.left - r.width / 2) * 0.2).toFixed(1)}px`);
-        el.style.setProperty('--by', `${((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1)}px`);
-      });
-      el.addEventListener('pointerleave', () => { el.style.setProperty('--bx', '0px'); el.style.setProperty('--by', '0px'); });
-    });
-    document.querySelectorAll('.tilt').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = `perspective(1100px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg) translateZ(0)`;
-      });
-      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-    });
-  }
-
-  /* ---------------------------------------------------------
-     LIVE SYDNEY STATUS — Mon–Fri 9:00–18:00, Sat–Sun closed
+     LIVE SYDNEY STATUS: Mon to Fri 9am to 6pm
      --------------------------------------------------------- */
   const OPEN = 9 * 60, CLOSE = 18 * 60;
   const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -392,12 +453,12 @@
   function statusText({ day, mins }) {
     if (isWeekday(day) && mins >= OPEN && mins < CLOSE) {
       const left = CLOSE - mins;
-      return { open: true, text: left <= 60 ? `Open now · closes 6:00 pm (in ${left} min)` : 'Open now · until 6:00 pm today' };
+      return { open: true, text: left <= 60 ? `Open now · closes 6pm (in ${left} min)` : 'Open now · until 6pm today' };
     }
-    if (isWeekday(day) && mins < OPEN) return { open: false, text: 'Closed now · opens 9:00 am today' };
+    if (isWeekday(day) && mins < OPEN) return { open: false, text: 'Closed now · opens 9am today' };
     let n = (day + 1) % 7, ahead = 1;
     while (!isWeekday(n)) { n = (n + 1) % 7; ahead++; }
-    return { open: false, text: `Closed now · opens 9:00 am ${ahead === 1 ? 'tomorrow' : DAY_NAMES[n]}` };
+    return { open: false, text: `Closed now · opens 9am ${ahead === 1 ? 'tomorrow' : DAY_NAMES[n]}` };
   }
 
   function renderStatus() {
@@ -422,27 +483,20 @@
   setInterval(renderStatus, 60 * 1000);
 })();
 
-/* Preview deterrence: right-click, drag-save, save/view-source/print/DevTools shortcuts, copy outside form fields. */
+/* Asset protection: context menu, image drag, save and view-source shortcuts */
 (function () {
   'use strict';
-  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('contextmenu', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('input, textarea, select')) return;
+    e.preventDefault();
+  });
   document.addEventListener('dragstart', function (e) {
     var t = e.target;
-    if (t && /^(IMG|CANVAS|SVG)$/i.test(t.tagName)) e.preventDefault();
+    if (t && t.closest && t.closest('img, canvas, svg')) e.preventDefault();
   });
   document.addEventListener('keydown', function (e) {
     var k = (e.key || '').toLowerCase();
-    var mod = e.ctrlKey || e.metaKey;
-    var block = false;
-    if (e.key === 'F12') block = true;
-    else if (mod && !e.shiftKey && !e.altKey && (k === 's' || k === 'u' || k === 'p')) block = true;
-    else if (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
-    else if (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
-    if (block) { e.preventDefault(); e.stopPropagation(); }
-  });
-  document.addEventListener('copy', function (e) {
-    var t = e.target;
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
-    e.preventDefault();
+    if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'u')) e.preventDefault();
   });
 })();

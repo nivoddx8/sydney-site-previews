@@ -1,13 +1,16 @@
-/* Jackson & Perram Smash Repairs — scroll-scrubbed hero + editorial motion (vanilla JS) */
+/* Jackson & Perram Smash Repairs: spray-booth scroll sequence, repair assessment flow, live Sydney status */
 (() => {
   'use strict';
 
-  const FRAME_COUNT = 97;
+  const FRAME_COUNT = 40;
   const framePath = (i) => `./frames/frame_${String(i + 1).padStart(4, '0')}.webp`;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const root = document.documentElement;
-  const BG = '#0b0c0e';
+  const BG = '#0D0F12';
+  const VEIL = 'rgba(13,15,18,0.55)';
 
   if (!reduced) root.classList.add('js-motion');
 
@@ -15,23 +18,26 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ---------------------------------------------------------
-     HERO — canvas frame scrubbing
+     HERO: canvas frame scrubbing
      --------------------------------------------------------- */
   const hero = document.querySelector('.hero');
   const canvas = document.getElementById('hero-canvas');
   const ctx = canvas ? canvas.getContext('2d', { alpha: false }) : null;
+  const heroCopy = document.getElementById('hero-copy');
+  const heroScrim = document.getElementById('hero-scrim');
   const loaderBar = document.getElementById('loader-bar');
   const loaderNum = document.getElementById('loader-num');
   const progressBar = document.getElementById('hero-progress');
-  const hudFrame = document.getElementById('hud-frame');
-  const hudAngle = document.getElementById('hud-angle');
-  const hint = document.getElementById('hero-hint');
-  const chapters = Array.from(document.querySelectorAll('.chapter')).map((el) => ({
-    el,
-    inAt: parseFloat(el.dataset.in),
-    outAt: parseFloat(el.dataset.out),
-    lastO: -1,
-  }));
+  const pill = document.getElementById('chapter-pill');
+  const pillNo = document.getElementById('chapter-no');
+  const pillLabel = document.getElementById('chapter-label');
+
+  const CHAPTERS = [
+    { at: 0.0, no: '01', label: 'Downdraft booth' },
+    { at: 0.4, no: '02', label: 'Panel lines' },
+    { at: 0.62, no: '03', label: 'Colour match' },
+    { at: 0.84, no: '04', label: 'Final QA' },
+  ];
 
   const frames = new Array(FRAME_COUNT);
   const loaded = new Uint8Array(FRAME_COUNT);
@@ -39,7 +45,19 @@
   let currentFrame = -1;
   let smoothProgress = 0;
   let cw = 0, ch = 0, dpr = 1;
+  let copyBottomCss = 0;
   let needsDraw = true;
+  let heroCleared = false;
+  const softCanvas = document.createElement('canvas');
+  const softCtx = softCanvas.getContext('2d');
+  const plateCanvas = document.createElement('canvas');
+  const plateCtx = plateCanvas.getContext('2d');
+
+  function measureCopy() {
+    if (!heroCopy) return;
+    copyBottomCss = heroCopy.offsetTop + heroCopy.offsetHeight;
+    needsDraw = true;
+  }
 
   function sizeCanvas() {
     if (!canvas) return;
@@ -53,7 +71,7 @@
     }
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    needsDraw = true;
+    measureCopy();
   }
 
   function nearestLoaded(i) {
@@ -66,78 +84,113 @@
     return -1;
   }
 
-  /* Landscape: object-fit: cover. Portrait: a cinematic "plate" — the frame is
-     scaled so the whole car stays in view (≈58% of the frame width), placed in the
-     upper half, with its edges feathered into the page background so the copy
-     below sits on clean dark space. */
-  function drawFrame(index) {
+  // Subject (the SUV) sits right of centre early in the sequence and drifts centre later.
+  const focusX = (fi) => lerp(0.66, 0.52, fi / (FRAME_COUNT - 1));
+
+  function drawCover(img, fx) {
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const s = Math.max(cw / iw, ch / ih);
+    const dw = iw * s, dh = ih * s;
+    const dx = clamp(cw * 0.5 - fx * dw, cw - dw, 0);
+    const dy = (ch - dh) * 0.5;
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  /* Landscape: object-fit cover, focused on the subject.
+     Portrait: the full 16:9 frame drawn as a sharp plate over a veiled cover of the
+     same frame. At the top of the page the plate sits below the copy; as the copy
+     clears it grows and centres so the sequence owns the viewport. */
+  function drawFrame(index, p) {
     const idx = nearestLoaded(index);
     if (idx < 0) return false;
     const img = frames[idx];
-    const iw = img.naturalWidth, ih = img.naturalHeight;
-    const aspect = cw / ch;
+    const fx = focusX(idx);
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, cw, ch);
 
-    if (aspect >= 1) {
-      const scale = Math.max(cw / iw, ch / ih);
-      const dw = iw * scale, dh = ih * scale;
-      const dx = clamp(cw * 0.5 - dw * 0.5, cw - dw, 0);
-      const dy = clamp(ch * 0.5 - dh * 0.5, ch - dh, 0);
-      ctx.drawImage(img, dx, dy, dw, dh);
-    } else {
-      const visible = aspect < 0.6 ? 0.58 : 0.72;
-      let scale = cw / (iw * visible);
-      scale = Math.max(scale, (ch * 0.42) / ih);
-      const dw = iw * scale, dh = ih * scale;
-      const dx = cw * 0.5 - dw * 0.5;
-      const dy = Math.max(0, ch * 0.36 - dh * 0.5);
-      ctx.drawImage(img, dx, dy, dw, dh);
-      // feather top & bottom edges into the background
-      let g = ctx.createLinearGradient(0, dy, 0, dy + dh * 0.22);
-      g.addColorStop(0, BG); g.addColorStop(1, 'rgba(11,12,14,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, dy - 1, cw, dh * 0.22 + 1);
-      g = ctx.createLinearGradient(0, dy + dh * 0.7, 0, dy + dh);
-      g.addColorStop(0, 'rgba(11,12,14,0)'); g.addColorStop(1, BG);
-      ctx.fillStyle = g; ctx.fillRect(0, dy + dh * 0.7, cw, dh * 0.3 + 1);
+    if (cw >= ch) {
+      drawCover(img, fx);
+      return idx === index;
     }
+
+    // soft background: the same frame at very low resolution, upscaled (cheap blur) and veiled
+    const sw = Math.max(8, Math.round(cw / 28)), sh = Math.max(8, Math.round(ch / 28));
+    if (softCanvas.width !== sw || softCanvas.height !== sh) { softCanvas.width = sw; softCanvas.height = sh; }
+    {
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const s = Math.max(sw / iw, sh / ih);
+      const bw = iw * s, bh = ih * s;
+      softCtx.drawImage(img, clamp(sw * 0.5 - fx * bw, sw - bw, 0), (sh - bh) * 0.5, bw, bh);
+    }
+    ctx.drawImage(softCanvas, 0, 0, cw, ch);
+    ctx.fillStyle = VEIL;
+    ctx.fillRect(0, 0, cw, ch);
+
+    const ar = img.naturalWidth / img.naturalHeight;
+    const k = easeIO(clamp((p - 0.04) / 0.18, 0, 1));
+    const top0 = copyBottomCss * dpr + 14 * dpr;
+    const bottom0 = ch - 12 * dpr;
+    const dh0 = Math.max(bottom0 - top0, ch * 0.28);
+    const cy0 = Math.min(top0 + dh0 * 0.5, ch - dh0 * 0.5);
+    const dw1 = cw * 2.0;
+    const dh1 = Math.min(dw1 / ar, ch * 0.62);
+    const dh = lerp(dh0, dh1, k);
+    const dw = dh * ar;
+    const cy = lerp(cy0, ch * 0.47, k);
+    const dy = cy - dh * 0.5;
+    const dx = dw > cw ? clamp(cw * 0.5 - fx * dw, cw - dw, 0) : (cw - dw) * 0.5;
+
+    // sharp plate with a true alpha feather on its top and bottom edges
+    const ph = Math.ceil(dh);
+    if (plateCanvas.width !== cw || plateCanvas.height !== ph) { plateCanvas.width = cw; plateCanvas.height = ph; }
+    plateCtx.globalCompositeOperation = 'source-over';
+    plateCtx.clearRect(0, 0, cw, ph);
+    plateCtx.imageSmoothingQuality = 'high';
+    plateCtx.drawImage(img, dx, 0, dw, dh);
+    plateCtx.globalCompositeOperation = 'destination-in';
+    const g = plateCtx.createLinearGradient(0, 0, 0, ph);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(0.2, 'rgba(0,0,0,1)');
+    g.addColorStop(0.8, 'rgba(0,0,0,1)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    plateCtx.fillStyle = g;
+    plateCtx.fillRect(0, 0, cw, ph);
+    ctx.drawImage(plateCanvas, 0, dy);
     return idx === index;
   }
 
   function setLoader(n) {
-    const p = n / FRAME_COUNT;
-    if (loaderBar) loaderBar.style.transform = `scaleX(${p})`;
-    if (loaderNum) loaderNum.textContent = `${Math.round(p * 100)}%`;
+    const pct = Math.min(100, Math.round((n / FRAME_COUNT) * 100));
+    if (loaderBar) loaderBar.style.transform = `scaleX(${pct / 100})`;
+    if (loaderNum) loaderNum.textContent = `${pct}%`;
   }
 
   function loadFrame(i, attempt = 0) {
     return new Promise((resolve) => {
       const img = new Image();
-      frames[i] = img; // strong reference so the request is never dropped mid-flight
+      frames[i] = img;
       img.decoding = 'async';
       let settled = false;
       const done = () => {
         if (settled) return; settled = true;
-        loaded[i] = 1; loadedCount++;
+        if (!loaded[i]) { loaded[i] = 1; loadedCount++; }
         setLoader(loadedCount); needsDraw = true; resolve();
       };
       const fail = () => {
         if (settled) return; settled = true;
-        if (attempt < 4) { setTimeout(() => loadFrame(i, attempt + 1).then(resolve), 200 * (attempt + 1)); return; }
-        frames[i] = null; loadedCount++; setLoader(loadedCount); resolve();
+        if (attempt < 3) { setTimeout(() => loadFrame(i, attempt + 1).then(resolve), 250 * (attempt + 1)); return; }
+        frames[i] = null; resolve();
       };
-      img.onload = () => {
-        if (img.decode) img.decode().then(done, done); else done();
-      };
+      img.onload = () => { if (img.decode) img.decode().then(done, done); else done(); };
       img.onerror = fail;
       img.src = framePath(i);
     });
   }
 
   async function preloadFrames() {
-    // priority: first frame → every 8th (coarse scrub available fast) → last → the rest
+    // frame_0001 first, then keyframes (every 5th + last) for a coarse scrub, then the rest
     const order = [0];
-    for (let i = 8; i < FRAME_COUNT; i += 8) order.push(i);
+    for (let i = 4; i < FRAME_COUNT; i += 5) order.push(i);
     if (!order.includes(FRAME_COUNT - 1)) order.push(FRAME_COUNT - 1);
     const seen = new Set(order);
     for (let i = 0; i < FRAME_COUNT; i++) if (!seen.has(i)) order.push(i);
@@ -148,9 +201,9 @@
 
     let ptr = 1;
     const worker = async () => { while (ptr < order.length) await loadFrame(order[ptr++]); };
-    await Promise.all(Array.from({ length: 6 }, worker));
+    await Promise.all(Array.from({ length: 4 }, worker));
+    setLoader(FRAME_COUNT);
     hero.classList.add('is-loaded');
-    hero.dataset.framesLoaded = String(loaded.reduce((a, b) => a + b, 0));
   }
 
   function heroProgress() {
@@ -159,52 +212,55 @@
     return total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
   }
 
-  const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let lastCopyO = -1;
+  function updateHeroCopy(p) {
+    const t = easeIO(clamp((p - 0.04) / 0.18, 0, 1));
+    const o = 1 - t;
+    if (Math.abs(o - lastCopyO) < 0.001) return;
+    lastCopyO = o;
+    heroCopy.style.opacity = o.toFixed(3);
+    heroCopy.style.transform = t > 0 ? `translate3d(0, ${(-56 * t).toFixed(1)}px, 0)` : '';
+    if (heroScrim) heroScrim.style.opacity = o.toFixed(3);
+    const off = o < 0.05;
+    heroCopy.style.pointerEvents = off ? 'none' : '';
+    heroCopy.inert = off;
+    if (off) heroCopy.setAttribute('aria-hidden', 'true'); else heroCopy.removeAttribute('aria-hidden');
+    if (off !== heroCleared) { heroCleared = off; updateMbar(); }
+  }
 
-  function updateChapters(p) {
-    const fade = 0.035; // short fades → long fully-opaque plateau per chapter
-    for (const c of chapters) {
-      let o;
-      if (p < c.inAt) o = 0;
-      else if (p < c.inAt + fade) o = (p - c.inAt) / fade;
-      else if (p <= c.outAt - fade) o = 1;
-      else if (p < c.outAt) o = (c.outAt - p) / fade;
-      else o = 0;
-      o = easeIO(clamp(o, 0, 1));
-      if (Math.abs(o - c.lastO) < 0.001) continue;
-      c.lastO = o;
-      const mid = (c.inAt + c.outAt) / 2;
-      const y = (1 - o) * (p < mid ? 36 : -36);
-      c.el.style.opacity = o.toFixed(3);
-      c.el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-      c.el.classList.toggle('is-live', o > 0.5);
-      if (o < 0.05) c.el.setAttribute('aria-hidden', 'true'); else c.el.removeAttribute('aria-hidden');
-      c.el.inert = o < 0.5;
+  let lastChapter = -1;
+  function updatePill(p) {
+    if (!pill) return;
+    pill.classList.toggle('is-on', p > 0.18 && p < 0.995);
+    let c = 0;
+    for (let i = 0; i < CHAPTERS.length; i++) if (p >= CHAPTERS[i].at) c = i;
+    if (c !== lastChapter) {
+      lastChapter = c;
+      pillNo.textContent = CHAPTERS[c].no;
+      pillLabel.textContent = CHAPTERS[c].label;
     }
+    if (progressBar) progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
   }
 
   let heroVisible = true;
-  let lastHud = -1;
+  let lastDrawP = -1;
   function tick() {
     if (heroVisible) {
       const target = heroProgress();
       const delta = target - smoothProgress;
-      smoothProgress += Math.abs(delta) < 0.0004 ? delta : delta * 0.11;
+      smoothProgress += Math.abs(delta) < 0.0004 ? delta : delta * 0.14;
+      const p = smoothProgress;
 
-      const frameIndex = Math.round(smoothProgress * (FRAME_COUNT - 1));
-      if (frameIndex !== currentFrame || needsDraw) {
-        const exact = drawFrame(frameIndex);
+      const frameIndex = Math.round(p * (FRAME_COUNT - 1));
+      const portraitMoving = cw < ch && p < 0.24 && Math.abs(p - lastDrawP) > 0.0005;
+      if (frameIndex !== currentFrame || needsDraw || portraitMoving) {
+        const exact = drawFrame(frameIndex, p);
+        lastDrawP = p;
         if (exact) { currentFrame = frameIndex; needsDraw = false; }
-        else needsDraw = loadedCount < FRAME_COUNT; // keep trying until exact frame arrives
+        else needsDraw = loadedCount < FRAME_COUNT;
       }
-      updateChapters(smoothProgress);
-      if (progressBar) progressBar.style.transform = `scaleX(${smoothProgress.toFixed(4)})`;
-      if (frameIndex !== lastHud) {
-        lastHud = frameIndex;
-        if (hudFrame) hudFrame.textContent = String(frameIndex + 1).padStart(3, '0');
-        if (hudAngle) hudAngle.textContent = (smoothProgress * 180).toFixed(1).padStart(5, '0');
-      }
-      if (hint) hint.style.opacity = smoothProgress > 0.03 ? '0' : '1';
+      updateHeroCopy(p);
+      updatePill(p);
     }
     requestAnimationFrame(tick);
   }
@@ -217,17 +273,14 @@
       clearTimeout(rt);
       rt = setTimeout(() => { sizeCanvas(); currentFrame = -1; }, 80);
     });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureCopy);
     new IntersectionObserver((entries) => { heroVisible = entries[0].isIntersecting; }).observe(hero);
-    updateChapters(0);
+    updateHeroCopy(0);
     requestAnimationFrame(tick);
-  } else if (hero) {
-    // Reduced motion: crisp static frame, every chapter visible
-    chapters.forEach((c) => { c.el.style.opacity = '1'; c.el.style.transform = 'none'; c.el.removeAttribute('aria-hidden'); });
-    if (hudFrame) hudFrame.textContent = '001';
   }
 
   /* ---------------------------------------------------------
-     NAV — frosted on scroll, hide on down-scroll, active link, mobile menu
+     NAV: solid on scroll, hide on down-scroll, active link, mobile menu
      --------------------------------------------------------- */
   const nav = document.getElementById('nav');
   const toggle = nav.querySelector('.nav__toggle');
@@ -237,10 +290,10 @@
 
   function onScrollNav() {
     const y = window.scrollY;
-    const heroEnd = hero ? hero.offsetTop + hero.offsetHeight - window.innerHeight * 0.9 : 200;
-    nav.classList.toggle('is-solid', y > heroEnd || (reduced && y > 40));
+    const heroEnd = hero ? hero.offsetTop + hero.offsetHeight : 400;
+    nav.classList.toggle('is-solid', y > 24);
     if (!menuOpen && !reduced) {
-      if (y > lastY + 4 && y > heroEnd + 300) nav.classList.add('is-hidden');
+      if (y > lastY + 4 && y > heroEnd + 200) nav.classList.add('is-hidden');
       else if (y < lastY - 4 || y < heroEnd) nav.classList.remove('is-hidden');
     }
     lastY = y;
@@ -286,10 +339,97 @@
       navLinks.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === `#${en.target.id}` ? 'true' : 'false'));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['workshop', 'services', 'process', 'reviews', 'visit'].forEach((id) => { const s = document.getElementById(id); if (s) sectionIO.observe(s); });
+  ['workshop', 'process', 'services', 'assess', 'reviews', 'visit'].forEach((id) => { const s = document.getElementById(id); if (s) sectionIO.observe(s); });
 
   /* ---------------------------------------------------------
-     RATING DIAL TICKS (static decoration)
+     MOBILE ACTION BAR: appears only once the hero call CTA is out of view,
+     hides again near the footer
+     --------------------------------------------------------- */
+  const heroCall = document.getElementById('hero-call');
+  const footer = document.getElementById('footer');
+  let ctaInView = true;
+  let footerNear = false;
+  function updateMbar() {
+    const show = (!ctaInView || heroCleared) && !footerNear;
+    document.body.classList.toggle('mbar-on', show);
+  }
+  if (heroCall) {
+    new IntersectionObserver((entries) => { ctaInView = entries[0].isIntersecting; updateMbar(); }, { threshold: 0 }).observe(heroCall);
+  }
+  if (footer) {
+    new IntersectionObserver((entries) => { footerNear = entries[0].isIntersecting; updateMbar(); }, { rootMargin: '0px 0px 80px 0px' }).observe(footer);
+  }
+
+  /* ---------------------------------------------------------
+     REPAIR ASSESSMENT FLOW
+     --------------------------------------------------------- */
+  const DAMAGE = {
+    bumper: { label: 'Bumper & scrape repair', code: 'BMP', text: 'We will check the bumper cover, mounts and paint around the scrape, then talk you through repair or replacement.' },
+    panel: { label: 'Panel & dent repair', code: 'PNL', text: 'We will assess the dent and access behind the panel, then explain whether it can be repaired or needs a replacement panel.' },
+    collision: { label: 'Multi-panel collision repair', code: 'COL', text: 'Damage across several panels needs an in-person assessment, so alignment and structure can be checked before the quote is written.' },
+    paint: { label: 'Paint & colour match', code: 'CLR', text: 'Paint is matched to your car so the refinished area blends with the panels around it, under any light.' },
+  };
+  const CLAIM = {
+    insurance: { label: 'insurance claim', code: 'INS', text: 'Have your claim number and insurer details handy. We prepare written quotes for your insurer.' },
+    private: { label: 'private repair', code: 'PVT', text: 'You get a straightforward assessment and a written quote before any work starts, so you know the scope up front.' },
+  };
+  const VEHICLE = {
+    sedan: { label: 'hatch / sedan', code: 'SED', text: '' },
+    suv: { label: 'SUV / 4WD', code: 'SUV', text: 'On larger SUV and 4WD panels, colour is blended carefully so the whole side reads evenly.' },
+    ute: { label: 'ute / commercial van', code: 'UTE', text: 'For work vehicles, call ahead so the repair can be planned around your working week.' },
+  };
+
+  const form = document.getElementById('assess-form');
+  const summary = document.querySelector('.summary');
+  const sTitle = document.getElementById('summary-title');
+  const sCode = document.getElementById('summary-code');
+  const sDamage = document.getElementById('summary-damage');
+  const sClaim = document.getElementById('summary-claim');
+  const sLive = document.getElementById('summary-live');
+  let sVehicle = null;
+
+  function renderSummary() {
+    if (!form) return;
+    const d = DAMAGE[form.elements.damage.value] || DAMAGE.bumper;
+    const c = CLAIM[form.elements.claim.value] || CLAIM.insurance;
+    const v = VEHICLE[form.elements.vehicle.value] || VEHICLE.sedan;
+    sTitle.textContent = `${d.label}, ${c.label}, ${v.label}`;
+    sCode.textContent = `${d.code} · ${c.code} · ${v.code}`;
+    sDamage.textContent = d.text;
+    sClaim.textContent = c.text;
+    if (v.text) {
+      if (!sVehicle) { sVehicle = document.createElement('p'); sVehicle.className = 'summary__p'; sLive.appendChild(sVehicle); }
+      sVehicle.textContent = v.text;
+    } else if (sVehicle) { sVehicle.remove(); sVehicle = null; }
+  }
+  function flash() {
+    if (!summary || reduced) return;
+    summary.classList.remove('is-flash'); void summary.offsetWidth; summary.classList.add('is-flash');
+  }
+  if (form) {
+    form.addEventListener('change', () => { renderSummary(); flash(); });
+    renderSummary();
+  }
+
+  document.querySelectorAll('.svc__item').forEach((tile) => {
+    tile.addEventListener('click', (e) => {
+      if (!form) return;
+      e.preventDefault();
+      const dmg = tile.dataset.damage, claim = tile.dataset.claim;
+      let focusEl = null;
+      if (dmg) { const r = form.querySelector(`input[name="damage"][value="${dmg}"]`); if (r) { r.checked = true; focusEl = r; } }
+      if (claim) { const r = form.querySelector(`input[name="claim"][value="${claim}"]`); if (r) { r.checked = true; focusEl = focusEl || r; } }
+      renderSummary();
+      const target = document.getElementById('assess');
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', '#assess');
+      if (focusEl) setTimeout(() => focusEl.focus({ preventScroll: true }), reduced ? 0 : 650);
+      setTimeout(flash, reduced ? 0 : 700);
+    });
+  });
+
+  /* ---------------------------------------------------------
+     RATING DIAL TICKS
      --------------------------------------------------------- */
   const ticksG = document.querySelector('.rating__ticks');
   if (ticksG) {
@@ -309,21 +449,20 @@
   }
 
   /* ---------------------------------------------------------
-     REVEALS + COUNTERS
+     REVEALS + COUNTER
      --------------------------------------------------------- */
   if (!reduced) {
     const revealIO = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     document.querySelectorAll('.reveal').forEach((el) => {
       const sibs = Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal'));
-      el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 0.08}s`);
+      el.style.setProperty('--d', `${Math.min(Math.max(sibs.indexOf(el), 0), 5) * 0.07}s`);
       revealIO.observe(el);
     });
 
-    const counters = document.querySelectorAll('[data-count]');
     const countIO = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
@@ -331,26 +470,23 @@
         const el = en.target;
         const end = parseFloat(el.dataset.count);
         const dec = parseInt(el.dataset.decimals || '0', 10);
-        const fmt = (v) => v.toFixed(dec);
-        const t0 = performance.now(), dur = 1800;
+        const t0 = performance.now(), dur = 1500;
         const step = (t) => {
           const k = clamp((t - t0) / dur, 0, 1);
-          el.textContent = fmt(end * (1 - Math.pow(1 - k, 4)));
-          if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(end);
+          el.textContent = (end * (1 - Math.pow(1 - k, 4))).toFixed(dec);
+          if (k < 1) requestAnimationFrame(step); else el.textContent = end.toFixed(dec);
         };
-        el.textContent = fmt(0);
         requestAnimationFrame(step);
       });
     }, { threshold: 0.5 });
-    counters.forEach((c) => countIO.observe(c));
+    document.querySelectorAll('[data-count]').forEach((c) => countIO.observe(c));
   }
 
   /* ---------------------------------------------------------
-     SCROLL-LINKED: stacking cards, parallax, process rail
+     SCROLL-LINKED: sticky depth cards, parallax
      --------------------------------------------------------- */
   const cards = Array.from(document.querySelectorAll('.card'));
   const parallax = Array.from(document.querySelectorAll('.parallax'));
-  const stepsEl = document.getElementById('steps');
   if (!reduced) {
     let ticking = false;
     const update = () => {
@@ -361,65 +497,32 @@
         if (!next) return;
         const r = card.getBoundingClientRect();
         const nr = next.getBoundingClientRect();
-        const k = clamp(1 - (nr.top - r.top) / r.height, 0, 1); // 1 → fully covered
-        card.style.transform = k > 0.001
-          ? `perspective(1400px) translate3d(0, ${(-k * 10).toFixed(1)}px, ${(-k * 60).toFixed(1)}px) rotateX(${(k * 4).toFixed(2)}deg) scale(${(1 - k * 0.04).toFixed(4)})`
-          : '';
-        card.style.filter = k > 0.01 ? `brightness(${(1 - k * 0.35).toFixed(3)})` : '';
+        const k = clamp(1 - (nr.top - r.top) / r.height, 0, 1);
+        card.style.transform = k > 0.001 ? `scale(${(1 - k * 0.05).toFixed(4)})` : '';
+        card.style.opacity = k > 0.001 ? (1 - k * 0.35).toFixed(3) : '';
       });
       parallax.forEach((img) => {
         const box = img.parentElement.getBoundingClientRect();
         if (box.bottom < -100 || box.top > vh + 100) return;
-        const off = (box.top + box.height / 2 - vh / 2) / vh; // -1..1
+        const off = (box.top + box.height / 2 - vh / 2) / vh;
         const speed = parseFloat(img.dataset.speed || '0.1');
-        img.style.transform = `translate3d(0, ${(-off * speed * 100).toFixed(2)}%, 0) scale(1.02)`;
+        img.style.transform = `translate3d(0, ${(-off * speed * 100).toFixed(2)}%, 0)`;
       });
-      if (stepsEl) {
-        const r = stepsEl.getBoundingClientRect();
-        const p = clamp((vh * 0.8 - r.top) / (r.height + vh * 0.3), 0, 1);
-        stepsEl.style.setProperty('--p', p.toFixed(3));
-      }
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     update();
-  } else if (stepsEl) {
-    stepsEl.style.setProperty('--p', '1');
   }
 
   /* ---------------------------------------------------------
-     MICRO-INTERACTIONS — magnetic buttons, perspective tilt, glow
-     --------------------------------------------------------- */
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!reduced && finePointer) {
-    document.querySelectorAll('.magnetic').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--bx', `${((e.clientX - r.left - r.width / 2) * 0.2).toFixed(1)}px`);
-        el.style.setProperty('--by', `${((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1)}px`);
-      });
-      el.addEventListener('pointerleave', () => { el.style.setProperty('--bx', '0px'); el.style.setProperty('--by', '0px'); });
-    });
-    document.querySelectorAll('.tilt').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = `perspective(1000px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg) translateZ(6px)`;
-        el.style.setProperty('--mx', `${((px + 0.5) * 100).toFixed(1)}%`);
-        el.style.setProperty('--my', `${((py + 0.5) * 100).toFixed(1)}%`);
-      });
-      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-    });
-  }
-
-  /* ---------------------------------------------------------
-     LIVE STATUS — Australia/Sydney, Mon–Fri 7:00 am – 4:30 pm
+     LIVE STATUS: Australia/Sydney, Mon to Fri 7:00 am to 4:30 pm
      --------------------------------------------------------- */
   const statusWrap = document.getElementById('open-status-wrap');
   const statusEl = document.getElementById('open-status');
   const clockEl = document.getElementById('syd-clock');
+  const heroClock = document.getElementById('hero-clock');
+  const heroClockWrap = document.getElementById('hero-clock-wrap');
   const OPEN = 7 * 60, CLOSE = 16 * 60 + 30;
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const isWeekday = (d) => d >= 1 && d <= 5;
@@ -428,64 +531,54 @@
     const parts = new Intl.DateTimeFormat('en-AU', {
       timeZone: 'Australia/Sydney', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
     }).formatToParts(new Date());
-    const get = (t) => parts.find((p) => p.type === t).value;
+    const get = (t) => parts.find((x) => x.type === t).value;
     const day = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[get('weekday')];
     const h = parseInt(get('hour'), 10) % 24, m = parseInt(get('minute'), 10);
     return { day, mins: h * 60 + m, h, m };
   }
 
   function updateStatus() {
-    if (!statusEl) return;
     try {
       const { day, mins, h, m } = sydneyNow();
       const open = isWeekday(day) && mins >= OPEN && mins < CLOSE;
+      const early = isWeekday(day) && mins < OPEN;
+      const time = `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
       let text;
-      if (open) {
-        const left = CLOSE - mins;
-        text = left <= 60 ? `Open now · closing soon (4:30 pm)` : 'Open now · until 4:30 pm';
-      } else if (isWeekday(day) && mins < OPEN) {
-        text = 'Closed now · opens 7:00 am today';
-      } else {
+      if (open) text = CLOSE - mins <= 60 ? 'Open now · closing 4:30 pm' : 'Open now · until 4:30 pm';
+      else if (early) text = 'Closed now · opens 7:00 am today';
+      else {
         let d = (day + 1) % 7, n = 1;
         while (!isWeekday(d)) { d = (d + 1) % 7; n++; }
         text = `Closed now · opens 7:00 am ${n === 1 ? 'tomorrow' : DAYS[d]}`;
       }
-      statusEl.textContent = text;
-      statusWrap.classList.toggle('is-closed', !open);
-      if (clockEl) {
-        const hh = ((h + 11) % 12) + 1;
-        clockEl.textContent = `Sydney ${hh}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
-      }
+      if (statusEl) statusEl.textContent = text;
+      if (statusWrap) statusWrap.classList.toggle('is-closed', !open);
+      if (clockEl) clockEl.textContent = `Sydney ${time}`;
+      if (heroClock) heroClock.textContent = `Sydney ${time} · ${open ? 'Open now' : early ? 'Opens 7 am' : 'Closed'}`;
+      if (heroClockWrap) { heroClockWrap.classList.toggle('is-open', open); heroClockWrap.classList.toggle('is-closed', !open); }
       document.querySelectorAll('.hours tr[data-day]').forEach((row) => {
         row.classList.toggle('is-today', Number(row.dataset.day) === day);
       });
     } catch (_) { /* keep static hours label */ }
   }
   updateStatus();
-  setInterval(updateStatus, 30000);
+  setInterval(updateStatus, 20000);
 })();
 
-/* Preview deterrence: right-click, drag-save, save/view-source/print/DevTools shortcuts, copy outside form fields. */
+/* Asset protection: context menu, image drag, save and view-source shortcuts */
 (function () {
   'use strict';
-  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('contextmenu', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('input, textarea, select')) return;
+    e.preventDefault();
+  });
   document.addEventListener('dragstart', function (e) {
     var t = e.target;
-    if (t && /^(IMG|CANVAS|SVG)$/i.test(t.tagName)) e.preventDefault();
+    if (t && t.closest && t.closest('img, canvas, svg')) e.preventDefault();
   });
   document.addEventListener('keydown', function (e) {
     var k = (e.key || '').toLowerCase();
-    var mod = e.ctrlKey || e.metaKey;
-    var block = false;
-    if (e.key === 'F12') block = true;
-    else if (mod && !e.shiftKey && !e.altKey && (k === 's' || k === 'u' || k === 'p')) block = true;
-    else if (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
-    else if (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
-    if (block) { e.preventDefault(); e.stopPropagation(); }
-  });
-  document.addEventListener('copy', function (e) {
-    var t = e.target;
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
-    e.preventDefault();
+    if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'u')) { e.preventDefault(); e.stopPropagation(); }
   });
 })();

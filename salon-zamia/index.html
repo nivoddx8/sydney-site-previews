@@ -3,24 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Salon Zamia — Neighbourhood Hair Studio · 158 Bondi Rd, Bondi NSW</title>
-  <meta name="description" content="Salon Zamia is a neighbourhood hair studio at 158 Bondi Road, Bondi. Thoughtful cuts, luminous foils and restorative blow dries, rated 4.9 from 18 Google reviews. Open Monday to Friday, 9am to 6pm. Call (02) 9387 1062 to book.">
+  <title>Salon Zamia · Bondi Road Hair Studio · 158 Bondi Rd, Bondi NSW</title>
+  <meta name="description" content="Salon Zamia is a Bondi Road hair studio for luminous colour, foils and effortless cuts. Rated 4.9 from 18 Google reviews. Open Monday to Friday, 9am to 6pm. Call (02) 9387 1062 to book.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f3ebdf">
+  <meta name="theme-color" content="#F6F1EA">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:site_name" content="Salon Zamia">
+  <meta property="og:title" content="Salon Zamia · Bondi Road hair studio">
+  <meta property="og:description" content="Luminous colour, foils and effortless cuts at 158 Bondi Rd, Bondi. Rated 4.9 from 18 Google reviews. Bookings by phone: (02) 9387 1062.">
+  <meta property="og:image" content="./hero-poster.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preload" as="image" href="./hero-poster.webp" type="image/webp">
+  <link rel="preload" as="image" href="./frames/frame_0001.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Salon Zamia",
+    "description": "Bondi Road hair studio for luminous colour, foils, cuts, blow dries and repair rituals. Bookings by phone.",
+    "image": "./hero-poster.webp",
+    "telephone": "+61 2 9387 1062",
+    "priceRange": "Quote on consultation",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "158 Bondi Rd",
+      "addressLocality": "Bondi",
+      "addressRegion": "NSW",
+      "postalCode": "2026",
+      "addressCountry": "AU"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    }],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "18",
+      "bestRating": "5"
+    },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Salon+Zamia+158+Bondi+Rd+Bondi+NSW+2026"
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ============ NAV ============ -->
+  <!-- NAV -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a class="brand" href="#top" aria-label="Salon Zamia — back to top">
+      <a class="brand" href="#top" aria-label="Salon Zamia, back to top">
         <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
             <circle cx="20" cy="20" r="18.5"/>
@@ -33,12 +73,12 @@
         <span class="brand__word">Salon <em>Zamia</em></span>
       </a>
       <nav class="nav__links" aria-label="Primary">
-        <a href="#approach">Approach</a>
-        <a href="#services">Services</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#planner">Planner</a>
         <a href="#reviews">Reviews</a>
         <a href="#visit">Visit</a>
       </nav>
-      <a class="btn btn--ink nav__cta magnetic" href="tel:0293871062">
+      <a class="btn btn--ink nav__cta" href="tel:0293871062">
         <span class="status-dot" data-status-dot aria-hidden="true"></span> Call (02) 9387 1062
       </a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -47,80 +87,59 @@
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
       <nav aria-label="Mobile">
-        <a href="#approach"><span>01</span>Approach</a>
-        <a href="#services"><span>02</span>Services</a>
+        <a href="#lookbook"><span>01</span>Lookbook</a>
+        <a href="#planner"><span>02</span>Planner</a>
         <a href="#reviews"><span>03</span>Reviews</a>
         <a href="#visit"><span>04</span>Visit</a>
       </nav>
       <div class="mobile-menu__foot">
         <a class="btn btn--ink" href="tel:0293871062">Call (02) 9387 1062</a>
-        <p>158 Bondi Rd, Bondi NSW 2026<br>Mon–Fri 9:00 am – 6:00 pm · Sat–Sun closed</p>
+        <p>158 Bondi Rd, Bondi NSW 2026<br>Mon to Fri, 9am to 6pm · Sat and Sun closed</p>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============ HERO: scroll-scrubbed canvas ============ -->
-    <section class="hero" id="top" aria-label="Salon Zamia — introduction">
+    <!-- HERO: scroll-scrubbed sunlit studio sequence -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__sticky">
-        <img class="hero__poster" src="./hero-poster.webp" alt="" aria-hidden="true" width="1280" height="720" fetchpriority="high">
+        <img class="hero__poster" src="./hero-poster.webp" alt="" width="1080" height="608" fetchpriority="high">
         <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero__scrim" aria-hidden="true"></div>
-        <div class="hero__grain" aria-hidden="true"></div>
+        <div class="hero__mist" id="hero-mist" aria-hidden="true"></div>
+        <div class="grain" aria-hidden="true"></div>
+
+        <div class="hero__copy" id="hero-copy">
+          <p class="eyebrow">Hair studio · 158 Bondi Road</p>
+          <h1 class="hero__title" id="hero-title">Bondi Road hair studio for <em>luminous colour</em> and effortless cuts</h1>
+          <p class="hero__sub">Unhurried consultations, seamless foils and polished blow dries, shaped around your texture and your Bondi routine.</p>
+          <p class="hero__rating">
+            <span class="hero__stars" aria-hidden="true">★</span>
+            <span><strong>4.9</strong> · 18 Google reviews</span>
+          </p>
+          <div class="hero__ctas">
+            <a class="btn btn--ink" id="hero-call" href="tel:0293871062">Call (02) 9387 1062</a>
+            <a class="btn btn--ghost" href="#planner">Plan Your Visit</a>
+          </div>
+        </div>
 
         <div class="hero__loader" id="loader" role="status" aria-live="polite">
           <span class="hero__loader-label">Setting the light</span>
-          <span class="hero__loader-bar"><i id="loader-bar"></i></span>
+          <span class="hero__loader-bar" aria-hidden="true"><i id="loader-bar"></i></span>
           <span class="hero__loader-num" id="loader-num">0%</span>
         </div>
 
-        <div class="beats">
-          <div class="beat beat--1" data-in="-0.2" data-out="0.24">
-            <p class="eyebrow">Neighbourhood hair studio · Bondi Road</p>
-            <h1 class="beat__title">Salon<br><em>Zamia</em></h1>
-            <p class="beat__lede">Thoughtful cuts, luminous foils and restorative blow dries — at 158 Bondi Road.</p>
-          </div>
-
-          <div class="beat beat--2" data-in="0.25" data-out="0.5">
-            <p class="eyebrow"><span class="eyebrow__num">I</span> The consultation</p>
-            <h2 class="beat__h">Every appointment begins <em>unhurried.</em></h2>
-            <p class="beat__p">Shape, colour and finish, tailored to your texture, your routine and your Bondi lifestyle — after we’ve properly listened.</p>
-          </div>
-
-          <div class="beat beat--3" data-in="0.51" data-out="0.75">
-            <p class="eyebrow"><span class="eyebrow__num">II</span> The colour</p>
-            <h2 class="beat__h">Light, placed with <em>care.</em></h2>
-            <p class="beat__p">From seamless partial or full-head highlights to rescuing hair damaged by home treatments — kindness, skill and close attention to detail come first.</p>
-          </div>
-
-          <div class="beat beat--4" data-in="0.76" data-out="1.3">
-            <p class="eyebrow"><span class="eyebrow__num">III</span> The finish</p>
-            <h2 class="beat__h">Rated <em>4.9</em> by clients on Google.</h2>
-            <p class="beat__p">From 18 Google reviews. Appointments by phone, Monday to Friday.</p>
-            <div class="beat__ctas">
-              <a class="btn btn--ink magnetic" href="tel:0293871062">Call to book</a>
-              <a class="btn btn--ghost magnetic" href="#services">View services</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero__hint" id="hero-hint" aria-hidden="true">
-          <span>Scroll</span><i></i>
-        </div>
-        <div class="hero__chapters" aria-hidden="true">
-          <span data-ch="0">Zamia</span><span data-ch="1">I</span><span data-ch="2">II</span><span data-ch="3">III</span>
-        </div>
+        <p class="hero__chapter" id="hero-chapter" aria-hidden="true"><i></i><span id="hero-chapter-text">The consultation</span></p>
         <div class="hero__progress" aria-hidden="true"><i id="hero-progress"></i></div>
       </div>
     </section>
 
-    <!-- ============ APPROACH ============ -->
+    <!-- APPROACH -->
     <section class="approach" id="approach" aria-labelledby="approach-title">
       <div class="wrap approach__grid">
         <div class="approach__copy">
           <p class="eyebrow reveal">The approach</p>
           <h2 class="display reveal" id="approach-title">A studio that <em>listens</em> first.</h2>
-          <p class="lead reveal">Salon Zamia is a neighbourhood hair studio on Bondi Road, rated 4.9 by clients for attentive listening, thoughtful cuts, luminous foils and restorative blow dries.</p>
+          <p class="lead reveal">Salon Zamia is a hair studio on Bondi Road, rated 4.9 by clients for attentive listening, thoughtful cuts, luminous foils and restorative blow dries.</p>
           <p class="reveal">Every appointment begins with an unhurried consultation. We talk through shape, colour and finish, then tailor the work to your hair’s texture, how you style it day to day, and the salt-and-sun Bondi life it has to keep up with.</p>
           <ul class="pillars reveal" aria-label="What clients rate us for">
             <li><span>01</span>Attentive listening</li>
@@ -129,14 +148,14 @@
             <li><span>04</span>Restorative blow dries</li>
           </ul>
         </div>
-        <div class="approach__media" data-parallax-group>
-          <figure class="approach__photo approach__photo--main reveal tilt">
-            <img src="./salon-hero.jpg" alt="Illustrative image: a bright salon with sage-green walls, gold arched mirrors, sage velvet styling chairs, plants and a pale timber floor" width="1280" height="720" loading="lazy" decoding="async">
+        <div class="approach__media">
+          <figure class="approach__photo approach__photo--main reveal">
+            <img src="./frames/frame_0020.webp" alt="A stylist finishing long honey-blonde waves beside a travertine bench in a sunlit studio" width="1080" height="608" loading="lazy" decoding="async">
           </figure>
-          <figure class="approach__photo approach__photo--float reveal" data-parallax="-0.12">
-            <img src="./salon-detail.jpg" alt="Illustrative image: a black hair dryer, round brush, combs and scissors laid out on a timber bench" width="1152" height="864" loading="lazy" decoding="async">
+          <figure class="approach__photo approach__photo--float reveal" data-parallax="-0.08">
+            <img src="./salon-detail.jpg" alt="Scissors, combs, a round brush and a hair dryer laid out on a timber bench" width="1152" height="864" loading="lazy" decoding="async">
           </figure>
-          <p class="approach__tag reveal" data-parallax="0.08"><em>Shape · Colour · Finish</em></p>
+          <p class="approach__tag reveal"><em>Shape · Colour · Finish</em></p>
         </div>
       </div>
     </section>
@@ -148,86 +167,142 @@
       </div>
     </div>
 
-    <!-- ============ SERVICES: stacking cards ============ -->
-    <section class="services" id="services" aria-labelledby="services-title">
-      <div class="wrap services__head">
-        <div>
-          <p class="eyebrow reveal">Services · sample layout</p>
-          <h2 class="display reveal" id="services-title">Four ways we <em>look after</em> your hair.</h2>
+    <!-- LOOKBOOK -->
+    <section class="lookbook" id="lookbook" aria-labelledby="lookbook-title">
+      <div class="wrap lookbook__grid">
+        <div class="lookbook__intro">
+          <p class="eyebrow reveal">The lookbook</p>
+          <h2 class="display reveal" id="lookbook-title">Four ways we <em>look after</em> your hair.</h2>
+          <p class="reveal">Signature services, each shaped by a proper conversation first. Every quote is tailored to your hair and confirmed during a short phone consultation.</p>
+          <ol class="lookbook__index reveal" aria-label="Signature services">
+            <li><a href="#look-cut"><span>01</span>Cut &amp; Finish</a></li>
+            <li><a href="#look-foils"><span>02</span>Foils &amp; Highlights</a></li>
+            <li><a href="#look-blowdry"><span>03</span>Blow Dry &amp; Finish</a></li>
+            <li><a href="#look-repair"><span>04</span>Repair Ritual</a></li>
+          </ol>
+          <a class="btn btn--ghost reveal" href="#planner">Tailor your appointment</a>
         </div>
-        <p class="services__note reveal">This is a sample service layout for the concept. Salon Zamia hasn’t published prices — every service is <strong>price on request</strong>. Call the studio for a quote.</p>
-      </div>
 
-      <div class="wrap stack">
-        <article class="card card--stone" style="--i:0">
-          <div class="card__media"><img src="./salon-detail.jpg" alt="Illustrative image: scissors, combs, a round brush and a hair dryer on a timber bench" width="1152" height="864" loading="lazy" decoding="async" style="object-position:30% 60%"></div>
-          <div class="card__body">
-            <span class="card__num">01 — Cut</span>
-            <h3>Cut &amp; <em>Finish</em></h3>
-            <p>A consultation, a precision cut and a tailored blow dry, shaped around your texture and the way you actually wear your hair.</p>
-            <ul class="card__list">
-              <li><span>Cut &amp; Finish</span><i></i><span class="price">Price on request</span></li>
-              <li><span>Personalised aftercare advice</span><i></i><span class="price">Included</span></li>
-            </ul>
-          </div>
-        </article>
+        <div class="lookbook__cards">
+          <article class="look reveal" id="look-cut">
+            <figure class="look__media look__media--arch">
+              <img src="./frames/frame_0020.webp" alt="Stylist shaping long, softly waved hair in a sunlit Bondi studio" width="1080" height="608" loading="lazy" decoding="async" style="object-position:52% 40%">
+            </figure>
+            <div class="look__body">
+              <span class="look__num">01 · Cut</span>
+              <h3>Cut &amp; <em>Finish</em></h3>
+              <p>A consultation, a precision cut and a tailored blow dry, shaped around your texture and the way you actually wear your hair.</p>
+              <ul class="look__tags"><li>Precision cut</li><li>Tailored blow dry</li><li>Aftercare advice</li></ul>
+            </div>
+          </article>
 
-        <article class="card card--sand" style="--i:1">
-          <div class="card__media"><img src="./editorial.webp" alt="Illustrative image: an amber glass bottle and gold scissors on a travertine ledge in palm-leaf sunlight" width="1280" height="720" loading="lazy" decoding="async" style="object-position:52% 55%"></div>
-          <div class="card__body">
-            <span class="card__num">02 — Colour</span>
-            <h3>Foils &amp; <em>Highlights</em></h3>
-            <p>Seamless partial or full-head foils, plus all-over colour and root touch-ups — placed with close attention to detail.</p>
-            <ul class="card__list">
-              <li><span>Foils &amp; Highlights</span><i></i><span class="price">Price on request</span></li>
-              <li><span>All-Over Colour &amp; Roots</span><i></i><span class="price">Price on request</span></li>
-            </ul>
-          </div>
-        </article>
+          <article class="look look--offset reveal" id="look-foils">
+            <figure class="look__media">
+              <img src="./frames/frame_0038.webp" alt="Luminous dimensional blonde waves lifted in the light beside the ocean" width="1080" height="608" loading="lazy" decoding="async" style="object-position:42% 40%">
+            </figure>
+            <div class="look__body">
+              <span class="look__num">02 · Colour</span>
+              <h3>Foils &amp; <em>Highlights</em></h3>
+              <p>Seamless partial or full-head foils, plus all-over colour and root touch-ups, placed with close attention to detail.</p>
+              <ul class="look__tags"><li>Partial or full head</li><li>All-over colour</li><li>Root touch-ups</li></ul>
+            </div>
+          </article>
 
-        <article class="card card--sage" style="--i:2">
-          <div class="card__media"><img src="./salon-hero.jpg" alt="Illustrative image: sage styling chairs facing gold arched mirrors in a light-filled salon" width="1280" height="720" loading="lazy" decoding="async" style="object-position:40% 60%"></div>
-          <div class="card__body">
-            <span class="card__num">03 — Finish</span>
-            <h3>Blow Dry &amp; <em>Events</em></h3>
-            <p>Smooth, polished or voluminous — a Bondi finish that holds. Styling for events when the occasion calls for it.</p>
-            <ul class="card__list">
-              <li><span>Blow Dry</span><i></i><span class="price">Price on request</span></li>
-              <li><span>Styling for Events</span><i></i><span class="price">Price on request</span></li>
-            </ul>
-          </div>
-        </article>
+          <article class="look reveal" id="look-blowdry">
+            <figure class="look__media">
+              <img src="./hero-poster.webp" alt="Stylist finishing honey-blonde waves beside an arched brass mirror" width="1080" height="608" loading="lazy" decoding="async" style="object-position:70% 50%">
+            </figure>
+            <div class="look__body">
+              <span class="look__num">03 · Finish</span>
+              <h3>Blow Dry &amp; <em>Finish</em></h3>
+              <p>Smooth, polished or voluminous: a Bondi finish that holds. Styling for events when the occasion calls for it.</p>
+              <ul class="look__tags"><li>Blow dry</li><li>Event styling</li></ul>
+            </div>
+          </article>
 
-        <article class="card card--deep" style="--i:3">
-          <div class="card__media"><img src="./hero-poster.webp" alt="Illustrative image: an amber glass treatment bottle beside gold scissors on a sunlit travertine block" width="1280" height="720" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
-          <div class="card__body">
-            <span class="card__num">04 — Care</span>
-            <h3>Repair <em>Ritual</em></h3>
-            <p>A conditioning and repair ritual for hair that’s been through it — including hair damaged by home treatments — with aftercare advice to take home.</p>
-            <ul class="card__list">
-              <li><span>Conditioning &amp; Repair Ritual</span><i></i><span class="price">Price on request</span></li>
-              <li><span>Personalised aftercare advice</span><i></i><span class="price">Included</span></li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ COLOUR FEATURE ============ -->
-    <section class="feature" aria-labelledby="feature-title">
-      <div class="feature__media" aria-hidden="true">
-        <img src="./editorial.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" data-parallax="0.1">
-      </div>
-      <div class="wrap feature__inner">
-        <div class="feature__panel reveal">
-          <p class="eyebrow">On colour</p>
-          <h2 class="display display--sm" id="feature-title">Kindness, skill and <em>close attention,</em> before anything else.</h2>
-          <p>Whether it’s your first set of foils or a rescue after a home treatment went wrong, the work starts with an honest conversation about what your hair can do, and how to get it there gently.</p>
+          <article class="look look--offset look--type reveal" id="look-repair">
+            <div class="look__media look__media--type" aria-hidden="true">
+              <span class="look__arch"></span>
+              <span class="look__word">Repair</span>
+              <span class="look__word look__word--it">ritual</span>
+            </div>
+            <div class="look__body">
+              <span class="look__num">04 · Care</span>
+              <h3>Repair <em>Ritual</em></h3>
+              <p>A conditioning and repair ritual for hair that’s been through it, including hair damaged by home treatments, with aftercare advice to take home.</p>
+              <ul class="look__tags"><li>Conditioning</li><li>Repair treatment</li><li>Aftercare plan</li></ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ REVIEWS ============ -->
+    <!-- PLANNER -->
+    <section class="planner" id="planner" aria-labelledby="planner-title">
+      <div class="wrap">
+        <div class="planner__head">
+          <div>
+            <p class="eyebrow reveal">Tailor your appointment</p>
+            <h2 class="display reveal" id="planner-title">Plan your visit, <em>then call</em> to book.</h2>
+          </div>
+          <p class="planner__lede reveal">Kindness, skill and close attention come before anything else. Choose a focus, your hair length and your goal, and we will show you roughly how long you’ll be in the chair and what’s included.</p>
+        </div>
+
+        <div class="planner__grid">
+          <form class="planner__form reveal" id="planner-form" aria-label="Appointment planner">
+            <fieldset>
+              <legend><span>01</span>Service focus</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="service" value="cut" checked><span>Precision Cut &amp; Blow Dry</span></label>
+                <label class="chip"><input type="radio" name="service" value="foils"><span>Luminous Foils &amp; Balayage</span></label>
+                <label class="chip"><input type="radio" name="service" value="gloss"><span>Gloss, Colour &amp; Toning</span></label>
+                <label class="chip"><input type="radio" name="service" value="repair"><span>Keratin &amp; Repair Ritual</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span>02</span>Hair length</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="length" value="short"><span>Short / Bob</span></label>
+                <label class="chip"><input type="radio" name="length" value="medium" checked><span>Medium / Shoulder</span></label>
+                <label class="chip"><input type="radio" name="length" value="long"><span>Long / Thick</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span>03</span>Appointment goal</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="goal" value="fresh" checked><span>Fresh Maintenance</span></label>
+                <label class="chip"><input type="radio" name="goal" value="bright"><span>Dimensional Brightening</span></label>
+                <label class="chip"><input type="radio" name="goal" value="restore"><span>Restorative Smoothness</span></label>
+              </div>
+            </fieldset>
+          </form>
+
+          <aside class="plan reveal" aria-labelledby="plan-title">
+            <p class="plan__eyebrow">Your consultation note</p>
+            <div class="plan__live" id="plan-live" aria-live="polite">
+              <h3 class="plan__title" id="plan-title">Precision Cut &amp; Blow Dry</h3>
+              <p class="plan__meta" id="plan-meta">Medium / Shoulder · Fresh Maintenance</p>
+              <dl class="plan__time">
+                <dt>Estimated chair time</dt>
+                <dd id="plan-time">About 1 hr to 1 hr 15 min</dd>
+              </dl>
+              <p class="plan__label">What’s included</p>
+              <ul class="plan__list" id="plan-list">
+                <li>Unhurried consultation on shape and texture</li>
+                <li>Shampoo and conditioning</li>
+                <li>Precision cut tailored to how you wear your hair</li>
+                <li>Tailored blow dry finish</li>
+                <li>A clean-up of shape and ends to keep your style fresh</li>
+              </ul>
+            </div>
+            <p class="plan__note"><strong>Tailored quote confirmed during your brief phone consultation.</strong> Chair times are a guide and are confirmed when you book.</p>
+            <a class="btn btn--ink plan__cta" href="tel:0293871062">Call (02) 9387 1062 to Book</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="wrap">
         <div class="reviews__top">
@@ -239,23 +314,23 @@
             <div class="stars" aria-hidden="true">
               <svg viewBox="0 0 120 22"><defs><clipPath id="sc"><rect width="117.6" height="22"/></clipPath></defs><g clip-path="url(#sc)" fill="currentColor"><path id="st" d="M11 1.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L11 16.4 5.1 19.5l1.2-6.5L1.5 8.4l6.6-.9z"/><use href="#st" x="24"/><use href="#st" x="48"/><use href="#st" x="72"/><use href="#st" x="96"/></g></svg>
             </div>
-            <p class="rating__count">From <strong><span data-count="18" aria-hidden="true">18</span><span class="sr-only">18</span></strong> Google reviews</p>
+            <p class="rating__count">From <strong>18</strong> Google reviews</p>
           </div>
           <h2 class="display display--light reveal" id="reviews-title">In clients’ <em>own words.</em></h2>
         </div>
 
         <div class="quotes">
-          <figure class="quote quote--lg reveal tilt">
+          <figure class="quote reveal">
             <svg class="quote__mark" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M0 30V17C0 7 5 1.5 15 0l1.5 3.5C11 5 8.5 8.5 8.5 13H16v17H0Zm24 0V17C24 7 29 1.5 39 0l1 3.5C35 5 32.5 8.5 32.5 13H40v17H24Z"/></svg>
             <blockquote><p>He paid incredible attention to detail, and the outcome exceeded my expectations.</p></blockquote>
             <figcaption>Google Review · Foils &amp; Blow Dry</figcaption>
           </figure>
-          <figure class="quote reveal tilt">
+          <figure class="quote reveal">
             <svg class="quote__mark" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M0 30V17C0 7 5 1.5 15 0l1.5 3.5C11 5 8.5 8.5 8.5 13H16v17H0Zm24 0V17C24 7 29 1.5 39 0l1 3.5C35 5 32.5 8.5 32.5 13H40v17H24Z"/></svg>
             <blockquote><p>Thanks to him, I managed to salvage most of my hair.</p></blockquote>
             <figcaption>Google Review</figcaption>
           </figure>
-          <figure class="quote reveal tilt">
+          <figure class="quote reveal">
             <svg class="quote__mark" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M0 30V17C0 7 5 1.5 15 0l1.5 3.5C11 5 8.5 8.5 8.5 13H16v17H0Zm24 0V17C24 7 29 1.5 39 0l1 3.5C35 5 32.5 8.5 32.5 13H40v17H24Z"/></svg>
             <blockquote><p>Amazing haircut!</p></blockquote>
             <figcaption>Google Review</figcaption>
@@ -265,35 +340,35 @@
       </div>
     </section>
 
-    <!-- ============ VISIT ============ -->
+    <!-- VISIT -->
     <section class="visit" id="visit" aria-labelledby="visit-title">
       <div class="wrap visit__grid">
         <div class="visit__copy">
           <p class="eyebrow reveal">Visit the studio</p>
           <h2 class="display reveal" id="visit-title">158 Bondi Road, <em>Bondi.</em></h2>
-          <p class="status reveal" id="open-status" role="status"><span class="status-dot" aria-hidden="true"></span><span class="status__text">Mon–Fri 9:00 am – 6:00 pm</span></p>
+          <p class="status reveal" id="open-status" role="status"><span class="status-dot" aria-hidden="true"></span><span class="status__text">Mon to Fri, 9am to 6pm</span></p>
           <dl class="contact reveal">
             <div><dt>Address</dt><dd>158 Bondi Rd<br>Bondi NSW 2026</dd></div>
             <div><dt>Phone</dt><dd><a href="tel:0293871062">(02) 9387 1062</a></dd></div>
-            <div><dt>Bookings</dt><dd>By phone — call the studio to book.</dd></div>
+            <div><dt>Bookings</dt><dd>By phone only. Call the studio to book.</dd></div>
           </dl>
           <div class="visit__ctas reveal">
-            <a class="btn btn--ink magnetic" href="tel:0293871062">Call to book</a>
-            <a class="btn btn--ghost magnetic" href="https://www.google.com/maps/search/?api=1&amp;query=Salon+Zamia+158+Bondi+Rd+Bondi+NSW+2026" target="_blank" rel="noopener">Get directions <span class="sr-only">(opens in a new tab)</span></a>
+            <a class="btn btn--ink" href="tel:0293871062">Call to book</a>
+            <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Salon+Zamia+158+Bondi+Rd+Bondi+NSW+2026" target="_blank" rel="noopener">Get directions <span class="sr-only">(opens in a new tab)</span></a>
           </div>
         </div>
 
-        <div class="hours-card reveal tilt">
+        <div class="hours-card reveal">
           <h3 class="hours-card__title">Opening hours</h3>
           <p class="hours-card__tz">Sydney time</p>
           <table class="hours">
             <caption class="sr-only">Opening hours</caption>
             <tbody>
-              <tr data-day="1"><th scope="row">Monday</th><td>9:00 am – 6:00 pm</td></tr>
-              <tr data-day="2"><th scope="row">Tuesday</th><td>9:00 am – 6:00 pm</td></tr>
-              <tr data-day="3"><th scope="row">Wednesday</th><td>9:00 am – 6:00 pm</td></tr>
-              <tr data-day="4"><th scope="row">Thursday</th><td>9:00 am – 6:00 pm</td></tr>
-              <tr data-day="5"><th scope="row">Friday</th><td>9:00 am – 6:00 pm</td></tr>
+              <tr data-day="1"><th scope="row">Monday</th><td>9am to 6pm</td></tr>
+              <tr data-day="2"><th scope="row">Tuesday</th><td>9am to 6pm</td></tr>
+              <tr data-day="3"><th scope="row">Wednesday</th><td>9am to 6pm</td></tr>
+              <tr data-day="4"><th scope="row">Thursday</th><td>9am to 6pm</td></tr>
+              <tr data-day="5"><th scope="row">Friday</th><td>9am to 6pm</td></tr>
               <tr data-day="6"><th scope="row">Saturday</th><td>Closed</td></tr>
               <tr data-day="0"><th scope="row">Sunday</th><td>Closed</td></tr>
             </tbody>
@@ -302,48 +377,61 @@
       </div>
     </section>
 
-    <!-- ============ CLOSING CTA ============ -->
-    <section class="closing" aria-labelledby="closing-title">
+    <!-- CLOSING CTA -->
+    <section class="closing" id="closing" aria-labelledby="closing-title">
       <div class="closing__bg" aria-hidden="true">
-        <img src="./frames/frame_0097.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" data-parallax="0.12">
+        <img src="./frames/frame_0040.webp" alt="" width="1080" height="608" loading="lazy" decoding="async">
       </div>
       <div class="wrap closing__inner">
         <p class="eyebrow reveal">Appointments by phone</p>
         <h2 class="closing__title reveal" id="closing-title">Your next <em>good hair</em> day starts with a call.</h2>
-        <a class="closing__phone reveal magnetic" href="tel:0293871062">(02) 9387 1062</a>
-        <p class="closing__meta reveal">Monday – Friday · 9:00 am – 6:00 pm · 158 Bondi Rd, Bondi</p>
+        <a class="closing__phone reveal" href="tel:0293871062">(02) 9387 1062</a>
+        <p class="closing__meta reveal">Monday to Friday · 9am to 6pm · 158 Bondi Rd, Bondi</p>
       </div>
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
     <div class="wrap">
       <div class="footer__top">
         <div class="footer__brand">
           <span class="brand__word">Salon <em>Zamia</em></span>
-          <p>Neighbourhood hair studio on Bondi Road.</p>
+          <p>Hair studio on Bondi Road for luminous colour and effortless cuts.</p>
         </div>
         <div class="footer__col">
           <h2>Studio</h2>
           <p>158 Bondi Rd<br>Bondi NSW 2026</p>
+          <a class="footer__link" href="https://www.google.com/maps/search/?api=1&amp;query=Salon+Zamia+158+Bondi+Rd+Bondi+NSW+2026" target="_blank" rel="noopener">Get directions <span class="sr-only">(opens in a new tab)</span></a>
         </div>
         <div class="footer__col">
           <h2>Hours</h2>
-          <p>Mon–Fri 9:00 am – 6:00 pm<br>Sat–Sun closed</p>
+          <p>Mon to Fri, 9am to 6pm<br>Sat and Sun closed</p>
         </div>
         <div class="footer__col">
           <h2>Book</h2>
-          <p><a href="tel:0293871062">(02) 9387 1062</a><br>Appointments by phone</p>
+          <a class="footer__link footer__link--phone" href="tel:0293871062">(02) 9387 1062</a>
+          <p>Appointments by phone</p>
         </div>
       </div>
-      <p class="footer__disclaimer">Private design concept preview. Hero 3D motion sequence and editorial photography are AI-generated illustrative visuals. Service descriptions and placeholder pricing are illustrative only — no prices have been published or confirmed by Salon Zamia. Business details sourced from public listings (Google Maps, Birdeye, Fresha).</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a class="footer__link" href="#lookbook">Lookbook</a>
+        <a class="footer__link" href="#planner">Planner</a>
+        <a class="footer__link" href="#reviews">Reviews</a>
+        <a class="footer__link" href="#visit">Visit</a>
+      </nav>
       <div class="footer__bottom">
-        <span>© <span id="year">2026</span> Salon Zamia · Concept preview</span>
-        <a href="#top">Back to top ↑</a>
+        <span>© 2026 Salon Zamia · Bondi NSW</span>
+        <a class="footer__link" href="#top">Back to top ↑</a>
       </div>
     </div>
   </footer>
+
+  <!-- Mobile action bar -->
+  <div class="mobile-bar" id="mobile-bar" aria-label="Quick actions" role="region">
+    <a class="btn btn--ink" href="tel:0293871062">Call to book</a>
+    <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Salon+Zamia+158+Bondi+Rd+Bondi+NSW+2026" target="_blank" rel="noopener">Directions <span class="sr-only">(opens in a new tab)</span></a>
+  </div>
 
   <script src="./main.js" defer></script>
 </body>

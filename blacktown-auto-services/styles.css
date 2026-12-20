@@ -96,6 +96,7 @@ body {
 }
 img, picture, canvas, svg { display: block; max-width: 100%; }
 img { height: auto; -webkit-user-drag: none; user-select: none; }
+img, canvas, svg { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
 a { color: inherit; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 p { margin: 0 0 1em; text-wrap: pretty; }

@@ -815,12 +815,7 @@
      8. Content protection (deterrence only — no watermark)
      ====================================================================== */
   function initProtection() {
-    function isFormField(el) {
-      return el && el.closest && el.closest('input, textarea, select, [contenteditable="true"]');
-    }
-    doc.addEventListener('contextmenu', function (e) {
-      if (!isFormField(e.target)) e.preventDefault();
-    });
+    doc.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     doc.addEventListener('dragstart', function (e) {
       var t = e.target;
       if (t && (t.tagName === 'IMG' || t.tagName === 'CANVAS' || t.tagName === 'PICTURE')) e.preventDefault();

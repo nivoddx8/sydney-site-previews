@@ -136,7 +136,7 @@
     var cw = canvasW, ch = canvasH, w, h;
     if (cw / ch < 1) {
       var fit = cw / iw;
-      // 18% past fit-width keeps the SUV and both hoist posts in frame; cap the height on squarish screens
+      // 18% past fit-width keeps the Isuzu truck and both hoist posts in frame; cap the height on squarish screens
       var s = clamp(fit * 1.18, fit, (ch * 0.62) / ih);
       w = iw * s; h = ih * s;
       return { portrait: true, x: (cw - w) / 2, y: ch * 0.46 - h / 2, w: w, h: h };

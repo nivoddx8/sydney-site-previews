@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heng's Locksmith | Cabramatta &amp; Fairfield Mobile Locksmith, Open 7 Days</title>
+<meta name="description" content="Heng's Locksmith, 2/86 Broomfield St Cabramatta NSW 2166. Emergency lockouts, broken key extraction, smart lock installation, car key and remote programming, commercial rekeying. Open 7 days 8:30am-6:00pm. Call 0422 883 997.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0D1117">
+<link rel="preload" as="image" href="./frames/frame_0001.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Locksmith",
+  "name": "Heng's Locksmith",
+  "description": "Local mobile and workshop locksmith for residential, automotive and commercial work in Cabramatta, Fairfield and surrounding suburbs.",
+  "image": "./images/hero-still.webp",
+  "telephone": "+61422883997",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2/86 Broomfield St",
+    "addressLocality": "Cabramatta",
+    "addressRegion": "NSW",
+    "postalCode": "2166",
+    "addressCountry": "AU"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "08:30",
+      "closes": "18:00"
+    }
+  ],
+  "areaServed": ["Cabramatta", "Fairfield", "Canley Vale", "Canley Heights", "Bonnyrigg", "Wakeley", "Lansvale", "Liverpool"],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.7",
+    "reviewCount": "125",
+    "bestRating": "5"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Locksmith Services",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Emergency Home and Office Lockouts"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Broken Key Extraction and Lock Repair"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Residential Smart Lock Supply and Installation"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Automotive Spare Keys and Remote Smart Car Key Programming"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Commercial Rekeying and Master Key Systems"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Shopfront Key Cutting"}}
+    ]
+  }
+}
+</script>
+<style>
+:root{
+  --steel:#EDF1F5;
+  --steel-2:#E2E8EF;
+  --line:#C5CED9;
+  --line-dark:#263040;
+  --cobalt:#0E2447;
+  --cobalt-2:#16356A;
+  --gun:#0D1117;
+  --gun-2:#151B24;
+  --amber:#F59E0B;
+  --amber-2:#FBBF24;
+  --ink:#0D1117;
+  --ink-2:#36414F;
+  --mist:#AEB8C6;
+  --white:#FFFFFF;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --hdr:64px;
+  --wrap:1240px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  margin:0;overflow-x:clip;background:var(--steel);color:var(--ink);
+  font-family:var(--f-body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+img,canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;display:block;max-width:100%}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;font:inherit}
+button,a{-webkit-touch-callout:default;font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--f-display);text-transform:uppercase;letter-spacing:-.005em;line-height:.95;margin:0;font-weight:800}
+p{margin:0}
+.mono{font-family:var(--f-mono);letter-spacing:.04em}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.on-dark :focus-visible{outline-color:var(--amber)}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--amber);color:var(--gun);padding:10px 16px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:0 22px;border:1px solid transparent;border-radius:2px;
+  font-family:var(--f-display);font-weight:700;font-size:19px;letter-spacing:.06em;text-transform:uppercase;
+  text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-amber{background:var(--amber);color:var(--gun);border-color:var(--amber)}
+.btn-amber:hover{background:var(--amber-2);border-color:var(--amber-2)}
+.btn-ghost{background:transparent;color:var(--white);border-color:rgba(237,241,245,.7)}
+.btn-ghost:hover{background:rgba(237,241,245,.1);border-color:var(--white)}
+.btn-line{background:transparent;color:var(--cobalt);border-color:var(--cobalt)}
+.btn-line:hover{background:var(--cobalt);color:var(--white)}
+.btn:active{transform:translateY(1px)}
+
+/* ---------- Header ---------- */
+.hdr{
+  position:fixed;inset:0 0 auto 0;z-index:60;height:var(--hdr);
+  background:rgba(13,17,23,.92);color:var(--white);
+  border-bottom:1px solid var(--line-dark);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  will-change:transform;transition:transform .35s var(--ease);
+}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-mark{width:32px;height:32px;flex:none;border:1px solid rgba(237,241,245,.5);display:grid;place-items:center}
+.brand-mark svg{width:18px;height:18px}
+.brand-name{font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.brand-name small{display:block;font-family:var(--f-mono);font-size:10px;font-weight:500;letter-spacing:.14em;color:var(--mist);margin-top:3px}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#D6DDE7;padding:10px 12px;border:1px solid transparent}
+.nav a:hover{border-color:var(--line-dark);color:var(--white)}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  font-family:var(--f-mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;
+  border:1px solid var(--line-dark);padding:7px 10px;color:#D6DDE7;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:#6B7686;flex:none}
+.dot.live{background:var(--amber);box-shadow:0 0 0 0 rgba(245,158,11,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}70%{box-shadow:0 0 0 8px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
+.hdr .btn{min-height:44px;font-size:17px;padding:0 16px}
+.hdr-call-short{display:none}
+@media (max-width:1100px){.nav{display:none}.hdr .badge{margin-left:auto}}
+@media (max-width:620px){
+  .hdr .badge{display:none}
+  .hdr .btn{margin-left:auto;min-width:48px;min-height:48px;padding:0 14px}
+  .hdr-call-long{display:none}.hdr-call-short{display:inline}
+  .brand-name{font-size:20px}
+}
+
+/* ---------- Hero scroll stage ---------- */
+.hero-track{position:relative;height:320svh;background:var(--gun)}
+@media (max-width:900px){.hero-track{height:260svh}}
+.hero-stage{position:sticky;top:0;height:100svh;width:100%;overflow:clip;background:var(--gun)}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(237,241,245,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(237,241,245,.045) 1px,transparent 1px);
+  background-size:80px 80px}
+.hero-copy{
+  position:absolute;z-index:5;left:clamp(16px,4vw,48px);top:calc(var(--hdr) + clamp(16px,4vh,48px));
+  width:min(600px,calc(100% - 32px));
+  color:var(--white);will-change:transform,opacity;
+}
+.hero-copy.gone{display:none}
+.hero-scrim{
+  position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(160deg,rgba(13,17,23,.9),rgba(13,17,23,.78) 60%,rgba(14,36,71,.72));
+  border:1px solid rgba(237,241,245,.16);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.hero-inner{padding:clamp(18px,2.6vw,32px)}
+.hero-eyebrow{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:#D6DDE7;margin-bottom:14px;text-transform:uppercase}
+.hero-eyebrow b{color:var(--white);font-weight:600}
+.hero-copy h1{font-size:clamp(44px,6.4vw,84px);line-height:.9;letter-spacing:-.01em}
+.hero-copy h1 span{display:block;color:#C9D6EA}
+.hero-sub{margin-top:14px;font-size:clamp(15px,1.3vw,17px);color:#DCE3EC;max-width:52ch}
+.hero-proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tele{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;border:1px solid rgba(237,241,245,.28);padding:6px 9px;color:#E6ECF3;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero-ctas .btn{flex:1 1 auto}
+.chapters{
+  position:absolute;z-index:6;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;
+  background:rgba(13,17,23,.5);border:1px solid rgba(237,241,245,.22);border-radius:999px;
+  -webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);
+  color:var(--white);white-space:nowrap;
+}
+.chapters .chip-label{font-family:var(--f-mono);font-size:12.5px;font-weight:600;letter-spacing:.12em;min-width:17ch;text-align:center;transition:opacity .25s}
+.ticks{display:flex;gap:5px}
+.ticks i{width:16px;height:3px;background:rgba(237,241,245,.3);transition:background .3s}
+.ticks i.on{background:var(--amber)}
+@media (max-width:900px){.chapters{bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media (max-width:620px){
+  .hero-copy{left:12px;width:calc(100% - 24px);top:calc(var(--hdr) + 10px)}
+  .hero-inner{padding:16px}
+  .hero-eyebrow{font-size:10.5px;margin-bottom:10px}
+  .hero-sub{margin-top:10px;font-size:14.5px;line-height:1.5}
+  .hero-proof{margin-top:12px;gap:6px}
+  .tele{font-size:10.5px;padding:5px 7px}
+  .hero-ctas{margin-top:14px;gap:8px}
+  .hero-ctas .btn{width:100%;min-height:50px;font-size:18px}
+  .chapters .chip-label{font-size:11.5px}
+}
+@media (max-width:360px){.hero-copy h1{font-size:40px}.hero-sub{display:none}}
+@media (max-height:640px) and (max-width:620px){.hero-sub{display:none}}
+
+/* ---------- Sections ---------- */
+section{position:relative}
+.sec{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:clamp(28px,4vw,48px)}
+@media (min-width:900px){.sec-head{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt-2);display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.sec h2{font-size:clamp(40px,6vw,76px);color:var(--cobalt)}
+.lede{color:var(--ink-2);font-size:17px;max-width:56ch}
+.dark{background:var(--gun);color:var(--white);border-top-color:var(--line-dark)}
+.dark h2{color:var(--white)}
+.dark .kicker{color:#9FB6DA}
+.dark .lede{color:#C3CCD8}
+
+/* ---------- Triage ---------- */
+.triage{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);background:var(--white)}
+@media (min-width:980px){.triage{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.tri-form{padding:clamp(20px,3vw,36px);display:grid;gap:26px;align-content:start;border-bottom:1px solid var(--line)}
+@media (min-width:980px){.tri-form{border-bottom:0;border-right:1px solid var(--line)}}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.flabel{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px;padding:0;display:block}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:520px){.chips.three{grid-template-columns:minmax(0,1fr)}}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{
+  display:flex;align-items:center;gap:10px;min-height:56px;height:100%;padding:10px 12px;
+  border:1px solid var(--line);background:var(--steel);cursor:pointer;
+  font-weight:600;font-size:15px;line-height:1.25;color:var(--ink);transition:background .15s,border-color .15s,color .15s;
+}
+.opt span i{font-style:normal;font-family:var(--f-mono);font-size:11px;color:var(--ink-2);flex:none}
+.opt:hover span{border-color:var(--cobalt)}
+.opt input:checked + span{background:var(--cobalt);border-color:var(--cobalt);color:var(--white)}
+.opt input:checked + span i{color:#C9D6EA}
+.opt input:focus-visible + span{outline:2px solid var(--cobalt);outline-offset:2px}
+.field{display:grid;gap:0;align-content:start}
+.select,.text{
+  width:100%;min-height:52px;padding:0 14px;border:1px solid var(--line);background:var(--steel);color:var(--ink);border-radius:0;font-size:16px;
+}
+.select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--cobalt) 50%),linear-gradient(135deg,var(--cobalt) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.select:focus-visible,.text:focus-visible{outline:2px solid var(--cobalt);outline-offset:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:640px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tri-out{padding:clamp(20px,3vw,36px);background:var(--gun);color:var(--white);display:flex;flex-direction:column;gap:18px}
+.out-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;color:#C3CCD8;border-bottom:1px solid var(--line-dark);padding-bottom:12px}
+.out-title{font-size:clamp(30px,3.4vw,42px);line-height:.95}
+.out-meta{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:#C9D6EA}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:c}
+.checklist li{counter-increment:c;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line-dark);font-size:15px;color:#E2E8EF}
+.checklist li::before{content:counter(c,decimal-leading-zero);font-family:var(--f-mono);font-size:12px;color:#9FB6DA;padding-top:3px}
+.out-note{font-size:13.5px;color:#C3CCD8;border-left:2px solid var(--amber);padding-left:12px}
+.out-ctas{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:auto}
+@media (min-width:520px){.out-ctas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.out-ctas .btn{width:100%;white-space:normal;text-align:center;padding:10px 14px}
+
+/* ---------- Services ---------- */
+.matrix{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+@media (min-width:760px){.matrix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.matrix{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.svc{
+  position:relative;padding:28px 24px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#F6F8FA,#E6EBF1);display:flex;flex-direction:column;gap:14px;min-height:340px;
+}
+.svc::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(13,17,23,.018) 0 1px,transparent 1px 3px)}
+.svc-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:var(--ink-2)}
+.svc-num{font-family:var(--f-display);font-weight:800;font-size:64px;line-height:.8;color:var(--cobalt);letter-spacing:-.02em}
+.svc h3{font-size:30px;color:var(--ink);line-height:.95}
+.svc p{color:var(--ink-2);font-size:15px}
+.svc ul{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:0}
+.svc li{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;padding:8px 0;border-top:1px solid var(--line);color:var(--ink)}
+.svc-media{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:0;border:1px solid var(--line);border-top:0}
+@media (min-width:760px){.svc-media{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.media{position:relative;background:var(--gun);overflow:hidden;aspect-ratio:4/3}
+@media (min-width:760px){.media{aspect-ratio:16/11}}
+.media + .media{border-top:1px solid var(--line)}
+@media (min-width:760px){.media + .media{border-top:0;border-left:1px solid var(--line)}}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.media:hover img{transform:scale(1.03)}
+.media figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:16px 18px;color:var(--white);
+  background:linear-gradient(0deg,rgba(13,17,23,.92),rgba(13,17,23,0));
+  display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;
+}
+.media figcaption b{font-family:var(--f-display);font-size:26px;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.media figcaption span{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;color:#D6DDE7}
+
+/* ---------- Stacking proof cards ---------- */
+.stack-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media (min-width:1000px){
+  .stack-wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+  .stack-intro{position:sticky;top:104px;align-self:start}
+}
+.stack{display:grid;gap:20px}
+.scard{position:relative}
+@media (min-width:901px){
+  .scard{position:sticky;top:calc(96px + var(--i) * 18px)}
+  .stack{gap:56px;padding-bottom:40px}
+}
+.scard-in{
+  position:relative;min-height:300px;padding:clamp(22px,3vw,34px);
+  background:linear-gradient(155deg,#18202B 0%,#0F151D 100%);
+  border:1px solid #2B3647;color:var(--white);
+  display:grid;grid-template-rows:auto 1fr auto;gap:18px;
+  box-shadow:0 -12px 40px rgba(0,0,0,.35);
+  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .35s var(--ease),border-color .3s;
+}
+.scard:nth-child(2) .scard-in{background:linear-gradient(155deg,#132B52 0%,#0E2447 100%);border-color:#2A4777}
+.scard:nth-child(4) .scard-in{background:linear-gradient(155deg,#132B52 0%,#0E2447 100%);border-color:#2A4777}
+.scard-in:hover{border-color:#5E7595}
+.scard-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:#C3CCD8;border-bottom:1px solid rgba(237,241,245,.14);padding-bottom:12px;flex-wrap:wrap}
+.scard h3{font-size:clamp(32px,3.6vw,48px)}
+.scard p{color:#D3DAE4;max-width:58ch;margin-top:12px}
+.scard-stat{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.scard-stat b{font-family:var(--f-display);font-weight:800;font-size:clamp(48px,6vw,72px);line-height:.85;color:var(--white)}
+.scard-stat span{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:#C3CCD8}
+
+/* ---------- FAQ ---------- */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:12px;align-items:center;
+  padding:20px 4px;min-height:64px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q-n{font-family:var(--f-mono);font-size:12px;color:var(--cobalt-2);letter-spacing:.08em}
+.faq summary .q-t{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,2.4vw,28px);text-transform:uppercase;line-height:1.05;color:var(--ink)}
+.faq summary .q-i{width:28px;height:28px;border:1px solid var(--cobalt);position:relative}
+.faq summary .q-i::before,.faq summary .q-i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--cobalt);transform:translate(-50%,-50%);transition:transform .25s}
+.faq summary .q-i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] .q-i::after{transform:translate(-50%,-50%) rotate(0deg)}
+.faq details[open] .q-i{background:var(--cobalt)}
+.faq details[open] .q-i::before,.faq details[open] .q-i::after{background:var(--white)}
+.faq .a{padding:0 4px 24px 60px;color:var(--ink-2);max-width:78ch}
+@media (max-width:620px){.faq summary{grid-template-columns:32px minmax(0,1fr) 28px}.faq .a{padding-left:48px}}
+
+/* ---------- Footer ---------- */
+.foot{background:var(--gun);color:var(--white);padding:clamp(64px,8vw,104px) 0 calc(36px + env(safe-area-inset-bottom));border-top:1px solid var(--line-dark)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line-dark)}
+@media (min-width:900px){.foot-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}}
+.fcol{padding:clamp(22px,3vw,34px);border-bottom:1px solid var(--line-dark)}
+@media (min-width:900px){.fcol{border-bottom:0;border-right:1px solid var(--line-dark)}.fcol:last-child{border-right:0}}
+.fcol:last-child{border-bottom:0}
+.foot h2{font-size:clamp(40px,5vw,68px)}
+.foot h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;font-weight:600;color:#9FB6DA;margin-bottom:14px}
+.foot address{font-style:normal;font-size:17px;color:#E2E8EF;margin:16px 0 22px}
+.foot .big-phone{display:block;font-family:var(--f-display);font-weight:800;font-size:clamp(40px,5vw,60px);line-height:1;text-decoration:none;color:var(--white);margin:8px 0 18px;letter-spacing:.01em}
+.foot .big-phone:hover{color:var(--amber-2)}
+.hours{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px}
+.hours td{padding:8px 0;border-top:1px solid var(--line-dark);color:#D6DDE7}
+.hours td:last-child{text-align:right}
+.hours tr.today td{color:var(--white);font-weight:600}
+.flist{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.flist li{border-top:1px solid var(--line-dark);padding:9px 0;font-size:14.5px;color:#D6DDE7}
+.foot-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.foot-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:28px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;color:#AEB8C6}
+.foot a.txt{color:#D6DDE7;text-underline-offset:3px}
+
+/* ---------- Mobile thumb bar ---------- */
+.thumb{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;
+  background:rgba(13,17,23,.94);border-top:1px solid var(--line-dark);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transform:translateY(110%);opacity:0;pointer-events:none;
+  transition:transform .35s var(--ease),opacity .3s;
+}
+.thumb .btn{flex:1 1 0;min-height:52px;font-size:18px;padding:0 10px}
+.thumb.show{transform:translateY(0);opacity:1;pointer-events:auto}
+@media (max-width:900px){.thumb{display:flex}}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero-track{height:auto}
+  .hero-stage{position:relative;height:100svh;min-height:560px}
+  .chapters{display:none}
+  .reveal{opacity:1;transform:none}
+  .scard-in{transform:none!important}
+  .hdr{transform:none!important}
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- 1. Swiss command header -->
+<header class="hdr on-dark" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Heng's Locksmith, back to top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#EDF1F5" stroke-width="1.6"><circle cx="12" cy="9" r="4.5"/><path d="M12 13.5V21M12 17h3M12 19.5h2"/></svg>
+      </span>
+      <span class="brand-name">Heng's Locksmith<small>CABRAMATTA 2166</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#triage">Triage</a>
+      <a href="#services">Services</a>
+      <a href="#trust">Why Heng's</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Workshop</a>
+    </nav>
+    <span class="badge" aria-label="Opening hours: open 7 days, 8:30am to 6:00pm"><span class="dot js-status-dot" aria-hidden="true"></span>OPEN 7 DAYS · 08:30-18:00</span>
+    <a class="btn btn-amber" href="tel:+61422883997" aria-label="Call Heng's Locksmith on 0422 883 997">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+      <span class="hdr-call-long">Call 0422 883 997</span><span class="hdr-call-short">Call</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+<!-- 2. Kinetic exploded lock-mechanism scroll stage -->
+<section class="hero-track on-dark" id="top" aria-label="Heng's Locksmith introduction">
+  <div class="hero-stage" id="stage">
+    <canvas class="hero-canvas" id="heroCanvas" role="img" aria-label="Exploded view of a pin tumbler lock cylinder assembling into a matte black smart deadbolt and a car smart key fob"></canvas>
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="hero-copy" id="heroCopy">
+      <div class="hero-scrim" id="heroScrim" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="hero-eyebrow"><b>Heng's Locksmith</b><span>Cabramatta 2166</span><span>Fairfield</span></p>
+        <h1>Locked out? <span>Back in, fast.</span></h1>
+        <p class="hero-sub">Mobile and workshop locksmith for homes, cars and businesses across Cabramatta and Fairfield. Lockouts, broken keys, smart locks and car key programming.</p>
+        <div class="hero-proof">
+          <span class="tele">4.7★ / 125+ GOOGLE REVIEWS</span>
+          <span class="tele"><span class="dot js-status-dot" aria-hidden="true"></span><span class="js-status-text">OPEN 7 DAYS 08:30-18:00</span></span>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn btn-amber" id="heroPrimary" href="tel:+61422883997">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+            Call 0422 883 997
+          </a>
+          <a class="btn btn-ghost" href="#triage">Start Lockout Triage</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters" id="chapters" aria-hidden="true">
+      <span class="chip-label" id="chapLabel">01 PIN TUMBLER</span>
+      <span class="ticks"><i class="on"></i><i></i><i></i><i></i></span>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Instant lockout & key triage -->
+<section class="sec" id="triage" aria-labelledby="triage-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="kicker">03 · Instant Triage</p>
+        <h2 id="triage-h">Lockout &amp; key triage</h2>
+      </div>
+      <p class="lede">Three taps. Get a checklist for your situation, then call or send a ready-made SMS to 0422 883 997 with the details already filled in.</p>
+    </div>
+
+    <div class="triage reveal">
+      <form class="tri-form" id="triForm" onsubmit="return false" novalidate>
+        <fieldset>
+          <legend>01 / What do you need?</legend>
+          <div class="chips">
+            <label class="opt"><input type="radio" name="cat" value="home" checked><span><i>A</i>Home or Office Lockout</span></label>
+            <label class="opt"><input type="radio" name="cat" value="car"><span><i>B</i>Car Key or Remote</span></label>
+            <label class="opt"><input type="radio" name="cat" value="smart"><span><i>C</i>Smart Lock Install</span></label>
+            <label class="opt"><input type="radio" name="cat" value="broken"><span><i>D</i>Broken Key or Commercial</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>02 / How urgent?</legend>
+          <div class="chips three">
+            <label class="opt"><input type="radio" name="urg" value="now" checked><span>Locked Out Right Now</span></label>
+            <label class="opt"><input type="radio" name="urg" value="today"><span>Today</span></label>
+            <label class="opt"><input type="radio" name="urg" value="quote"><span>Quote Only</span></label>
+          </div>
+        </fieldset>
+        <div class="two">
+          <div class="field">
+            <label class="flabel" for="suburb">03 / Your suburb</label>
+            <select class="select" id="suburb" name="suburb">
+              <option>Cabramatta</option>
+              <option>Fairfield</option>
+              <option>Canley Vale</option>
+              <option>Canley Heights</option>
+              <option>Bonnyrigg</option>
+              <option>Wakeley</option>
+              <option>Lansvale</option>
+              <option>Liverpool</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="flabel" for="notes">04 / Details (optional)</label>
+            <input class="text" id="notes" name="notes" type="text" maxlength="120" placeholder="e.g. street, car make and year" autocomplete="off">
+          </div>
+        </div>
+      </form>
+
+      <div class="tri-out on-dark" aria-live="polite" id="triOut">
+        <div class="out-head"><span id="outCode">TRIAGE / HOME-NOW</span><span><span class="dot js-status-dot" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:6px"></span><span class="js-status-text">OPEN 7 DAYS 08:30-18:00</span></span></div>
+        <div>
+          <h3 class="out-title" id="outTitle">Home lockout, right now</h3>
+          <p class="out-meta" id="outMeta">CABRAMATTA · LOCAL SERVICE AREA</p>
+        </div>
+        <ol class="checklist" id="outList"></ol>
+        <p class="out-note" id="outNote"></p>
+        <div class="out-ctas">
+          <a class="btn btn-amber" id="outCall" href="tel:+61422883997">Call 0422 883 997</a>
+          <a class="btn btn-ghost" id="outSms" href="sms:+61422883997">SMS job details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Service matrix -->
+<section class="sec" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="kicker">04 · Service Matrix</p>
+        <h2 id="svc-h">Four pillars. One local locksmith.</h2>
+      </div>
+      <p class="lede">Residential, automotive and commercial work, done on-site by mobile service or at the Broomfield St shopfront in Cabramatta.</p>
+    </div>
+
+    <div class="matrix">
+      <article class="svc reveal">
+        <div class="svc-top"><span class="svc-num">01</span><span>RESIDENTIAL / OFFICE</span></div>
+        <h3>Emergency Lockouts</h3>
+        <p>Locked out of your home or office? Call and a locksmith comes to you to get you back inside.</p>
+        <ul><li>HOME LOCKOUTS</li><li>OFFICE LOCKOUTS</li><li>ON-SITE MOBILE</li></ul>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top"><span class="svc-num">02</span><span>REPAIR</span></div>
+        <h3>Broken Key Extraction &amp; Lock Repair</h3>
+        <p>Snapped key in the cylinder or a lock that sticks. The broken piece comes out and the lock gets fixed.</p>
+        <ul><li>BROKEN KEY REMOVAL</li><li>STIFF OR FAULTY LOCKS</li><li>LOCK REPAIR</li></ul>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top"><span class="svc-num">03</span><span>SMART HOME</span></div>
+        <h3>Smart Lock Supply &amp; Install</h3>
+        <p>Digital keypad and smart locks for residential doors, supplied and fitted to your existing door.</p>
+        <ul><li>SUPPLY</li><li>INSTALLATION</li><li>RESIDENTIAL DOORS</li></ul>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top"><span class="svc-num">04</span><span>AUTOMOTIVE / COMMERCIAL</span></div>
+        <h3>Car Keys, Rekeying &amp; Key Cutting</h3>
+        <p>Spare car keys and remote smart key programming, including Subaru and major makes. Commercial rekeying, master key systems and shopfront key cutting.</p>
+        <ul><li>CAR KEYS &amp; REMOTES</li><li>REKEY &amp; MASTER KEY</li><li>SHOPFRONT KEY CUTTING</li></ul>
+      </article>
+    </div>
+    <div class="svc-media">
+      <figure class="media reveal" style="margin:0">
+        <img src="./images/carkey.webp" alt="Automotive transponder smart car key being cut and programmed on a precision machine" width="1200" height="900" loading="lazy" decoding="async" draggable="false">
+        <figcaption><b>Car keys &amp; remotes</b><span>SUBARU &amp; MAJOR MAKES</span></figcaption>
+      </figure>
+      <figure class="media reveal" style="margin:0">
+        <img src="./images/smartlock.webp" alt="Timber front door fitted with a matte black digital keypad smart lock" width="1200" height="900" loading="lazy" decoding="async" draggable="false">
+        <figcaption><b>Smart lock install</b><span>SUPPLY + FIT</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Sticky stacking proof cards -->
+<section class="sec dark on-dark" id="trust" aria-labelledby="trust-h">
+  <div class="wrap stack-wrap">
+    <div class="stack-intro reveal">
+      <p class="kicker">05 · Local Proof</p>
+      <h2 id="trust-h">Why Fairfield &amp; Cabramatta trust Heng's</h2>
+      <p class="lede" style="margin-top:18px">Rated 4.7 stars from 125+ Google reviews. Here is what those reviews keep coming back to.</p>
+      <div class="hero-proof" style="margin-top:22px">
+        <span class="tele">4.7★ / 125+ REVIEWS</span>
+        <span class="tele">CABRAMATTA 2166</span>
+      </div>
+    </div>
+    <div class="stack" id="stack">
+      <article class="scard" style="--i:0">
+        <div class="scard-in">
+          <div class="scard-top"><span>PROOF 01</span><span>SAME-DAY LOCAL</span></div>
+          <div>
+            <h3>Under-30-Min Local Turnaround</h3>
+            <p>Google reviewers across Cabramatta and Fairfield describe lockouts and smart key jobs completed the same day, often within 15 to 30 minutes of calling.</p>
+          </div>
+          <div class="scard-stat"><b>15-30</b><span>MINUTES, AS REPORTED IN REVIEWS</span></div>
+        </div>
+      </article>
+      <article class="scard" style="--i:1">
+        <div class="scard-in">
+          <div class="scard-top"><span>PROOF 02</span><span>FAIR PRICING</span></div>
+          <div>
+            <h3>Honest Local Pricing</h3>
+            <p>Review summaries point to fair pricing for the area. Describe the job by phone or SMS and ask for a quote before any work starts.</p>
+          </div>
+          <div class="scard-stat"><b>4.7★</b><span>FROM 125+ GOOGLE REVIEWS</span></div>
+        </div>
+      </article>
+      <article class="scard" style="--i:2">
+        <div class="scard-in">
+          <div class="scard-top"><span>PROOF 03</span><span>MOBILE + SHOPFRONT</span></div>
+          <div>
+            <h3>On-Site Mobile + Broomfield St Shop</h3>
+            <p>Mobile service comes to your home, car or business. Prefer to walk in? Visit the shopfront at 2/86 Broomfield St, Cabramatta for key cutting and advice.</p>
+          </div>
+          <div class="scard-stat"><b>7 DAYS</b><span>08:30-18:00, MON-SUN</span></div>
+        </div>
+      </article>
+      <article class="scard" style="--i:3">
+        <div class="scard-in">
+          <div class="scard-top"><span>PROOF 04</span><span>ROOT CAUSE</span></div>
+          <div>
+            <h3>Broken Key Root-Cause Fix</h3>
+            <p>Getting the broken piece out is step one. The lock is then checked and repaired so a worn cylinder or stiff latch does not snap the next key too.</p>
+          </div>
+          <div class="scard-stat"><b>EXTRACT</b><span>+ REPAIR</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FAQ -->
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="kicker">06 · Practical FAQ</p>
+        <h2 id="faq-h">Straight answers</h2>
+      </div>
+      <p class="lede">The questions people ask most before they call.</p>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary><span class="q-n">Q01</span><span class="q-t">How fast can you get to a lockout?</span><span class="q-i" aria-hidden="true"></span></summary>
+        <div class="a"><p>Heng's is based in Cabramatta and works locally across Cabramatta, Fairfield and nearby suburbs. Many lockouts are attended the same day, with reviewers often reporting 15 to 30 minutes. Call 0422 883 997 for the current arrival time at your address.</p></div>
+      </details>
+      <details>
+        <summary><span class="q-n">Q02</span><span class="q-t">Do you supply and install smart locks?</span><span class="q-i" aria-hidden="true"></span></summary>
+        <div class="a"><p>Yes. Residential smart locks and digital keypad locks are supplied and installed. Send a photo of your door edge and current lock by SMS so the right model can be suggested for your door.</p></div>
+      </details>
+      <details>
+        <summary><span class="q-n">Q03</span><span class="q-t">Can you make Subaru and remote car keys?</span><span class="q-i" aria-hidden="true"></span></summary>
+        <div class="a"><p>Yes. Spare automotive keys and remote smart car key programming are available for Subaru and other major makes. Have your car make, model and year ready when you call so the correct key can be confirmed.</p></div>
+      </details>
+      <details>
+        <summary><span class="q-n">Q04</span><span class="q-t">A key snapped in my lock. What should I do?</span><span class="q-i" aria-hidden="true"></span></summary>
+        <div class="a"><p>Leave the broken piece where it is and avoid glue, pins or forcing the lock, as that can push it deeper. Keep the other half of the key. Heng's will extract the broken piece and repair the lock if the cylinder is worn or damaged.</p></div>
+      </details>
+      <details>
+        <summary><span class="q-n">Q05</span><span class="q-t">What are your hours?</span><span class="q-i" aria-hidden="true"></span></summary>
+        <div class="a"><p>Open 7 days, Monday to Sunday, 8:30am to 6:00pm. Mobile service covers the local area and the shopfront is at 2/86 Broomfield St, Cabramatta NSW 2166.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 7. Workshop footer -->
+<footer class="foot on-dark" id="contact" aria-labelledby="foot-h">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="fcol">
+        <p class="kicker" style="color:#9FB6DA">07 · Direct Dispatch</p>
+        <h2 id="foot-h">Broomfield St Workshop</h2>
+        <address>Heng's Locksmith<br>2/86 Broomfield St<br>Cabramatta NSW 2166</address>
+        <a class="big-phone" href="tel:+61422883997" aria-label="Call 0422 883 997">0422 883 997</a>
+        <div class="foot-ctas">
+          <a class="btn btn-amber" href="tel:+61422883997">Call now</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=2%2F86%20Broomfield%20St%2C%20Cabramatta%20NSW%202166" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h3>HOURS · OPEN 7 DAYS</h3>
+        <table class="hours" id="hoursTable">
+          <caption class="sr-only">Opening hours</caption>
+          <tbody>
+            <tr data-d="1"><td>MONDAY</td><td>08:30-18:00</td></tr>
+            <tr data-d="2"><td>TUESDAY</td><td>08:30-18:00</td></tr>
+            <tr data-d="3"><td>WEDNESDAY</td><td>08:30-18:00</td></tr>
+            <tr data-d="4"><td>THURSDAY</td><td>08:30-18:00</td></tr>
+            <tr data-d="5"><td>FRIDAY</td><td>08:30-18:00</td></tr>
+            <tr data-d="6"><td>SATURDAY</td><td>08:30-18:00</td></tr>
+            <tr data-d="0"><td>SUNDAY</td><td>08:30-18:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fcol">
+        <h3>SERVICES</h3>
+        <ul class="flist">
+          <li>Emergency Home &amp; Office Lockouts</li>
+          <li>Broken Key Extraction &amp; Lock Repair</li>
+          <li>Smart Lock Supply &amp; Installation</li>
+          <li>Car Spare Keys &amp; Remote Programming</li>
+          <li>Commercial Rekeying &amp; Master Keys</li>
+          <li>Shopfront Key Cutting</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="yr">2026</span> HENG'S LOCKSMITH · CABRAMATTA NSW 2166</span>
+      <span>CABRAMATTA · FAIRFIELD · CANLEY VALE · BONNYRIGG · LIVERPOOL</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile thumb bar -->
+<div class="thumb on-dark" id="thumb" aria-hidden="true">
+  <a class="btn btn-amber" href="tel:+61422883997" tabindex="-1" aria-label="Call Heng's Locksmith on 0422 883 997">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+    Call
+  </a>
+  <a class="btn btn-ghost" href="#triage" tabindex="-1">Lockout Triage</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  document.body.classList.remove("no-js");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var clamp = function(v,a,b){return v<a?a:v>b?b:v;};
+
+  /* ---------- Anti-steal ---------- */
+  var isField = function(el){return el && el.closest && el.closest("input,textarea,select");};
+  document.addEventListener("contextmenu",function(e){ if(!isField(e.target)) e.preventDefault(); });
+  document.addEventListener("dragstart",function(e){ e.preventDefault(); });
+  document.addEventListener("keydown",function(e){
+    var k=(e.key||"").toLowerCase(), m=e.ctrlKey||e.metaKey;
+    if(e.key==="F12" || (m&&(k==="s"||k==="u")) || (m&&e.shiftKey&&(k==="i"||k==="j"||k==="c"))){ e.preventDefault(); e.stopPropagation(); }
+  },true);
+
+  /* ---------- Live Sydney status ---------- */
+  function sydneyNow(){
+    try{
+      var parts=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+      var o={}; parts.forEach(function(p){o[p.type]=p.value;});
+      var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+      return {day:days[o.weekday.slice(0,3)], mins:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)};
+    }catch(err){ var d=new Date(); return {day:d.getDay(),mins:d.getHours()*60+d.getMinutes()}; }
+  }
+  var openNow=false;
+  function updateStatus(){
+    var n=sydneyNow(); openNow = n.mins>=510 && n.mins<1080;
+    document.querySelectorAll(".js-status-dot").forEach(function(d){d.classList.toggle("live",openNow);});
+    document.querySelectorAll(".js-status-text").forEach(function(t){
+      t.textContent = openNow ? "OPEN NOW · CLOSES 18:00" : "CLOSED · OPENS 08:30";
+    });
+    var row=document.querySelector('#hoursTable tr[data-d="'+n.day+'"]');
+    document.querySelectorAll("#hoursTable tr").forEach(function(r){r.classList.remove("today");});
+    if(row){ row.classList.add("today"); row.cells[0].textContent=row.cells[0].textContent.replace(" · TODAY","")+" · TODAY"; }
+  }
+  updateStatus(); setInterval(updateStatus,60000);
+  document.getElementById("yr").textContent=new Date().getFullYear();
+
+  /* ---------- Hero canvas ---------- */
+  var FRAMES=40, frames=new Array(FRAMES);
+  var canvas=document.getElementById("heroCanvas"), ctx=canvas.getContext("2d");
+  var stage=document.getElementById("stage"), track=document.getElementById("top");
+  var copy=document.getElementById("heroCopy"), hdr=document.getElementById("hdr");
+  var chapLabel=document.getElementById("chapLabel"), ticks=document.querySelectorAll(".ticks i");
+  var CHAPS=["01 PIN TUMBLER","02 CNC LASER CUT","03 SMART DEADBOLT","04 CAR TRANSPONDER"];
+  var cssW=0, cssH=0, target=0, current=0, drawn=-1, raf=0, progress=0, clearT=0, lastChap=-1;
+  var src=function(i){return "./frames/frame_"+String(i+1).padStart(4,"0")+".webp";};
+
+  function loadFrame(i,cb){
+    var img=new Image(); img.decoding="async"; img.src=src(i);
+    img.onload=function(){ frames[i]=img; if(cb) cb(); };
+    return img;
+  }
+  function nearest(i){
+    if(frames[i]) return frames[i];
+    for(var d=1; d<FRAMES; d++){ if(frames[i-d]) return frames[i-d]; if(frames[i+d]) return frames[i+d]; }
+    return null;
+  }
+  function size(){
+    var r=stage.getBoundingClientRect();
+    cssW=r.width; cssH=r.height;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.round(cssW*dpr); canvas.height=Math.round(cssH*dpr);
+    drawn=-1; draw(Math.round(current));
+  }
+  function draw(i){
+    var img=nearest(i); if(!img) return;
+    var w=canvas.width, h=canvas.height, iw=img.naturalWidth, ih=img.naturalHeight;
+    ctx.fillStyle="#0D1117"; ctx.fillRect(0,0,w,h);
+    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
+    if(cssW>=cssH){
+      var s=Math.max(w/iw,h/ih), dw=iw*s, dh=ih*s;
+      ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);
+    }else{
+      var dw2=w*1.35, dh2=dw2*ih/iw, dx=(w-dw2)/2;
+      var cy=h*(0.5+0.1*(1-clearT)), dy=cy-dh2/2;
+      ctx.drawImage(img,dx,dy,dw2,dh2);
+      var f=dh2*0.2, g;
+      g=ctx.createLinearGradient(0,dy,0,dy+f); g.addColorStop(0,"rgba(13,17,23,1)"); g.addColorStop(1,"rgba(13,17,23,0)");
+      ctx.fillStyle=g; ctx.fillRect(0,dy-1,w,f+1);
+      g=ctx.createLinearGradient(0,dy+dh2,0,dy+dh2-f); g.addColorStop(0,"rgba(13,17,23,1)"); g.addColorStop(1,"rgba(13,17,23,0)");
+      ctx.fillStyle=g; ctx.fillRect(0,dy+dh2-f,w,f+1);
+      var sf=w*0.07;
+      g=ctx.createLinearGradient(0,0,sf,0); g.addColorStop(0,"rgba(13,17,23,.9)"); g.addColorStop(1,"rgba(13,17,23,0)");
+      ctx.fillStyle=g; ctx.fillRect(0,dy,sf,dh2);
+      g=ctx.createLinearGradient(w,0,w-sf,0); g.addColorStop(0,"rgba(13,17,23,.9)"); g.addColorStop(1,"rgba(13,17,23,0)");
+      ctx.fillStyle=g; ctx.fillRect(w-sf,dy,sf,dh2);
+    }
+    drawn=i;
+  }
+
+  if(reduce){
+    loadFrame(FRAMES-1,function(){ size(); });
+    current=target=FRAMES-1;
+    size();
+    window.addEventListener("resize",size);
+  }else{
+    loadFrame(0,function(){ size(); for(var i=1;i<FRAMES;i++) loadFrame(i,onLateLoad); });
+    function onLateLoad(){ if(Math.round(current)!==drawn) kick(); }
+    size();
+
+    var hdrHidden=false;
+    function readScroll(){
+      var r=track.getBoundingClientRect();
+      var span=track.offsetHeight-window.innerHeight;
+      progress=clamp(span>0 ? -r.top/span : 0,0,1);
+      target=progress*(FRAMES-1);
+
+      // hero copy + scrim clear-out between 4% and 22%
+      clearT=clamp((progress-0.04)/0.18,0,1);
+      var op=1-clearT;
+      copy.style.opacity=op.toFixed(3);
+      copy.style.transform="translate3d(0,"+(-32*clearT).toFixed(2)+"px,0)";
+      copy.style.pointerEvents= op<0.05 ? "none" : "";
+      copy.classList.toggle("gone", op<=0.01);
+
+      // command bar clears upward by 20%, returns after the stage
+      var inStage = r.bottom > window.innerHeight*0.5;
+      var hide = inStage && progress>0.2;
+      if(hide!==hdrHidden){ hdrHidden=hide; }
+      var hT = inStage ? clamp((progress-0.04)/0.16,0,1) : 0;
+      hdr.style.transform="translate3d(0,"+(-100*hT).toFixed(2)+"%,0)";
+
+      var c=Math.min(3,Math.floor(progress*4));
+      if(c!==lastChap){
+        lastChap=c; chapLabel.textContent=CHAPS[c];
+        ticks.forEach(function(t,k){t.classList.toggle("on",k<=c);});
+      }
+      kick();
+    }
+    function tick(){
+      raf=0;
+      current+= (target-current)*0.14;
+      if(Math.abs(target-current)<0.01) current=target;
+      var idx=clamp(Math.round(current),0,FRAMES-1);
+      if(idx!==drawn || cssW<cssH) draw(idx);
+      if(current!==target) kick();
+    }
+    function kick(){ if(!raf) raf=requestAnimationFrame(tick); }
+    window.addEventListener("scroll",readScroll,{passive:true});
+    window.addEventListener("resize",function(){ size(); readScroll(); });
+    readScroll();
+  }
+
+  /* ---------- Mobile thumb bar ---------- */
+  var thumb=document.getElementById("thumb"), heroCTA=document.getElementById("heroPrimary"), foot=document.getElementById("contact");
+  var ctaGone=false, footIn=false;
+  function setThumb(){
+    var show=ctaGone && !footIn;
+    thumb.classList.toggle("show",show);
+    thumb.setAttribute("aria-hidden",show?"false":"true");
+    thumb.querySelectorAll("a").forEach(function(a){a.tabIndex=show?0:-1;});
+  }
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ ctaGone=!e.isIntersecting; }); setThumb(); },{threshold:0}).observe(heroCTA);
+    new IntersectionObserver(function(es){ es.forEach(function(e){ footIn=e.isIntersecting; }); setThumb(); },{threshold:0}).observe(foot);
+
+    /* reveals */
+    var ro=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); ro.unobserve(e.target);} });
+    },{rootMargin:"0px 0px -8% 0px",threshold:0.08});
+    document.querySelectorAll(".reveal").forEach(function(el){ ro.observe(el); });
+  }else{
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- Card tilt ---------- */
+  if(!reduce && window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+    document.querySelectorAll(".scard-in").forEach(function(card){
+      card.addEventListener("mousemove",function(e){
+        var r=card.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
+        card.style.setProperty("--ry",(x*5).toFixed(2)+"deg");
+        card.style.setProperty("--rx",(-y*4).toFixed(2)+"deg");
+      });
+      card.addEventListener("mouseleave",function(){ card.style.setProperty("--ry","0deg"); card.style.setProperty("--rx","0deg"); });
+    });
+  }
+
+  /* ---------- Triage tool ---------- */
+  var form=document.getElementById("triForm");
+  var CAT={
+    home:{name:"Home or office lockout",code:"HOME",steps:[
+      "Move somewhere safe and well lit while you wait, and keep your phone charged.",
+      "Have photo ID or a document showing the address ready, as proof you live or work there.",
+      "Check other doors, windows and anyone else who holds a spare key before the locksmith arrives.",
+      "Note the lock type if you can see it (deadbolt, knob lock, smart lock) and mention it on the call."]},
+    car:{name:"Car key or remote",code:"CAR",steps:[
+      "Have the car make, model and year ready, plus rego or VIN if you have it.",
+      "Bring proof of ownership such as registration papers and your driver licence.",
+      "Say whether you need a spare key, a replacement for a lost key, or a remote re-programmed.",
+      "For Subaru and other push-start cars, mention it is a smart key so the right blank is brought."]},
+    smart:{name:"Smart lock install",code:"SMART",steps:[
+      "Take a clear photo of the door edge and the existing lock, inside and outside.",
+      "Measure the door thickness and note whether it is timber, metal or glass framed.",
+      "Decide how you want to unlock: keypad code, fingerprint, app or key backup.",
+      "Send the photos by SMS so a suitable lock can be suggested before the visit."]},
+    broken:{name:"Broken key or commercial",code:"KEY",steps:[
+      "Leave the broken piece in the lock. Do not use glue, pins or force, as it can push it deeper.",
+      "Keep the other half of the key, it helps cut an accurate replacement.",
+      "For commercial jobs, count the doors and staff who need keys for rekeying or a master key system.",
+      "Note whether the lock was stiff before it snapped, so the cylinder can be checked and repaired."]}
+  };
+  var URG={
+    now:{label:"right now",code:"NOW",sms:"Locked out right now"},
+    today:{label:"today",code:"TODAY",sms:"Needed today"},
+    quote:{label:"quote only",code:"QUOTE",sms:"Quote only"}
+  };
+  function val(name){ var el=form.querySelector('input[name="'+name+'"]:checked'); return el?el.value:""; }
+  function renderTriage(){
+    var c=CAT[val("cat")]||CAT.home, u=URG[val("urg")]||URG.now;
+    var sub=document.getElementById("suburb").value;
+    var notes=document.getElementById("notes").value.trim();
+    document.getElementById("outCode").textContent="TRIAGE / "+c.code+"-"+u.code;
+    document.getElementById("outTitle").textContent=c.name+", "+u.label;
+    document.getElementById("outMeta").textContent=sub.toUpperCase()+" · LOCAL SERVICE AREA · 0422 883 997";
+    var list=document.getElementById("outList"); list.innerHTML="";
+    var steps=c.steps.slice();
+    if(u.code==="NOW") steps.unshift("Call 0422 883 997 now and give your exact address in "+sub+".");
+    else if(u.code==="TODAY") steps.unshift("Call or SMS now to book a time today in "+sub+".");
+    else steps.unshift("Send the SMS below with photos so a quote can be prepared.");
+    steps.forEach(function(s){ var li=document.createElement("li"); li.textContent=s; list.appendChild(li); });
+    var note;
+    if(!openNow) note="Listed hours are 8:30am-6:00pm, 7 days. Send the SMS now so your details are ready, or call to check availability.";
+    else if(u.code==="NOW") note="Reviewers often report local lockouts attended within 15-30 minutes. Call for the current arrival time to "+sub+".";
+    else note="Mobile service comes to you in "+sub+", or visit the shopfront at 2/86 Broomfield St, Cabramatta.";
+    document.getElementById("outNote").textContent=note;
+    var body="Hi Heng's Locksmith, I need help with: "+c.name+". Urgency: "+u.sms+". Suburb: "+sub+"."+(notes?" Details: "+notes+".":"");
+    document.getElementById("outSms").href="sms:+61422883997?&body="+encodeURIComponent(body);
+    document.getElementById("outCall").textContent = u.code==="NOW" ? "Call now: 0422 883 997" : "Call 0422 883 997";
+  }
+  form.addEventListener("change",renderTriage);
+  document.getElementById("notes").addEventListener("input",renderTriage);
+  renderTriage();
+})();
+</script>
+</body>
+</html>

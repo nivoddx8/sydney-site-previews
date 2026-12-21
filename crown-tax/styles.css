@@ -496,21 +496,63 @@ address { font-style: normal; }
 .film-band-head .section-title em { color: #D8B45E; }
 .film-band-head .section-lede { margin-top: 0; color: var(--obs-alabaster); }
 .film-band-grid {
-  display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 64px); align-items: center;
+  /* Media row above, readiness card beneath. The grid is the size container
+     the media row measures itself against. */
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 4vw, 56px);
+  container-type: inline-size;
 }
-.film-band-film { min-width: 0; }
+.film-band-media {
+  /* 16:9 brand film beside the 9:16 reel with matched heights.
+     --bz is the bezel (2 x 8px padding + 2 x 1px hairline) added to each frame. */
+  --gap: clamp(20px, 3vw, 44px);
+  --bz: 18px;
+  display: grid; align-items: start;
+  grid-template-columns: minmax(0, 1.7778fr) minmax(0, .5625fr);
+  gap: var(--gap);
+}
+@supports (width: 1cqw) {
+  .film-band-media {
+    /* viewport height shared by both films: brand width = h * 16/9, reel width = h * 9/16 */
+    --h: calc((100cqw - var(--gap) - 2 * var(--bz)) / 2.3404);
+    grid-template-columns: calc(var(--h) * 16 / 9 + var(--bz)) calc(var(--h) * 9 / 16 + var(--bz));
+    justify-content: space-between;
+  }
+}
+.film-band-film, .film-band-reel { min-width: 0; }
 .film-band-caption {
   margin-top: 18px; display: flex; justify-content: space-between; gap: 16px;
   padding-top: 12px; border-top: 1px solid rgba(200, 162, 74, .16);
   font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #B49655;
 }
-.film-band-side { position: relative; min-width: 0; }
-.film-band-side::before {
-  /* vertical gold hairline tying the card to the film */
-  content: ''; position: absolute; left: calc(-0.5 * clamp(28px, 4vw, 64px)); top: 8%; bottom: 8%; width: 1px;
-  background: linear-gradient(180deg, rgba(200, 162, 74, 0), rgba(200, 162, 74, .38) 50%, rgba(200, 162, 74, 0));
+.film-band-reel .film-band-caption { flex-wrap: nowrap; gap: 4px 10px; letter-spacing: .1em; white-space: nowrap; }
+.film-band-reel .film-band-caption span:first-child { min-width: 0; }
+.film-band-reel .film-band-caption span:last-child { color: var(--bgold-light); }
+.film-band-film .film-band-caption span:last-child { color: var(--bgold-light); }
+
+/* ---------- Bookkeeping reel: portrait cinema bezel ---------- */
+.reel-stage { position: relative; perspective: 1400px; perspective-origin: 50% 40%; }
+.reel-viewport {
+  aspect-ratio: 9 / 16;
+  background: #0C0F0D url('assets/crown-bookkeeping-poster.webp') center / cover no-repeat;
 }
+.reel-frame::after {
+  /* burnished gold cap on the portrait bezel, echoing the readiness card keyline */
+  content: ''; position: absolute; left: 18%; right: 18%; top: -1px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(223, 190, 111, 0), #DFBE6F 50%, rgba(223, 190, 111, 0));
+}
+.reel-viewport .cinema-chrome { top: 10px; right: 10px; }
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .hero-cinema-frame.reel-frame {
+    /* mirrored tilt: the two frames open toward each other like a folio */
+    transform:
+      rotateY(calc(3deg * (1 - var(--p))))
+      rotateX(calc(1.5deg * (1 - var(--p))))
+      scale(calc(1 + 0.02 * var(--p)));
+  }
+}
+
+.film-band-side { position: relative; min-width: 0; }
 .film-band .ready-card {
   margin-top: 0; grid-template-columns: minmax(0, 1fr);
   padding: clamp(22px, 2.4vw, 32px);
@@ -529,6 +571,28 @@ address { font-style: normal; }
 .film-band .ready-tab { padding: 8px 13px; font-size: 13px; }
 .film-band .ready-panel { margin-top: 18px; gap: 10px; min-height: 96px; padding-top: 16px; border-top: 1px solid rgba(200, 162, 74, .14); }
 .film-band .ready-line { font-size: 14px; grid-template-columns: 78px minmax(0, 1fr); }
+
+@media (min-width: 768px) {
+  /* Card runs full width beneath the films: situation picker left, answer right */
+  .film-band .ready-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 0 clamp(28px, 4vw, 64px); align-items: center;
+  }
+  .film-band .ready-card > .ready-eyebrow { grid-column: 1; grid-row: 1; }
+  .film-band .ready-card > .ready-tabs { grid-column: 1; grid-row: 2; }
+  .film-band .ready-card > .ready-link { grid-column: 1; grid-row: 3; }
+  .film-band .ready-card > .ready-panel {
+    grid-column: 2; grid-row: 1 / 4; align-self: stretch; align-content: center;
+    margin-top: 0; padding: 4px 0 4px clamp(24px, 3vw, 44px);
+    border-top: 0; border-left: 1px solid rgba(200, 162, 74, .18);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Stack: brand film full width, then the reel centred, then the card */
+  .film-band-media { grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 9vw, 48px); justify-content: stretch; }
+  .film-band-reel { justify-self: center; width: min(100%, 80vw, 320px); }
+}
 
 /* ---------- Impact band ---------- */
 .impact { background: var(--travertine); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
@@ -765,8 +829,6 @@ address { font-style: normal; }
   .cred-strip { order: 7; margin-top: 28px; margin-bottom: 26px; padding-top: 18px; }
 
   .film-band-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .film-band-grid { grid-template-columns: minmax(0, 1fr); }
-  .film-band-side::before { display: none; }
 
   .impact-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .impact-cell { grid-column: span 2; border-top: 1px solid var(--hairline-strong); }
@@ -882,6 +944,17 @@ body.film-open { overflow: hidden; }
 }
 .lb-viewport { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #0B1A15; }
 .lb-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* Portrait theater mode for the bookkeeping reel */
+.film-lightbox.is-reel .lb-shell {
+  width: min(100%, max(300px, calc((100vh - 170px) * 9 / 16)));
+  width: min(100%, max(300px, calc((100svh - 170px) * 9 / 16)));
+}
+.film-lightbox.is-reel .lb-viewport {
+  aspect-ratio: 9 / 16; margin: 0 auto;
+  max-height: calc(100vh - 170px); max-height: calc(100svh - 170px);
+}
+.film-lightbox.is-reel .lb-video { object-fit: contain; }
+.film-lightbox.is-reel .lb-bar { gap: 6px; padding: 6px 8px; }
 .lb-bar {
   margin-top: 12px; display: flex; align-items: center; gap: 10px;
   padding: 8px 10px; border-radius: 999px;

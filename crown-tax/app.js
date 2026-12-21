@@ -717,24 +717,42 @@
   }
 
   /* =====================================================================
-     8b. Brand film: hero cinema preview + theater lightbox
+     8b. Films: inline cinema previews (brand film + bookkeeping reel)
+         and one shared theater lightbox
      ===================================================================== */
-  var heroFilm = $('#hero-film');
-  var heroFill = $('#hero-film-progress');
-  var heroSound = $('#hero-sound');
   var lightbox = $('#film-lightbox');
   var lbFilm = $('#lb-film');
+  var lbSource = lbFilm ? $('source', lbFilm) : null;
+  var lbTitle = $('#film-lightbox-title');
   var lbPlay = $('#lb-play');
   var lbMute = $('#lb-mute');
   var lbScrub = $('#lb-scrub');
   var lbCur = $('#lb-cur');
   var lbDur = $('#lb-dur');
-  /* The film now lives in the band below the cover: wait for the observer before playing */
-  var heroInView = !('IntersectionObserver' in window);
   var lbOpen = false;
   var lbLastFocus = null;
-  var heroRaf = 0;
+  var lbKey = 'brand';
   var scrubbing = false;
+  var HAS_IO = 'IntersectionObserver' in window;
+
+  var FILMS = {
+    brand: {
+      src: './assets/crown-brand-film.mp4',
+      poster: './assets/crown-film-poster.webp',
+      title: 'Crown Tax \u00B7 Brand Film',
+      seek: 'Seek through the brand film',
+      dur: 27.36,
+      w: 1280, h: 720
+    },
+    reel: {
+      src: './assets/crown-bookkeeping-reel.mp4',
+      poster: './assets/crown-bookkeeping-poster.webp',
+      title: 'Crown Tax \u00B7 Bookkeeping Reel',
+      seek: 'Seek through the bookkeeping reel',
+      dur: 32.1,
+      w: 1080, h: 1920
+    }
+  };
 
   function fmtTime(t) {
     t = Math.max(0, Math.floor(t || 0));
@@ -749,75 +767,92 @@
     if (p && typeof p.catch === 'function') p.catch(function () {});
   }
 
-  function paintHeroProgress() {
-    if (!heroFilm || !heroFill) return;
-    var d = heroFilm.duration;
-    var r = d && isFinite(d) ? clamp(heroFilm.currentTime / d, 0, 1) : 0;
-    heroFill.style.transform = 'scaleX(' + r.toFixed(4) + ')';
-  }
+  var previews = [];
 
-  function heroLoop() {
-    paintHeroProgress();
-    heroRaf = (!heroFilm.paused && !heroFilm.ended) ? requestAnimationFrame(heroLoop) : 0;
-  }
+  /* One inline preview: muted loop, plays only while in view, own progress line and sound toggle */
+  function makePreview(video, fill, soundBtn, name) {
+    if (!video) return null;
+    var pv = { video: video, inView: !HAS_IO, raf: 0 };
 
-  function syncHeroFilm() {
-    if (!heroFilm) return;
-    var shouldPlay = heroInView && !lbOpen && !REDUCED && !doc.hidden;
-    if (shouldPlay) {
-      if (!heroFilm.paused) return;
-      var p = heroFilm.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(function () {
-          /* Autoplay with sound refused outside a gesture: fall back to the muted preview */
-          if (!heroFilm.muted) { setHeroSound(false); safePlay(heroFilm); }
-        });
+    function paint() {
+      if (!fill) return;
+      var d = video.duration;
+      var r = d && isFinite(d) ? clamp(video.currentTime / d, 0, 1) : 0;
+      fill.style.transform = 'scaleX(' + r.toFixed(4) + ')';
+    }
+    function loop() {
+      paint();
+      pv.raf = (!video.paused && !video.ended) ? requestAnimationFrame(loop) : 0;
+    }
+
+    pv.setSound = function (on) {
+      video.muted = !on;
+      if (soundBtn) {
+        soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        soundBtn.setAttribute('aria-label', on ? 'Mute ' + name : 'Turn sound on');
       }
-    } else if (!heroFilm.paused) {
-      heroFilm.pause();
-    }
-  }
+      video.setAttribute('aria-label', 'Crown Tax ' + name + ' preview, ' + (on ? 'sound on' : 'muted'));
+    };
 
-  function setHeroSound(on) {
-    if (!heroFilm || !heroSound) return;
-    heroFilm.muted = !on;
-    heroSound.setAttribute('aria-pressed', on ? 'true' : 'false');
-    heroSound.setAttribute('aria-label', on ? 'Mute film' : 'Turn sound on');
-    heroFilm.setAttribute('aria-label', on ? 'Crown Tax brand film preview, sound on' : 'Crown Tax brand film preview, muted');
-  }
+    pv.sync = function () {
+      var shouldPlay = pv.inView && !lbOpen && !REDUCED && !doc.hidden;
+      if (shouldPlay) {
+        if (!video.paused) return;
+        var p = video.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {
+            /* Autoplay with sound refused outside a gesture: fall back to the muted preview */
+            if (!video.muted) { pv.setSound(false); safePlay(video); }
+          });
+        }
+      } else if (!video.paused) {
+        video.pause();
+      }
+    };
 
-  if (heroFilm) {
-    heroFilm.muted = true;
+    video.muted = true;
     if (REDUCED) {
-      heroFilm.removeAttribute('autoplay');
-      heroFilm.pause();
+      video.removeAttribute('autoplay');
+      video.pause();
     }
-    heroFilm.addEventListener('play', function () { if (!heroRaf) heroRaf = requestAnimationFrame(heroLoop); });
-    heroFilm.addEventListener('timeupdate', function () { if (!heroRaf) paintHeroProgress(); });
-    heroFilm.addEventListener('loadedmetadata', paintHeroProgress);
+    video.addEventListener('play', function () { if (!pv.raf) pv.raf = requestAnimationFrame(loop); });
+    video.addEventListener('timeupdate', function () { if (!pv.raf) paint(); });
+    video.addEventListener('loadedmetadata', paint);
 
-    if ('IntersectionObserver' in window) {
-      var filmIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) { heroInView = entry.isIntersecting; });
-        syncHeroFilm();
+    if (HAS_IO) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { pv.inView = entry.isIntersecting; });
+        pv.sync();
       }, { threshold: 0.12 });
-      filmIO.observe(heroFilm);
+      io.observe(video);
     }
-    doc.addEventListener('visibilitychange', syncHeroFilm);
+    doc.addEventListener('visibilitychange', pv.sync);
 
-    if (heroSound) {
-      heroSound.addEventListener('click', function (e) {
+    if (soundBtn) {
+      soundBtn.addEventListener('click', function (e) {
         e.stopPropagation();
-        var on = heroFilm.muted;
-        setHeroSound(on);
-        if (on && heroFilm.paused && heroInView && !lbOpen) safePlay(heroFilm);
+        var on = video.muted;
+        if (on) {
+          /* Only one inline preview may carry sound at a time */
+          previews.forEach(function (other) { if (other !== pv && !other.video.muted) other.setSound(false); });
+        }
+        pv.setSound(on);
+        if (on && video.paused && pv.inView && !lbOpen) safePlay(video);
       });
     }
-    syncHeroFilm();
+    return pv;
   }
 
+  [
+    makePreview($('#hero-film'), $('#hero-film-progress'), $('#hero-sound'), 'brand film'),
+    makePreview($('#reel-film'), $('#reel-film-progress'), $('#reel-sound'), 'bookkeeping reel')
+  ].forEach(function (pv) { if (pv) previews.push(pv); });
+
+  function syncPreviews() { previews.forEach(function (pv) { pv.sync(); }); }
+  syncPreviews();
+
   function lbDuration() {
-    return lbFilm && lbFilm.duration && isFinite(lbFilm.duration) ? lbFilm.duration : 27.36;
+    return lbFilm && lbFilm.duration && isFinite(lbFilm.duration) ? lbFilm.duration : FILMS[lbKey].dur;
   }
 
   function paintLb() {
@@ -858,11 +893,29 @@
     if (lbFilm.paused || lbFilm.ended) safePlay(lbFilm); else lbFilm.pause();
   }
 
-  function openFilm() {
+  /* Point the shared theater video at the requested film (the brand film keeps its 16:9 setup) */
+  function loadLbFilm(key) {
+    var f = FILMS[key];
+    lightbox.classList.toggle('is-reel', key === 'reel');
+    if (lbTitle) lbTitle.textContent = f.title;
+    if (lbScrub) lbScrub.setAttribute('aria-label', f.seek);
+    if (key === lbKey) return;
+    lbKey = key;
+    lbFilm.pause();
+    lbFilm.setAttribute('poster', f.poster);
+    lbFilm.setAttribute('width', String(f.w));
+    lbFilm.setAttribute('height', String(f.h));
+    if (lbSource) lbSource.setAttribute('src', f.src); else lbFilm.setAttribute('src', f.src);
+    lbFilm.load();
+  }
+
+  function openFilm(key) {
     if (!lightbox || !lbFilm || lbOpen) return;
+    key = FILMS[key] ? key : 'brand';
     lbOpen = true;
     lbLastFocus = doc.activeElement;
-    if (heroFilm) heroFilm.pause();
+    previews.forEach(function (pv) { pv.video.pause(); });
+    loadLbFilm(key);
     lightbox.hidden = false;
     body.classList.add('film-open');
     requestAnimationFrame(function () { lightbox.classList.add('is-open'); });
@@ -878,16 +931,21 @@
     if (!lightbox || !lbOpen) return;
     lbOpen = false;
     lbFilm.pause();
+    previews.forEach(function (pv) { pv.video.pause(); });
     lightbox.classList.remove('is-open');
     body.classList.remove('film-open');
     var done = function () { if (!lbOpen) lightbox.hidden = true; };
     if (REDUCED) done(); else setTimeout(done, 360);
     if (lbLastFocus && lbLastFocus.focus) lbLastFocus.focus({ preventScroll: true });
-    syncHeroFilm();
+    /* Inline previews resume only if they are still in view */
+    syncPreviews();
   }
 
   $$('[data-open-film]').forEach(function (el) {
-    el.addEventListener('click', function (e) { e.preventDefault(); openFilm(); });
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      openFilm(el.getAttribute('data-open-film') || 'brand');
+    });
   });
   $$('[data-close-film]').forEach(function (el) {
     el.addEventListener('click', closeFilm);
@@ -1007,11 +1065,13 @@
   /* Cinema bezel: 3D tilt at rest, easing to flat and lifted as the film band scrolls into view */
   var cinemaFrame = $('#hero-cinema-frame');
   var cinemaStage = $('#hero-cinema-stage');
+  var reelFrame = $('#reel-frame');
+  var tiltFrames = [cinemaFrame, reelFrame].filter(Boolean);
   var desktopMQ = window.matchMedia ? window.matchMedia('(min-width: 960px)') : { matches: true };
 
   function gsapTilt() {
     if (!cinemaFrame || !cinemaStage) return;
-    window.gsap.fromTo(cinemaFrame, { '--p': 0 }, {
+    window.gsap.fromTo(tiltFrames, { '--p': 0 }, {
       '--p': 1,
       ease: 'none',
       scrollTrigger: {
@@ -1035,7 +1095,7 @@
       var start = vh;
       var end = vh * 0.55 - r.height / 2;
       var p = clamp((start - r.top) / Math.max(1, start - end), 0, 1);
-      cinemaFrame.style.setProperty('--p', p.toFixed(3));
+      tiltFrames.forEach(function (f) { f.style.setProperty('--p', p.toFixed(3)); });
     }
     window.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }

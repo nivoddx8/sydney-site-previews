@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>Claim Your DX8 Website Preview | Sydney Fixed-Price Launch</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%2338bdf8'%3EDX8%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #0b1220;
+      --ink-muted: #475569;
+      --navy: #0b1220;
+      --navy-soft: #131f35;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(11, 18, 32, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input, textarea, select, button, .selectable {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+      font-family: inherit;
+    }
+
+    img, svg, canvas {
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Header & Personalized Hero */
+    .hero {
+      background: linear-gradient(155deg, #070d18 0%, #0f1b33 60%, #0c2647 100%);
+      color: #f8fafc;
+      padding: 20px 0 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.18), transparent 45%),
+                  radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.12), transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #38bdf8;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .badge-au {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      flex-shrink: 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 840px) {
+      .hero-grid {
+        grid-template-columns: 1.35fr 0.85fr;
+        gap: 32px;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      .hero {
+        padding: 24px 0 60px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.7rem, 4.2vw, 2.65rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+
+    .hero-lead {
+      margin: 0 0 22px;
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: #0ea5e9;
+      color: #061321;
+      border-color: #38bdf8;
+    }
+
+    .btn-primary:hover {
+      background: #38bdf8;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-dark {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background: #1e293b;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .preview-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius);
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .preview-card-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .preview-biz-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 6px;
+      word-break: break-word;
+    }
+
+    .preview-url-text {
+      font-size: 0.84rem;
+      color: #7dd3fc;
+      word-break: break-all;
+      margin: 0 0 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .preview-card .btn {
+      width: 100%;
+    }
+
+    /* Main Sections */
+    main {
+      padding: 36px 0 64px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .section-grid {
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 28px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .card-sub {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Pricing Blocks */
+    .price-tier {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #fbfdff;
+    }
+
+    .price-tier.featured {
+      border-color: #7dd3fc;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+    }
+
+    .price-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .price-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #0369a1;
+    }
+
+    .price-tag.green {
+      background: var(--emerald-soft);
+      color: #047857;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .addons-box {
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      padding: 14px 16px;
+      margin: 16px 0 20px;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    .addons-box strong {
+      color: var(--ink);
+    }
+
+    .cta-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .cta-stack .btn {
+      width: 100%;
+    }
+
+    .notice-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .notice-banner.show {
+      display: block;
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.95rem;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    textarea {
+      min-height: 98px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+
+    .path-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .path-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .path-option:has(input:checked) {
+      border-color: var(--accent);
+      background: #f0f9ff;
+      color: #0c4a6e;
+    }
+
+    .path-option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Summary Output */
+    .summary-card {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #94a3b8;
+    }
+
+    .summary-card.show {
+      display: block;
+    }
+
+    .summary-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .summary-pre {
+      margin: 0 0 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #0f172a;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .summary-actions .btn {
+      flex: 1 1 180px;
+    }
+
+    /* How it works strip */
+    .steps {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: #0369a1;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .step h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="topbar">
+        <a class="brand" href="https://dx8.com.au" target="_blank" rel="noopener noreferrer">
+          <span class="brand-mark">DX8</span>
+          <span>DX8 Sydney</span>
+        </a>
+        <span class="badge-au">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Sydney Local Fixed-Price Launch
+        </span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow" id="heroEyebrow">Private Website Preview Claim</span>
+          <h1 id="heroTitle">Claim and launch your custom DX8 website</h1>
+          <p class="hero-lead" id="heroLead">
+            Your preview is a basic free concept put together to show a taste of what we can build. Once you claim it, our Sydney team customises it with your real photos, services, domain, and Google Business Profile link so you can go live within days.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="heroClaimBtn">Claim &amp; Go Live ($999 AUD)</button>
+            <a class="btn btn-secondary" href="#onboarding-form" id="heroTweakBtn">Request Tweaks or Book Chat</a>
+          </div>
+        </div>
+
+        <aside class="preview-card" aria-label="Live preview details">
+          <div class="preview-card-label">Prepared For</div>
+          <p class="preview-biz-name" id="cardBizName">Your Sydney Business</p>
+          <p class="preview-url-text" id="cardPreviewUrl">https://previews.dx8.com.au/</p>
+          <a class="btn btn-secondary" id="viewPreviewBtn" href="https://previews.dx8.com.au/" target="_blank" rel="noopener noreferrer">
+            View Your Live Preview
+          </a>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="section-grid">
+        <!-- Pricing & Instant Claim Column -->
+        <section class="card" aria-labelledby="pricingHeading">
+          <h2 id="pricingHeading">Simple Australian Pricing</h2>
+          <p class="card-sub">No agency lock-ins or surprise invoices. Flat Sydney pricing with everything handled for you.</p>
+
+          <div class="price-tier featured">
+            <div class="price-top">
+              <span class="price-amount">$999 AUD</span>
+              <span class="price-tag">One-off build &amp; launch</span>
+            </div>
+            <ul class="check-list">
+              <li>Full custom website tailored with your real photos, logo, and services</li>
+              <li>Your own .com.au domain connected and secured</li>
+              <li>Google Business Profile linking and local Sydney SEO basics</li>
+              <li>Mobile-first layout and fast page-speed optimisation</li>
+              <li>Live launch handled end to end by DX8 in Sydney</li>
+            </ul>
+          </div>
+
+          <div class="price-tier">
+            <div class="price-top">
+              <span class="price-amount">$299 AUD / yr</span>
+              <span class="price-tag green">Hosting &amp; unlimited updates</span>
+            </div>
+            <ul class="check-list">
+              <li>Fast Australian cloud hosting and SSL security certificate</li>
+              <li>Ongoing technical maintenance and uptime monitoring</li>
+              <li>Unlimited text, photo, price, and hours updates whenever you need</li>
+            </ul>
+          </div>
+
+          <div class="addons-box">
+            <strong>Optional AI Add-ons:</strong> Add 24/7 AI booking and enquiry automation, missed-call SMS follow-up, or automated appointment reminders anytime once your site is live.
+          </div>
+
+          <div class="cta-stack">
+            <button type="button" class="btn btn-primary" id="pricingClaimBtn">Claim &amp; Go Live - $999 AUD</button>
+            <button type="button" class="btn btn-outline" id="bookChatBtn">Prefer a Quick 10-Min Chat with Pranjal?</button>
+          </div>
+        </section>
+
+        <!-- 2-Minute Onboarding & Tweak Request Form -->
+        <section class="card" id="onboarding-form" aria-labelledby="formHeading">
+          <h2 id="formHeading">2-Minute Launch &amp; Tweak Form</h2>
+          <p class="card-sub">Claim your site without a phone call, or tell us what you want tweaked first.</p>
+
+          <div class="notice-banner" id="claimNotice" role="status" aria-live="polite">
+            Selected "Claim &amp; Launch Now ($999 AUD)". Fill in your details below to lock in your domain and launch brief.
+          </div>
+
+          <form id="dx8Form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="bizInput">Business Name *</label>
+              <input id="bizInput" name="business_name" type="text" required placeholder="e.g. Heng's Locksmith" autocomplete="organization">
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="ownerInput">Your Name *</label>
+                <input id="ownerInput" name="owner_name" type="text" required placeholder="Your first &amp; last name" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="mobileInput">Mobile Number *</label>
+                <input id="mobileInput" name="mobile" type="tel" required placeholder="04xx xxx xxx" autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="emailInput">Email Address *</label>
+                <input id="emailInput" name="email" type="email" required placeholder="you@business.com.au" autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="domainInput">Preferred Domain Name</label>
+                <input id="domainInput" name="domain" type="text" placeholder="e.g. yourbusiness.com.au">
+              </div>
+            </div>
+
+            <fieldset class="field" style="border:0;padding:0;margin:0;">
+              <legend style="font-size:0.86rem;font-weight:700;color:#1e293b;margin-bottom:6px;">How would you like to proceed? *</legend>
+              <div class="path-options">
+                <label class="path-option">
+                  <input type="radio" name="desired_path" value="Claim & Launch Now ($999)" checked>
+                  <span>Claim &amp; Launch Now ($999 AUD + $299/yr)</span>
+                </label>
+                <label class="path-option">
+                  <input type="radio" name="desired_path" value="Request Tweaks First">
+                  <span>Request Tweaks First (update photos, menu, or services)</span>
+                </label>
+                <label class="path-option">
+                  <input type="radio" name="desired_path" value="Book 10-Min Chat with Pranjal">
+                  <span>Book a 10-Min Chat with Pranjal (DX8 Sydney)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="notesInput">Requested Tweaks, Photos, or Notes</label>
+              <textarea id="notesInput" name="notes" placeholder="Any service changes, updated trading hours, booking link, or questions..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-dark">Generate Launch Brief &amp; Send</button>
+          </form>
+
+          <div class="summary-card" id="summaryCard" aria-live="polite">
+            <h3>Your Launch Brief is Ready</h3>
+            <pre class="summary-pre selectable" id="summaryPre"></pre>
+            <div class="summary-actions">
+              <a class="btn btn-primary" id="mailtoBtn" href="#">Open Email to Send to DX8</a>
+              <button type="button" class="btn btn-outline" id="copyBriefBtn">Copy Brief</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="steps" aria-label="How DX8 launch works">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Claim or Request Tweaks</h3>
+          <p>Submit your preferred domain and any changes in two minutes. No lengthy discovery meetings needed.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>We Customise Your Site</h3>
+          <p>Our Sydney team swaps in your real photos, services, reviews, and enquiry flow and sends a final link to approve.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Go Live on Google</h3>
+          <p>We connect your domain, link your Google Business Profile, and cover hosting plus unlimited updates all year.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Built by <a href="https://dx8.com.au" target="_blank" rel="noopener noreferrer">DX8 (dx8.com.au)</a> in Sydney, Australia. Questions? Email <a href="mailto:nivod@dx8.com.au">nivod@dx8.com.au</a>.
+    </div>
+  </footer>
+
+  <script>
+    // Top-level DX8 funnel configuration (drop live URLs in here when ready)
+    const DX8_CONFIG = {
+      stripePaymentUrl: "",       // e.g. "https://buy.stripe.com/..."
+      pranjalBookingUrl: "",      // e.g. "https://cal.com/pranjal-dx8/10min"
+      webhookUrl: "",             // Optional Cloudflare Worker endpoint for JSON form submission
+      contactEmail: "nivod@dx8.com.au",
+      previewBaseUrl: "https://previews.dx8.com.au/"
+    };
+
+    (function initClaimPage() {
+      const params = new URLSearchParams(window.location.search);
+      const rawSite = (params.get("site") || "").trim();
+      const safeSlug = rawSite.replace(/[^a-zA-Z0-9-]/g, "");
+      const rawBiz = (params.get("biz") || "").trim().slice(0, 120);
+
+      const displayBiz = rawBiz || (safeSlug ? safeSlug.split("-").map(w => w ? w[0].toUpperCase() + w.slice(1) : "").join(" ") : "");
+      const previewUrl = safeSlug ? DX8_CONFIG.previewBaseUrl + safeSlug + "/" : DX8_CONFIG.previewBaseUrl;
+
+      const heroEyebrow = document.getElementById("heroEyebrow");
+      const heroTitle = document.getElementById("heroTitle");
+      const cardBizName = document.getElementById("cardBizName");
+      const cardPreviewUrl = document.getElementById("cardPreviewUrl");
+      const viewPreviewBtn = document.getElementById("viewPreviewBtn");
+      const bizInput = document.getElementById("bizInput");
+
+      if (displayBiz) {
+        document.title = "Claim Preview for " + displayBiz + " | DX8 Sydney";
+        heroEyebrow.textContent = "Private Preview Ready for " + displayBiz;
+        heroTitle.textContent = "Claim your custom website for " + displayBiz;
+        cardBizName.textContent = displayBiz;
+        bizInput.value = displayBiz;
+      }
+
+      cardPreviewUrl.textContent = previewUrl;
+      viewPreviewBtn.href = previewUrl;
+      if (!safeSlug) {
+        viewPreviewBtn.textContent = "Explore DX8 Previews";
+      }
+
+      const claimNotice = document.getElementById("claimNotice");
+      const formSection = document.getElementById("onboarding-form");
+
+      function selectPathAndScroll(pathValue, noticeText) {
+        const radio = document.querySelector('input[name="desired_path"][value="' + pathValue + '"]');
+        if (radio) radio.checked = true;
+        claimNotice.textContent = noticeText;
+        claimNotice.classList.add("show");
+        formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => {
+          const focusTarget = bizInput.value ? document.getElementById("ownerInput") : bizInput;
+          if (focusTarget) focusTarget.focus();
+        }, 350);
+      }
+
+      function handleClaimClick() {
+        if (DX8_CONFIG.stripePaymentUrl) {
+          const sep = DX8_CONFIG.stripePaymentUrl.includes("?") ? "&" : "?";
+          const ref = safeSlug ? sep + "client_reference_id=" + encodeURIComponent(safeSlug) : "";
+          window.open(DX8_CONFIG.stripePaymentUrl + ref, "_blank", "noopener,noreferrer");
+          return;
+        }
+        selectPathAndScroll(
+          "Claim & Launch Now ($999)",
+          "Ready to Claim ($999 AUD + $299/yr) is selected. Complete the 2-minute brief below and we will send your launch link."
+        );
+      }
+
+      function handleBookChatClick() {
+        if (DX8_CONFIG.pranjalBookingUrl) {
+          window.open(DX8_CONFIG.pranjalBookingUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+        selectPathAndScroll(
+          "Book 10-Min Chat with Pranjal",
+          "10-Min Chat with Pranjal is selected. Pop in your mobile and best time below and we will reach out."
+        );
+      }
+
+      document.getElementById("heroClaimBtn").addEventListener("click", handleClaimClick);
+      document.getElementById("pricingClaimBtn").addEventListener("click", handleClaimClick);
+      document.getElementById("bookChatBtn").addEventListener("click", handleBookChatClick);
+
+      const form = document.getElementById("dx8Form");
+      const summaryCard = document.getElementById("summaryCard");
+      const summaryPre = document.getElementById("summaryPre");
+      const mailtoBtn = document.getElementById("mailtoBtn");
+      const copyBriefBtn = document.getElementById("copyBriefBtn");
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const data = {
+          business_name: document.getElementById("bizInput").value.trim(),
+          preview_slug: safeSlug || "general",
+          preview_url: previewUrl,
+          owner_name: document.getElementById("ownerInput").value.trim(),
+          mobile: document.getElementById("mobileInput").value.trim(),
+          email: document.getElementById("emailInput").value.trim(),
+          preferred_domain: document.getElementById("domainInput").value.trim() || "Need DX8 recommendation",
+          desired_path: (document.querySelector('input[name="desired_path"]:checked') || {}).value || "Claim & Launch Now ($999)",
+          notes: document.getElementById("notesInput").value.trim() || "None"
+        };
+
+        const briefLines = [
+          "DX8 Website Claim / Onboarding Brief",
+          "------------------------------------",
+          "Business Name: " + data.business_name,
+          "Live Preview: " + data.preview_url,
+          "Owner Name: " + data.owner_name,
+          "Mobile: " + data.mobile,
+          "Email: " + data.email,
+          "Preferred Domain: " + data.preferred_domain,
+          "Selected Path: " + data.desired_path,
+          "Pricing Package: $999 AUD build & launch + $299 AUD/year hosting & unlimited updates",
+          "Notes / Tweaks: " + data.notes
+        ];
+        const briefText = briefLines.join("\n");
+
+        summaryPre.textContent = briefText;
+        const subject = "[DX8 Claim] " + data.business_name + " (" + data.desired_path + ")";
+        mailtoBtn.href = "mailto:" + DX8_CONFIG.contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(briefText);
+        summaryCard.classList.add("show");
+        summaryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        if (DX8_CONFIG.webhookUrl) {
+          try {
+            await fetch(DX8_CONFIG.webhookUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data)
+            });
+          } catch (_) {
+            // Silent fallback to mailto + copy brief
+          }
+        }
+      });
+
+      copyBriefBtn.addEventListener("click", async function () {
+        const text = summaryPre.textContent || "";
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBriefBtn.textContent = "Copied!";
+          setTimeout(() => { copyBriefBtn.textContent = "Copy Brief"; }, 2000);
+        } catch (_) {
+          const range = document.createRange();
+          range.selectNodeContents(summaryPre);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          copyBriefBtn.textContent = "Highlighted (Press Copy)";
+        }
+      });
+
+      // Full content protection (keeps form controls 100% interactive)
+      function isEditableTarget(el) {
+        if (!el || !el.tagName) return false;
+        const tag = el.tagName.toUpperCase();
+        return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable || (el.closest && !!el.closest(".selectable"));
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        if (!isEditableTarget(e.target)) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener("dragstart", function (e) {
+        if (!isEditableTarget(e.target)) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = (e.key || "").toLowerCase();
+        const mod = e.ctrlKey || e.metaKey;
+        if (key === "f12") {
+          e.preventDefault();
+          return;
+        }
+        if (mod && (key === "s" || key === "u")) {
+          e.preventDefault();
+          return;
+        }
+        if (mod && e.shiftKey && (key === "i" || key === "j" || key === "c")) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

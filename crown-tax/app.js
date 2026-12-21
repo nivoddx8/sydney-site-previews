@@ -55,14 +55,33 @@
      2. Header state, active nav and mobile drawer
      ===================================================================== */
   var header = $('#site-header');
+  var heroStage = $('#hero');
+  var themeMeta = $('meta[name="theme-color"]');
   var headerTicking = false;
+  var headerLight = null;
+  /* Adaptive header: dark obsidian while over #hero, warm ivory once the hero
+     has scrolled up past the header's bottom edge. */
   function updateHeader() {
     headerTicking = false;
-    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+    var light = false;
+    if (heroStage) {
+      var heroBottom = heroStage.getBoundingClientRect().bottom;
+      light = heroBottom <= header.offsetHeight + 1;
+    }
+    if (light !== headerLight) {
+      headerLight = light;
+      header.classList.toggle('is-light', light);
+      if (themeMeta) themeMeta.setAttribute('content', light ? '#F6F3EC' : '#080A09');
+    }
   }
-  window.addEventListener('scroll', function () {
+  function queueHeader() {
     if (!headerTicking) { headerTicking = true; requestAnimationFrame(updateHeader); }
-  }, { passive: true });
+  }
+  window.addEventListener('scroll', queueHeader, { passive: true });
+  window.addEventListener('resize', queueHeader);
+  window.addEventListener('load', queueHeader);
   updateHeader();
 
   var navLinks = $$('.primary-nav a');

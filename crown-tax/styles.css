@@ -335,8 +335,7 @@ address { font-style: normal; }
   max-width: none; object-fit: cover; will-change: transform;
 }
 
-/* ---------- Hero cinema bezel (brand film on obsidian) ---------- */
-.hero-cinema-stage { position: relative; perspective: 1600px; perspective-origin: 50% 40%; }
+/* ---------- Cinema bezel (gold-edged obsidian frame for the reel) ---------- */
 .hero-cinema-frame {
   --p: 0;
   position: relative; margin: 0;
@@ -361,7 +360,7 @@ address { font-style: normal; }
 .cinema-viewport {
   position: relative; overflow: hidden; isolation: isolate;
   aspect-ratio: 16 / 9; width: 100%;
-  border-radius: 14px; background: #0C0F0D url('assets/crown-film-poster.webp') center / cover no-repeat;
+  border-radius: 14px; background: #0C0F0D;
 }
 .cinema-video {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -420,7 +419,7 @@ address { font-style: normal; }
   }
 }
 
-/* Watch Film pill with equalizer (frosted dark glass) */
+/* Watch Reel pill with equalizer (frosted dark glass) */
 .btn--film {
   background: rgba(255, 255, 255, .04); color: var(--obs-ivory);
   border-color: rgba(200, 162, 74, .38);
@@ -437,7 +436,7 @@ address { font-style: normal; }
 .eq i:nth-child(3) { animation-delay: -.2s; animation-duration: 1.3s; }
 @keyframes eq-bounce { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
 
-/* ---------- Quick Tax Readiness (dark glass, docked below the film) ---------- */
+/* ---------- Quick Tax Readiness (dark glass) ---------- */
 .ready-card {
   position: relative; margin-top: 16px; z-index: 1;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0 20px;
@@ -468,12 +467,12 @@ address { font-style: normal; }
 .ready-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13.5px; font-weight: 600; color: var(--bgold-light); border-bottom: 1px solid rgba(200, 162, 74, .55); padding-bottom: 2px; transition: color .2s, border-color .2s; }
 .ready-link:hover { color: #F0D9A0; border-bottom-color: var(--bgold-light); }
 
-/* ---------- Firm Film & Tax Readiness showcase band (obsidian, gold hairlines) ---------- */
+/* ---------- On Screen band: one portrait reel beside the heading and readiness card ---------- */
 .film-band {
   position: relative; isolation: isolate;
   padding: clamp(72px, 9vw, 120px) 0 clamp(72px, 9vw, 112px);
   background:
-    radial-gradient(48% 60% at 30% 58%, rgba(200, 162, 74, 0.08), transparent 72%),
+    radial-gradient(42% 60% at 24% 52%, rgba(200, 162, 74, 0.09), transparent 72%),
     radial-gradient(60% 70% at 100% 0%, #0C1511, transparent 70%),
     #080A09;
   color: var(--obs-ivory);
@@ -485,50 +484,45 @@ address { font-style: normal; }
 .film-band::before { top: 0; opacity: .5; }
 .film-band::after { bottom: 0; }
 .film-band + .impact { border-top: 0; }
-.film-band-head {
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 80px); align-items: end;
-  padding-bottom: clamp(28px, 3.4vw, 44px); margin-bottom: clamp(32px, 4vw, 56px);
-  border-bottom: 1px solid rgba(200, 162, 74, .18);
+
+.film-band-grid {
+  /* Mobile: heading, then the reel centred, then the card */
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "reel" "card";
+  gap: clamp(36px, 9vw, 48px);
 }
+.film-band-head { grid-area: head; min-width: 0; }
 .film-band-head .eyebrow { color: var(--bgold); }
-.film-band-head .eyebrow .mono { color: var(--bgold-light); }
 .film-band-head .section-title { color: var(--obs-ivory); }
 .film-band-head .section-title em { color: #D8B45E; }
-.film-band-head .section-lede { margin-top: 0; color: var(--obs-alabaster); }
-.film-band-grid {
-  /* Media row above, readiness card beneath. The grid is the size container
-     the media row measures itself against. */
-  display: grid; grid-template-columns: minmax(0, 1fr);
-  gap: clamp(36px, 4vw, 56px);
-  container-type: inline-size;
-}
-.film-band-media {
-  /* 16:9 brand film beside the 9:16 reel with matched heights.
-     --bz is the bezel (2 x 8px padding + 2 x 1px hairline) added to each frame. */
-  --gap: clamp(20px, 3vw, 44px);
-  --bz: 18px;
-  display: grid; align-items: start;
-  grid-template-columns: minmax(0, 1.7778fr) minmax(0, .5625fr);
-  gap: var(--gap);
-}
-@supports (width: 1cqw) {
-  .film-band-media {
-    /* viewport height shared by both films: brand width = h * 16/9, reel width = h * 9/16 */
-    --h: calc((100cqw - var(--gap) - 2 * var(--bz)) / 2.3404);
-    grid-template-columns: calc(var(--h) * 16 / 9 + var(--bz)) calc(var(--h) * 9 / 16 + var(--bz));
-    justify-content: space-between;
+.film-band-head .section-lede { color: var(--obs-alabaster); max-width: 46ch; }
+.film-band-reel { grid-area: reel; min-width: 0; justify-self: center; width: min(100%, 82vw, 320px); }
+.film-band-side { grid-area: card; position: relative; min-width: 0; }
+
+@media (min-width: 768px) {
+  /* Reel on the left; heading and card stacked on the right, centred against the reel height */
+  .film-band-grid {
+    --reel-w: clamp(280px, 34vw, 400px);
+    grid-template-columns: var(--reel-w) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas: "reel ." "reel head" "reel card" "reel .";
+    column-gap: clamp(40px, 6.5vw, 104px); row-gap: 0;
+    align-items: start;
+  }
+  .film-band-reel { width: 100%; justify-self: stretch; }
+  .film-band-head {
+    padding-bottom: clamp(24px, 2.6vw, 36px); margin-bottom: clamp(24px, 2.6vw, 36px);
+    border-bottom: 1px solid rgba(200, 162, 74, .18);
   }
 }
-.film-band-film, .film-band-reel { min-width: 0; }
+
 .film-band-caption {
-  margin-top: 18px; display: flex; justify-content: space-between; gap: 16px;
+  margin-top: 18px; display: flex; justify-content: space-between; flex-wrap: nowrap; gap: 4px 10px;
   padding-top: 12px; border-top: 1px solid rgba(200, 162, 74, .16);
-  font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #B49655;
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: #B49655;
 }
-.film-band-reel .film-band-caption { flex-wrap: nowrap; gap: 4px 10px; letter-spacing: .1em; white-space: nowrap; }
-.film-band-reel .film-band-caption span:first-child { min-width: 0; }
-.film-band-reel .film-band-caption span:last-child { color: var(--bgold-light); }
-.film-band-film .film-band-caption span:last-child { color: var(--bgold-light); }
+.film-band-caption span:first-child { min-width: 0; }
+.film-band-caption span:last-child { color: var(--bgold-light); }
 
 /* ---------- Bookkeeping reel: portrait cinema bezel ---------- */
 .reel-stage { position: relative; perspective: 1400px; perspective-origin: 50% 40%; }
@@ -544,7 +538,7 @@ address { font-style: normal; }
 .reel-viewport .cinema-chrome { top: 10px; right: 10px; }
 @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
   .hero-cinema-frame.reel-frame {
-    /* mirrored tilt: the two frames open toward each other like a folio */
+    /* tilts toward the copy column at rest, settling flat in view */
     transform:
       rotateY(calc(3deg * (1 - var(--p))))
       rotateX(calc(1.5deg * (1 - var(--p))))
@@ -552,7 +546,6 @@ address { font-style: normal; }
   }
 }
 
-.film-band-side { position: relative; min-width: 0; }
 .film-band .ready-card {
   margin-top: 0; grid-template-columns: minmax(0, 1fr);
   padding: clamp(22px, 2.4vw, 32px);
@@ -572,26 +565,20 @@ address { font-style: normal; }
 .film-band .ready-panel { margin-top: 18px; gap: 10px; min-height: 96px; padding-top: 16px; border-top: 1px solid rgba(200, 162, 74, .14); }
 .film-band .ready-line { font-size: 14px; grid-template-columns: 78px minmax(0, 1fr); }
 
-@media (min-width: 768px) {
-  /* Card runs full width beneath the films: situation picker left, answer right */
+@media (min-width: 1200px) {
+  /* Wide side column: situation picker left, answer right */
   .film-band .ready-card {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 0 clamp(28px, 4vw, 64px); align-items: center;
+    gap: 0 clamp(28px, 3vw, 48px); align-items: center;
   }
   .film-band .ready-card > .ready-eyebrow { grid-column: 1; grid-row: 1; }
   .film-band .ready-card > .ready-tabs { grid-column: 1; grid-row: 2; }
   .film-band .ready-card > .ready-link { grid-column: 1; grid-row: 3; }
   .film-band .ready-card > .ready-panel {
     grid-column: 2; grid-row: 1 / 4; align-self: stretch; align-content: center;
-    margin-top: 0; padding: 4px 0 4px clamp(24px, 3vw, 44px);
+    margin-top: 0; padding: 4px 0 4px clamp(24px, 2.6vw, 40px);
     border-top: 0; border-left: 1px solid rgba(200, 162, 74, .18);
   }
-}
-
-@media (max-width: 767px) {
-  /* Stack: brand film full width, then the reel centred, then the card */
-  .film-band-media { grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 9vw, 48px); justify-content: stretch; }
-  .film-band-reel { justify-self: center; width: min(100%, 80vw, 320px); }
 }
 
 /* ---------- Impact band ---------- */
@@ -828,8 +815,6 @@ address { font-style: normal; }
   .hero-ctas { order: 6; margin-top: 24px; }
   .cred-strip { order: 7; margin-top: 28px; margin-bottom: 26px; padding-top: 18px; }
 
-  .film-band-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
-
   .impact-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .impact-cell { grid-column: span 2; border-top: 1px solid var(--hairline-strong); }
   .impact-cell:nth-child(-n+3) { border-top: 0; }
@@ -929,7 +914,9 @@ body.film-open { overflow: hidden; }
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
 }
 .lb-shell {
-  position: relative; width: min(1080px, 100%, calc((100svh - 150px) * 16 / 9));
+  position: relative;
+  width: min(100%, max(300px, calc((100vh - 170px) * 9 / 16)));
+  width: min(100%, max(300px, calc((100svh - 170px) * 9 / 16)));
   min-width: min(100%, 280px);
   transform: translateY(14px) scale(.985); transition: transform .45s var(--ease);
 }
@@ -942,22 +929,15 @@ body.film-open { overflow: hidden; }
   border: 1px solid rgba(182, 141, 64, .45);
   box-shadow: 0 40px 120px -40px rgba(0, 0, 0, .8);
 }
-.lb-viewport { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #0B1A15; }
-.lb-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-/* Portrait theater mode for the bookkeeping reel */
-.film-lightbox.is-reel .lb-shell {
-  width: min(100%, max(300px, calc((100vh - 170px) * 9 / 16)));
-  width: min(100%, max(300px, calc((100svh - 170px) * 9 / 16)));
-}
-.film-lightbox.is-reel .lb-viewport {
-  aspect-ratio: 9 / 16; margin: 0 auto;
+/* Portrait 9:16 theater for the bookkeeping reel */
+.lb-viewport {
+  position: relative; aspect-ratio: 9 / 16; margin: 0 auto; overflow: hidden; border-radius: 14px; background: #0B1A15;
   max-height: calc(100vh - 170px); max-height: calc(100svh - 170px);
 }
-.film-lightbox.is-reel .lb-video { object-fit: contain; }
-.film-lightbox.is-reel .lb-bar { gap: 6px; padding: 6px 8px; }
+.lb-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .lb-bar {
-  margin-top: 12px; display: flex; align-items: center; gap: 10px;
-  padding: 8px 10px; border-radius: 999px;
+  margin-top: 12px; display: flex; align-items: center; gap: 6px;
+  padding: 6px 8px; border-radius: 999px;
   background: rgba(246, 243, 236, .06); border: 1px solid rgba(182, 141, 64, .26);
   color: var(--on-dark);
 }

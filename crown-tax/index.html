@@ -95,9 +95,9 @@
           <p class="hero-lede">Considered tax, accounting and advisory for individuals, business owners, family trusts, SMSFs and loan applicants across Sydney (Kellyville) and Melbourne (Aintree), backed by 30+ years of combined expertise.</p>
           <div class="hero-ctas">
             <a class="btn btn--gold-hero" href="#contact">Book a Consultation</a>
-            <button class="btn btn--film" type="button" data-open-film="brand" aria-haspopup="dialog" aria-controls="film-lightbox">
+            <button class="btn btn--film" type="button" data-open-film="reel" aria-haspopup="dialog" aria-controls="film-lightbox">
               <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>Watch Film <span class="mono film-dur">(0:27)</span></span>
+              <span>Watch Reel <span class="mono film-dur">(0:32)</span></span>
             </button>
           </div>
           <ul class="cred-strip" aria-label="Verified credentials">
@@ -113,70 +113,40 @@
     </section>
     </div>
 
-    <!-- ============ On Screen: brand film, bookkeeping reel and tax readiness ============ -->
+    <!-- ============ On Screen: bookkeeping reel and tax readiness ============ -->
     <section class="film-band" id="film-band" aria-labelledby="film-band-title">
       <div class="container">
-        <header class="film-band-head">
-          <div>
+        <div class="film-band-grid">
+          <header class="film-band-head">
             <p class="eyebrow eyebrow--gold">On Screen</p>
             <h2 class="section-title section-title--light" id="film-band-title">See the Practice <em>in Motion.</em></h2>
-          </div>
-          <p class="section-lede section-lede--light">A minute with the people behind your books and returns, from Kellyville to Aintree. Tap either frame to watch with sound.</p>
-        </header>
+            <p class="section-lede section-lede--light">Thirty-two seconds on how online bookkeeping gets done right, from Kellyville to Aintree. Tap the reel to watch with sound.</p>
+          </header>
 
-        <div class="film-band-grid">
-          <div class="film-band-media">
-            <div class="film-band-film">
-              <div class="hero-cinema-stage" id="hero-cinema-stage">
-                <figure class="hero-cinema-frame" id="hero-cinema-frame">
-                  <div class="cinema-viewport">
-                    <video id="hero-film" class="cinema-video" autoplay muted loop playsinline preload="metadata" poster="./assets/crown-film-poster.webp" controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture disableRemotePlayback draggable="false" aria-label="Crown Tax brand film preview, muted" width="1280" height="720">
-                      <source src="./assets/crown-brand-film.mp4" type="video/mp4">
-                    </video>
-                    <button class="cinema-hit" type="button" data-open-film="brand" aria-haspopup="dialog" aria-controls="film-lightbox"><span class="sr-only">Play the Crown Tax brand film in the theater view with sound</span></button>
-                    <div class="cinema-progress" aria-hidden="true"><span class="cinema-progress-fill" id="hero-film-progress"></span></div>
-                    <div class="cinema-chrome" role="group" aria-label="Brand film controls">
-                      <button class="chrome-btn" type="button" id="hero-sound" aria-pressed="false" aria-label="Turn sound on">
-                        <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
-                        <svg class="ico-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
-                      </button>
-                      <span class="chrome-sep" aria-hidden="true"></span>
-                      <button class="chrome-btn" type="button" id="hero-fullview" data-open-film="brand" aria-haspopup="dialog" aria-controls="film-lightbox" aria-label="Open the brand film in full view with sound">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-                      </button>
-                    </div>
+          <div class="film-band-reel">
+            <div class="reel-stage" id="reel-stage">
+              <figure class="hero-cinema-frame reel-frame" id="reel-frame">
+                <div class="cinema-viewport reel-viewport">
+                  <video id="reel-film" class="cinema-video" muted loop playsinline preload="metadata" poster="./assets/crown-bookkeeping-poster.webp" controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture disableRemotePlayback draggable="false" aria-label="Crown Tax bookkeeping reel preview, muted" width="1080" height="1920">
+                    <source src="./assets/crown-bookkeeping-reel.mp4" type="video/mp4">
+                  </video>
+                  <button class="cinema-hit" type="button" data-open-film="reel" aria-haspopup="dialog" aria-controls="film-lightbox"><span class="sr-only">Play the Crown Tax bookkeeping reel in the theater view with sound</span></button>
+                  <div class="cinema-progress" aria-hidden="true"><span class="cinema-progress-fill" id="reel-film-progress"></span></div>
+                  <div class="cinema-chrome" role="group" aria-label="Bookkeeping reel controls">
+                    <button class="chrome-btn" type="button" id="reel-sound" aria-pressed="false" aria-label="Turn sound on">
+                      <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+                      <svg class="ico-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+                    </button>
+                    <span class="chrome-sep" aria-hidden="true"></span>
+                    <button class="chrome-btn" type="button" id="reel-fullview" data-open-film="reel" aria-haspopup="dialog" aria-controls="film-lightbox" aria-label="Open the reel in full view with sound">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                    </button>
                   </div>
-                  <figcaption class="sr-only">Crown Tax And Accounting Service brand film, 27 seconds. Plays muted as a preview; open the theater view to watch with sound.</figcaption>
-                </figure>
-              </div>
-              <p class="film-band-caption mono"><span>Crown Tax &middot; Brand Film</span><span>0:27</span></p>
+                </div>
+                <figcaption class="sr-only">Crown Tax bookkeeping campaign reel, 32 seconds, portrait. Plays muted as a preview; open the theater view to watch with sound.</figcaption>
+              </figure>
             </div>
-
-            <div class="film-band-reel">
-              <div class="reel-stage" id="reel-stage">
-                <figure class="hero-cinema-frame reel-frame" id="reel-frame">
-                  <div class="cinema-viewport reel-viewport">
-                    <video id="reel-film" class="cinema-video" muted loop playsinline preload="metadata" poster="./assets/crown-bookkeeping-poster.webp" controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture disableRemotePlayback draggable="false" aria-label="Crown Tax bookkeeping reel preview, muted" width="1080" height="1920">
-                      <source src="./assets/crown-bookkeeping-reel.mp4" type="video/mp4">
-                    </video>
-                    <button class="cinema-hit" type="button" data-open-film="reel" aria-haspopup="dialog" aria-controls="film-lightbox"><span class="sr-only">Play the Crown Tax bookkeeping reel in the theater view with sound</span></button>
-                    <div class="cinema-progress" aria-hidden="true"><span class="cinema-progress-fill" id="reel-film-progress"></span></div>
-                    <div class="cinema-chrome" role="group" aria-label="Bookkeeping reel controls">
-                      <button class="chrome-btn" type="button" id="reel-sound" aria-pressed="false" aria-label="Turn sound on">
-                        <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
-                        <svg class="ico-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
-                      </button>
-                      <span class="chrome-sep" aria-hidden="true"></span>
-                      <button class="chrome-btn" type="button" id="reel-fullview" data-open-film="reel" aria-haspopup="dialog" aria-controls="film-lightbox" aria-label="Open the reel in full view with sound">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-                      </button>
-                    </div>
-                  </div>
-                  <figcaption class="sr-only">Crown Tax bookkeeping campaign reel, 32 seconds, portrait. Plays muted as a preview; open the theater view to watch with sound.</figcaption>
-                </figure>
-              </div>
-              <p class="film-band-caption mono"><span>Crown Tax &middot; Bookkeeping Reel</span><span>0:32</span></p>
-            </div>
+            <p class="film-band-caption mono"><span>Crown Tax &middot; Bookkeeping Reel</span><span>0:32</span></p>
           </div>
 
           <div class="film-band-side">
@@ -603,17 +573,17 @@
     </div>
   </footer>
 
-  <!-- ============ Theater lightbox (brand film or bookkeeping reel, with sound) ============ -->
+  <!-- ============ Theater lightbox (bookkeeping reel, portrait, with sound) ============ -->
   <div class="film-lightbox" id="film-lightbox" role="dialog" aria-modal="true" aria-labelledby="film-lightbox-title" hidden>
     <div class="lb-backdrop" data-close-film></div>
     <div class="lb-shell">
       <div class="lb-head">
-        <p class="lb-title mono" id="film-lightbox-title">Crown Tax &middot; Brand Film</p>
+        <p class="lb-title mono" id="film-lightbox-title">Crown Tax &middot; Bookkeeping Reel</p>
       </div>
       <div class="lb-frame">
         <div class="lb-viewport">
-          <video id="lb-film" class="lb-video" playsinline preload="none" poster="./assets/crown-film-poster.webp" controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture disableRemotePlayback draggable="false" width="1280" height="720">
-            <source src="./assets/crown-brand-film.mp4" type="video/mp4">
+          <video id="lb-film" class="lb-video" playsinline preload="none" poster="./assets/crown-bookkeeping-poster.webp" controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture disableRemotePlayback draggable="false" width="1080" height="1920">
+            <source src="./assets/crown-bookkeeping-reel.mp4" type="video/mp4">
           </video>
         </div>
       </div>
@@ -627,8 +597,8 @@
           <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
         </button>
         <span class="lb-time mono" id="lb-cur">0:00</span>
-        <input class="lb-scrub" id="lb-scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek through the brand film">
-        <span class="lb-time mono" id="lb-dur">0:27</span>
+        <input class="lb-scrub" id="lb-scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek through the bookkeeping reel">
+        <span class="lb-time mono" id="lb-dur">0:32</span>
         <button class="lb-btn lb-close" type="button" data-close-film aria-label="Close theater view">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>

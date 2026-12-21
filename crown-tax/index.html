@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#F6F3EC">
   <meta name="format-detection" content="telephone=no">
 
-  <link rel="preload" as="image" href="assets/sydney-boardroom.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/crown-film-poster.webp" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -85,7 +85,10 @@
           <p class="hero-lede">Considered tax, accounting and advisory for individuals, business owners, family trusts, SMSFs and loan applicants across Sydney (Kellyville) and Melbourne (Aintree), backed by 30+ years of combined expertise.</p>
           <div class="hero-ctas">
             <a class="btn btn--emerald" href="#contact">Book a Consultation</a>
-            <a class="btn btn--outline" href="#services">Explore Services</a>
+            <button class="btn btn--film" type="button" data-open-film aria-haspopup="dialog" aria-controls="film-lightbox">
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Watch Film <span class="mono film-dur">(0:27)</span></span>
+            </button>
           </div>
           <ul class="cred-strip" aria-label="Verified credentials">
             <li><span class="cred-k">ABN</span><span class="mono">40 642 873 989</span></li>
@@ -96,10 +99,28 @@
         </div>
 
         <div class="hero-visual">
-          <figure class="hero-frame">
-            <img class="hero-img parallax-img" src="assets/sydney-boardroom.webp" alt="Light-filled Sydney advisory boardroom" width="1600" height="900" fetchpriority="high" decoding="async" draggable="false">
-            <figcaption class="frame-tag mono">Kellyville NSW &middot; Aintree VIC</figcaption>
-          </figure>
+          <div class="hero-cinema-stage" id="hero-cinema-stage">
+            <figure class="hero-cinema-frame" id="hero-cinema-frame">
+              <div class="cinema-viewport">
+                <video id="hero-film" class="cinema-video" autoplay muted loop playsinline preload="metadata" poster="./assets/crown-film-poster.webp" controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture disableRemotePlayback draggable="false" aria-label="Crown Tax brand film preview, muted" width="1280" height="720">
+                  <source src="./assets/crown-brand-film.mp4" type="video/mp4">
+                </video>
+                <button class="cinema-hit" type="button" data-open-film aria-haspopup="dialog" aria-controls="film-lightbox"><span class="sr-only">Play the Crown Tax brand film in the theater view with sound</span></button>
+                <div class="cinema-progress" aria-hidden="true"><span class="cinema-progress-fill" id="hero-film-progress"></span></div>
+                <div class="cinema-chrome" role="group" aria-label="Brand film controls">
+                  <button class="chrome-btn" type="button" id="hero-sound" aria-pressed="false" aria-label="Turn sound on">
+                    <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+                    <svg class="ico-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+                  </button>
+                  <span class="chrome-sep" aria-hidden="true"></span>
+                  <button class="chrome-btn" type="button" id="hero-fullview" data-open-film aria-haspopup="dialog" aria-controls="film-lightbox" aria-label="Open full view with sound">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                  </button>
+                </div>
+              </div>
+              <figcaption class="sr-only">Crown Tax And Accounting Service brand film, 27 seconds. Plays muted as a preview; open the theater view to watch with sound.</figcaption>
+            </figure>
+          </div>
 
           <aside class="ready-card" aria-labelledby="ready-title">
             <p class="ready-eyebrow mono" id="ready-title">Quick Tax Readiness</p>
@@ -506,6 +527,39 @@
       </div>
     </div>
   </footer>
+
+  <!-- ============ Theater lightbox (brand film with sound) ============ -->
+  <div class="film-lightbox" id="film-lightbox" role="dialog" aria-modal="true" aria-labelledby="film-lightbox-title" hidden>
+    <div class="lb-backdrop" data-close-film></div>
+    <div class="lb-shell">
+      <div class="lb-head">
+        <p class="lb-title mono" id="film-lightbox-title">Crown Tax &middot; Brand Film</p>
+      </div>
+      <div class="lb-frame">
+        <div class="lb-viewport">
+          <video id="lb-film" class="lb-video" playsinline preload="none" poster="./assets/crown-film-poster.webp" controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture disableRemotePlayback draggable="false" width="1280" height="720">
+            <source src="./assets/crown-brand-film.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="lb-bar">
+        <button class="lb-btn" type="button" id="lb-play" aria-label="Pause">
+          <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13M16 5.5v13"/></svg>
+          <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg>
+        </button>
+        <button class="lb-btn" type="button" id="lb-mute" aria-pressed="false" aria-label="Mute">
+          <svg class="ico-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+          <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        </button>
+        <span class="lb-time mono" id="lb-cur">0:00</span>
+        <input class="lb-scrub" id="lb-scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek through the brand film">
+        <span class="lb-time mono" id="lb-dur">0:27</span>
+        <button class="lb-btn lb-close" type="button" data-close-film aria-label="Close theater view">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js" defer></script>
 </body>

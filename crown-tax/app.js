@@ -26,7 +26,7 @@
 
   doc.addEventListener('dragstart', function (e) {
     var t = e.target;
-    if (t && t.closest && t.closest('img, canvas, svg')) e.preventDefault();
+    if (t && t.closest && t.closest('img, canvas, svg, video')) e.preventDefault();
   }, { capture: true });
 
   doc.addEventListener('keydown', function (e) {
@@ -44,7 +44,12 @@
     }
   }, { capture: true });
 
-  $$('img').forEach(function (img) { img.setAttribute('draggable', 'false'); });
+  $$('img, video').forEach(function (el) { el.setAttribute('draggable', 'false'); });
+  $$('video').forEach(function (v) {
+    v.setAttribute('controlsList', 'nodownload noplaybackrate noremoteplayback');
+    v.setAttribute('disablePictureInPicture', '');
+    v.disablePictureInPicture = true;
+  });
 
   /* =====================================================================
      2. Header state, active nav and mobile drawer
@@ -532,6 +537,216 @@
   }
 
   /* =====================================================================
+     8b. Brand film: hero cinema preview + theater lightbox
+     ===================================================================== */
+  var heroFilm = $('#hero-film');
+  var heroFill = $('#hero-film-progress');
+  var heroSound = $('#hero-sound');
+  var lightbox = $('#film-lightbox');
+  var lbFilm = $('#lb-film');
+  var lbPlay = $('#lb-play');
+  var lbMute = $('#lb-mute');
+  var lbScrub = $('#lb-scrub');
+  var lbCur = $('#lb-cur');
+  var lbDur = $('#lb-dur');
+  var heroInView = true;
+  var lbOpen = false;
+  var lbLastFocus = null;
+  var heroRaf = 0;
+  var scrubbing = false;
+
+  function fmtTime(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    var m = Math.floor(t / 60);
+    var sec = t % 60;
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+
+  function safePlay(v) {
+    if (!v) return;
+    var p = v.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+  }
+
+  function paintHeroProgress() {
+    if (!heroFilm || !heroFill) return;
+    var d = heroFilm.duration;
+    var r = d && isFinite(d) ? clamp(heroFilm.currentTime / d, 0, 1) : 0;
+    heroFill.style.transform = 'scaleX(' + r.toFixed(4) + ')';
+  }
+
+  function heroLoop() {
+    paintHeroProgress();
+    heroRaf = (!heroFilm.paused && !heroFilm.ended) ? requestAnimationFrame(heroLoop) : 0;
+  }
+
+  function syncHeroFilm() {
+    if (!heroFilm) return;
+    var shouldPlay = heroInView && !lbOpen && !REDUCED && !doc.hidden;
+    if (shouldPlay) {
+      if (!heroFilm.paused) return;
+      var p = heroFilm.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          /* Autoplay with sound refused outside a gesture: fall back to the muted preview */
+          if (!heroFilm.muted) { setHeroSound(false); safePlay(heroFilm); }
+        });
+      }
+    } else if (!heroFilm.paused) {
+      heroFilm.pause();
+    }
+  }
+
+  function setHeroSound(on) {
+    if (!heroFilm || !heroSound) return;
+    heroFilm.muted = !on;
+    heroSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+    heroSound.setAttribute('aria-label', on ? 'Mute film' : 'Turn sound on');
+    heroFilm.setAttribute('aria-label', on ? 'Crown Tax brand film preview, sound on' : 'Crown Tax brand film preview, muted');
+  }
+
+  if (heroFilm) {
+    heroFilm.muted = true;
+    if (REDUCED) {
+      heroFilm.removeAttribute('autoplay');
+      heroFilm.pause();
+    }
+    heroFilm.addEventListener('play', function () { if (!heroRaf) heroRaf = requestAnimationFrame(heroLoop); });
+    heroFilm.addEventListener('timeupdate', function () { if (!heroRaf) paintHeroProgress(); });
+    heroFilm.addEventListener('loadedmetadata', paintHeroProgress);
+
+    if ('IntersectionObserver' in window) {
+      var filmIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { heroInView = entry.isIntersecting; });
+        syncHeroFilm();
+      }, { threshold: 0.12 });
+      filmIO.observe(heroFilm);
+    }
+    doc.addEventListener('visibilitychange', syncHeroFilm);
+
+    if (heroSound) {
+      heroSound.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var on = heroFilm.muted;
+        setHeroSound(on);
+        if (on && heroFilm.paused && heroInView && !lbOpen) safePlay(heroFilm);
+      });
+    }
+    syncHeroFilm();
+  }
+
+  function lbDuration() {
+    return lbFilm && lbFilm.duration && isFinite(lbFilm.duration) ? lbFilm.duration : 27.36;
+  }
+
+  function paintLb() {
+    if (!lbFilm) return;
+    var d = lbDuration();
+    var t = lbFilm.currentTime || 0;
+    var r = clamp(t / d, 0, 1);
+    if (lbScrub) {
+      if (!scrubbing) lbScrub.value = String(Math.round(r * 1000));
+      lbScrub.style.setProperty('--fill', (r * 100).toFixed(2) + '%');
+      lbScrub.setAttribute('aria-valuetext', fmtTime(t) + ' of ' + fmtTime(d));
+    }
+    if (lbCur) lbCur.textContent = fmtTime(t);
+    if (lbDur) lbDur.textContent = fmtTime(d);
+  }
+
+  function paintLbButtons() {
+    if (!lbFilm) return;
+    var paused = lbFilm.paused || lbFilm.ended;
+    if (lbPlay) {
+      lbPlay.classList.toggle('is-paused', paused);
+      lbPlay.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+    }
+    if (lbMute) {
+      lbMute.setAttribute('aria-pressed', lbFilm.muted ? 'true' : 'false');
+      lbMute.setAttribute('aria-label', lbFilm.muted ? 'Unmute' : 'Mute');
+    }
+  }
+
+  function lbFocusables() {
+    return $$('button, input, [tabindex]:not([tabindex="-1"])', lightbox).filter(function (el) {
+      return !el.disabled && el.offsetParent !== null;
+    });
+  }
+
+  function togglePlayLb() {
+    if (!lbFilm) return;
+    if (lbFilm.paused || lbFilm.ended) safePlay(lbFilm); else lbFilm.pause();
+  }
+
+  function openFilm() {
+    if (!lightbox || !lbFilm || lbOpen) return;
+    lbOpen = true;
+    lbLastFocus = doc.activeElement;
+    if (heroFilm) heroFilm.pause();
+    lightbox.hidden = false;
+    body.classList.add('film-open');
+    requestAnimationFrame(function () { lightbox.classList.add('is-open'); });
+    lbFilm.muted = false;
+    try { lbFilm.currentTime = 0; } catch (err) { /* metadata not loaded yet, starts at 0 anyway */ }
+    safePlay(lbFilm);
+    paintLb();
+    paintLbButtons();
+    setTimeout(function () { if (lbPlay) lbPlay.focus({ preventScroll: true }); }, 60);
+  }
+
+  function closeFilm() {
+    if (!lightbox || !lbOpen) return;
+    lbOpen = false;
+    lbFilm.pause();
+    lightbox.classList.remove('is-open');
+    body.classList.remove('film-open');
+    var done = function () { if (!lbOpen) lightbox.hidden = true; };
+    if (REDUCED) done(); else setTimeout(done, 360);
+    if (lbLastFocus && lbLastFocus.focus) lbLastFocus.focus({ preventScroll: true });
+    syncHeroFilm();
+  }
+
+  $$('[data-open-film]').forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); openFilm(); });
+  });
+  $$('[data-close-film]').forEach(function (el) {
+    el.addEventListener('click', closeFilm);
+  });
+
+  if (lbFilm) {
+    ['play', 'pause', 'ended', 'volumechange'].forEach(function (ev) { lbFilm.addEventListener(ev, paintLbButtons); });
+    ['timeupdate', 'loadedmetadata', 'seeked'].forEach(function (ev) { lbFilm.addEventListener(ev, paintLb); });
+    lbFilm.addEventListener('click', togglePlayLb);
+  }
+  if (lbPlay) lbPlay.addEventListener('click', togglePlayLb);
+  if (lbMute) lbMute.addEventListener('click', function () { lbFilm.muted = !lbFilm.muted; });
+  if (lbScrub) {
+    lbScrub.addEventListener('pointerdown', function () { scrubbing = true; });
+    doc.addEventListener('pointerup', function () { scrubbing = false; });
+    lbScrub.addEventListener('input', function () {
+      var d = lbFilm.duration && isFinite(lbFilm.duration) ? lbFilm.duration : 0;
+      if (!d) return;
+      lbFilm.currentTime = (parseFloat(lbScrub.value) / 1000) * d;
+      paintLb();
+    });
+  }
+
+  if (lightbox) {
+    doc.addEventListener('keydown', function (e) {
+      if (!lbOpen) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeFilm(); return; }
+      if (e.key === 'Tab') {
+        var f = lbFocusables();
+        if (!f.length) return;
+        var first = f[0];
+        var last = f[f.length - 1];
+        if (!lightbox.contains(doc.activeElement)) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  /* =====================================================================
      9. Count-up numerals and image parallax (GSAP ScrollTrigger, with fallback)
      ===================================================================== */
   var counters = $$('.count[data-count]');
@@ -608,6 +823,44 @@
     update();
   }
 
+  /* Cinema bezel: 3D tilt at rest, easing to flat and lifted as the hero scrolls away */
+  var cinemaFrame = $('#hero-cinema-frame');
+  var heroSection = $('#hero');
+  var desktopMQ = window.matchMedia ? window.matchMedia('(min-width: 960px)') : { matches: true };
+
+  function tiltSpan() { return Math.max(240, heroSection.offsetHeight * 0.6); }
+
+  function gsapTilt() {
+    if (!cinemaFrame || !heroSection) return;
+    window.gsap.fromTo(cinemaFrame, { '--p': 0 }, {
+      '--p': 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: heroSection,
+        start: 'top top',
+        end: function () { return '+=' + tiltSpan(); },
+        scrub: 0.8,
+        invalidateOnRefresh: true
+      }
+    });
+  }
+
+  function nativeTilt() {
+    if (!cinemaFrame || !heroSection) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (!desktopMQ.matches) return;
+      var p = clamp((window.scrollY || window.pageYOffset) / tiltSpan(), 0, 1);
+      cinemaFrame.style.setProperty('--p', p.toFixed(3));
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
       var s = doc.createElement('script');
@@ -628,6 +881,7 @@
       settled = true;
       armCounters(false);
       nativeParallax();
+      nativeTilt();
     };
     var timer = setTimeout(fallback, 3500);
     loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js')
@@ -639,6 +893,7 @@
         window.gsap.registerPlugin(window.ScrollTrigger);
         armCounters(true);
         gsapParallax();
+        gsapTilt();
         doc.documentElement.classList.add('has-gsap');
         window.addEventListener('load', function () { window.ScrollTrigger.refresh(); });
       })

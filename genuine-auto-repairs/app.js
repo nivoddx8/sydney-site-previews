@@ -1,443 +1,384 @@
 (function () {
   "use strict";
+  var doc = document.documentElement;
+  doc.classList.add("js");
+  var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FINE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var hasGSAP = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+  if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  var PHONE_LABEL = "(02) 8678 7851";
-  var PHONE_HREF = "tel:+61286787851";
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- Services data ---------- */
-  var ICONS = {
-    service: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 4.5a6 6 0 0 0-7.6 7.6L4.5 20.5a2.8 2.8 0 0 0 4 4l8.4-8.4a6 6 0 0 0 7.6-7.6l-3.6 3.6-3.2-.8-.8-3.2z"/></svg>',
-    pink: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="1.5"/><path d="M11 4v3h10V4"/><path d="M11 17l3.5 3.5L21 13"/></svg>',
-    brakes: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="3.5"/><path d="M8 9.5A11 11 0 0 1 14 5.2"/><path d="M24 22.5a11 11 0 0 1-6 4.3"/></svg>',
-    diag: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="16" rx="1.5"/><path d="M8 17h4l2-5 3 8 2-4h5"/><path d="M12 27h8"/></svg>',
-    air: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M6 10l20 12M26 10L6 22"/><path d="M13 6l3 2 3-2M13 26l3-2 3 2"/></svg>',
-    ppi: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/><path d="M10.5 14l2.5 2.5 4.5-5"/></svg>'
-  };
-
-  var SERVICES = [
-    {
-      id: "servicing", icon: "service",
-      name: "Logbook & General Servicing",
-      tag: "Scheduled servicing, oil and filters",
-      intro: "Regular servicing keeps your vehicle reliable and helps catch small problems before they become expensive ones.",
-      covers: [
-        "Engine oil and filter change, with other filters checked",
-        "Fluid levels checked and topped up",
-        "Inspection of belts, hoses, tyres, brakes and lights",
-        "Items listed for your vehicle's service interval, where applicable",
-        "A run-down of anything worth keeping an eye on"
-      ],
-      tell: [
-        "Make, model, year and current kilometres",
-        "When it was last serviced, and your service book if you have one",
-        "Any warning lights, noises or changes you have noticed"
-      ]
-    },
-    {
-      id: "pinkslip", icon: "pink",
-      name: "Pink Slip / Vehicle Safety Check",
-      tag: "Rego safety inspection (eSafety check)",
-      intro: "A pink slip is the NSW safety inspection report many vehicles need before registration renewal. The workshop displays the Vehicle Safety Check sign out front.",
-      covers: [
-        "Inspection of safety items such as brakes, steering and suspension",
-        "Tyres, lights, wipers, windscreen and seatbelts checked",
-        "Body, structure and visible leaks checked",
-        "If something does not pass, you are told what needs attention"
-      ],
-      tell: [
-        "Your rego due date",
-        "Vehicle make, model and registration",
-        "Any modifications, or known issues you would like checked first"
-      ]
-    },
-    {
-      id: "brakes", icon: "brakes",
-      name: "Brakes & Suspension",
-      tag: "Pads, rotors, shocks, steering feel",
-      intro: "If your car pulls, squeals, shudders under braking or feels loose over bumps, it is worth having the brakes and suspension inspected.",
-      covers: [
-        "Brake pads, rotors, drums and fluid inspected",
-        "Shock absorbers, bushes and suspension components checked",
-        "Steering components and play checked",
-        "Repair or replacement options explained before work starts"
-      ],
-      tell: [
-        "The symptom: noise, vibration, pulling or a soft pedal",
-        "When it happens: braking, turning, over bumps or at speed",
-        "How long it has been going on"
-      ]
-    },
-    {
-      id: "diagnostics", icon: "diag",
-      name: "Diagnostics & Engine",
-      tag: "Warning lights, misfires, rough running",
-      intro: "Warning light on, engine running rough or losing power? Diagnosis comes first, so the repair is aimed at the actual cause.",
-      covers: [
-        "Fault code scan and interpretation",
-        "Inspection of ignition, fuel and air systems",
-        "Engine mechanical checks where needed",
-        "A clear explanation of the fault and repair options"
-      ],
-      tell: [
-        "Which warning lights are on, and whether they flash",
-        "Symptoms: misfire, stalling, smoke, loss of power",
-        "Petrol or diesel, and any recent work done"
-      ]
-    },
-    {
-      id: "aircon", icon: "air",
-      name: "Auto Air Conditioning",
-      tag: "Not cold, weak airflow, odours",
-      intro: "Auto air conditioning is on the workshop sign. If your air con is blowing warm, weak or smells musty, book it in for a check.",
-      covers: [
-        "System performance check and outlet temperature test",
-        "Inspection for leaks and component faults",
-        "Re-gas where suitable, after checks",
-        "Repair options explained if parts need replacing"
-      ],
-      tell: [
-        "Whether it is warm, intermittent, noisy or smells",
-        "When it was last re-gassed or repaired, if known",
-        "Vehicle make, model and year"
-      ]
-    },
-    {
-      id: "ppi", icon: "ppi",
-      name: "Pre-Purchase Inspection",
-      tag: "Know before you buy",
-      intro: "Looking at a used car, 4WD or ute? An independent inspection before you buy can help you understand its condition.",
-      covers: [
-        "Visual inspection of engine, transmission and underbody",
-        "Brakes, suspension, steering and tyres checked",
-        "Check for leaks, warning lights and obvious faults",
-        "A plain-language summary of what was found"
-      ],
-      tell: [
-        "Make, model, year and kilometres of the vehicle",
-        "Where the vehicle is and whether it can be brought in",
-        "Any concerns you already have about it"
-      ]
-    }
-  ];
-
-  var vehicle = "Car";
-  var current = 0;
-
-  var tilesEl = document.querySelector(".tiles");
-  var detailEl = document.getElementById("service-detail");
-  var serviceSelect = document.getElementById("f-service");
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-
-  function renderTiles() {
-    tilesEl.innerHTML = SERVICES.map(function (s, i) {
-      return '<button type="button" class="tile" role="tab" id="tab-' + s.id + '" aria-controls="service-detail" aria-selected="' + (i === current) + '" tabindex="' + (i === current ? 0 : -1) + '" data-index="' + i + '">' +
-        '<span class="tile-top"><span class="tile-idx mono">' + String(i + 1).padStart(2, "0") + '</span><span class="tile-led" aria-hidden="true"></span></span>' +
-        ICONS[s.icon] +
-        '<span class="tile-name">' + esc(s.name) + '<span class="tile-tag">' + esc(s.tag) + '</span></span>' +
-        '</button>';
-    }).join("");
-  }
-
-  function renderDetail() {
-    var s = SERVICES[current];
-    detailEl.setAttribute("aria-labelledby", "tab-" + s.id);
-    detailEl.innerHTML =
-      '<div class="detail-meta mono"><span>Service ' + String(current + 1).padStart(2, "0") + ' / 06</span><span class="veh">Vehicle: ' + esc(vehicle) + '</span></div>' +
-      '<h3>' + esc(s.name) + '</h3>' +
-      '<p class="detail-intro">' + esc(s.intro) + '</p>' +
-      '<div><h4>What the visit typically covers</h4><ul>' + s.covers.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + '</ul></div>' +
-      '<div><h4>What to tell the workshop</h4><ul>' + s.tell.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + '</ul></div>' +
-      '<p class="detail-small">Exact work depends on your ' + esc(vehicle.toLowerCase()) + ' and its condition. Pricing is confirmed with you before work starts.</p>' +
-      '<div class="detail-cta"><a class="btn btn-gold" href="' + PHONE_HREF + '">Call ' + PHONE_LABEL + '</a>' +
-      '<button type="button" class="btn btn-ghost" data-book="' + s.id + '">Book this service</button></div>';
-  }
-
-  function select(i, focus) {
-    current = (i + SERVICES.length) % SERVICES.length;
-    var tabs = tilesEl.querySelectorAll(".tile");
-    tabs.forEach(function (t, k) {
-      var on = k === current;
-      t.setAttribute("aria-selected", on);
-      t.tabIndex = on ? 0 : -1;
-    });
-    if (focus) tabs[current].focus();
-    renderDetail();
-  }
-
-  if (tilesEl && detailEl) {
-    renderTiles();
-    renderDetail();
-
-    tilesEl.addEventListener("click", function (e) {
-      var t = e.target.closest(".tile");
-      if (t) select(+t.dataset.index, false);
-    });
-    tilesEl.addEventListener("keydown", function (e) {
-      var keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-      if (keys[e.key]) { e.preventDefault(); select(current + keys[e.key], true); }
-      else if (e.key === "Home") { e.preventDefault(); select(0, true); }
-      else if (e.key === "End") { e.preventDefault(); select(SERVICES.length - 1, true); }
-    });
-    detailEl.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-book]");
-      if (b) bookService(b.dataset.book);
-    });
-
-    var vtButtons = document.querySelectorAll(".vehicle-toggle [role=radio]");
-    vtButtons.forEach(function (btn, idx) {
-      btn.tabIndex = idx === 0 ? 0 : -1;
-      btn.addEventListener("click", function () { setVehicle(btn); });
-      btn.addEventListener("keydown", function (e) {
-        var d = (e.key === "ArrowRight" || e.key === "ArrowDown") ? 1 : (e.key === "ArrowLeft" || e.key === "ArrowUp") ? -1 : 0;
-        if (!d) return;
-        e.preventDefault();
-        var next = vtButtons[(idx + d + vtButtons.length) % vtButtons.length];
-        setVehicle(next); next.focus();
-      });
-    });
-    function setVehicle(btn) {
-      vtButtons.forEach(function (b) { var on = b === btn; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
-      vehicle = btn.dataset.vehicle;
-      renderDetail();
-    }
-  }
-
-  /* ---------- Booking form ---------- */
-  if (serviceSelect) {
-    SERVICES.forEach(function (s) {
-      var o = document.createElement("option");
-      o.value = s.id; o.textContent = s.name;
-      serviceSelect.appendChild(o);
-    });
-    var other = document.createElement("option");
-    other.value = "other"; other.textContent = "Other repair / not sure";
-    serviceSelect.appendChild(other);
-    serviceSelect.addEventListener("change", function () {
-      var idx = SERVICES.findIndex(function (s) { return s.id === serviceSelect.value; });
-      if (idx > -1 && idx !== current) select(idx, false);
-    });
-  }
-
-  function scrollToEl(el) {
-    var y = el.getBoundingClientRect().top + window.pageYOffset - 80;
-    window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
-  }
-
-  function bookService(id) {
-    var form = document.getElementById("booking-form");
-    var confirmEl = document.getElementById("booking-confirm");
-    if (form.hidden) { form.hidden = false; confirmEl.hidden = true; }
-    serviceSelect.value = id;
-    clearError("service");
-    var notes = document.getElementById("f-notes");
-    if (!notes.value && vehicle !== "Car") notes.value = "Vehicle type: " + vehicle + ". ";
-    scrollToEl(document.getElementById("booking"));
-    setTimeout(function () { document.getElementById("f-name").focus({ preventScroll: true }); }, reduceMotion ? 0 : 600);
-  }
-
-  document.querySelectorAll("[data-scroll]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      var target = document.querySelector(a.getAttribute("href"));
-      if (!target) return;
-      e.preventDefault();
-      scrollToEl(target);
-      setTimeout(function () { var f = document.getElementById("f-name"); if (f && !f.closest("[hidden]")) f.focus({ preventScroll: true }); }, reduceMotion ? 0 : 600);
-    });
-  });
-
-  // Sydney date helpers
-  function sydneyParts(d) {
-    var fmt = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false });
-    var p = {};
-    fmt.formatToParts(d || new Date()).forEach(function (x) { p[x.type] = x.value; });
-    var wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[p.weekday];
-    return { y: p.year, m: p.month, d: p.day, h: parseInt(p.hour, 10) % 24, min: parseInt(p.minute, 10), wd: wd };
-  }
-
-  var form = document.getElementById("booking-form");
-  var dayInput = document.getElementById("f-day");
-  if (dayInput) {
-    var sp = sydneyParts();
-    dayInput.min = sp.y + "-" + sp.m + "-" + sp.d;
-  }
-
-  function setError(name, msg) {
-    var f = document.getElementById("f-" + name);
-    f.closest(".field").classList.add("invalid");
-    f.setAttribute("aria-invalid", "true");
-    f.setAttribute("aria-describedby", "e-" + name);
-    document.getElementById("e-" + name).textContent = msg;
-  }
-  function clearError(name) {
-    var f = document.getElementById("f-" + name);
-    if (!f) return;
-    f.closest(".field").classList.remove("invalid");
-    f.removeAttribute("aria-invalid");
-    var e = document.getElementById("e-" + name);
-    if (e) e.textContent = "";
-  }
-
-  if (form) {
-    form.addEventListener("input", function (e) { if (e.target.id) clearError(e.target.id.replace("f-", "")); });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var v = function (id) { return document.getElementById("f-" + id).value.trim(); };
-      ["name", "phone", "email", "vehicle", "service", "day"].forEach(clearError);
-      var errors = [];
-      if (v("name").length < 2) { setError("name", "Please enter your name."); errors.push("name"); }
-      var digits = v("phone").replace(/[^\d]/g, "");
-      if (digits.length < 8 || digits.length > 12) { setError("phone", "Please enter a valid phone number."); errors.push("phone"); }
-      if (v("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) { setError("email", "Please check the email address."); errors.push("email"); }
-      if (v("vehicle").length < 2) { setError("vehicle", "Please enter the vehicle make and model."); errors.push("vehicle"); }
-      if (!v("service")) { setError("service", "Please choose a service."); errors.push("service"); }
-      var day = v("day");
-      if (!day) { setError("day", "Please choose a preferred day."); errors.push("day"); }
-      else {
-        var parts = day.split("-");
-        var dt = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2], 12));
-        if (dt.getUTCDay() === 0) { setError("day", "The workshop is closed on Sundays. Please choose Monday to Saturday."); errors.push("day"); }
-        else if (dayInput.min && day < dayInput.min) { setError("day", "Please choose today or a later date."); errors.push("day"); }
-      }
-      if (errors.length) { document.getElementById("f-" + errors[0]).focus(); return; }
-
-      var dateLabel = new Date(Date.UTC(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10), 12))
-        .toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-      var svc = serviceSelect.options[serviceSelect.selectedIndex].text;
-      var rows = [["Name", v("name")], ["Phone", v("phone")], ["Vehicle", v("vehicle")], ["Service", svc], ["Preferred", dateLabel]];
-      if (v("email")) rows.splice(2, 0, ["Email", v("email")]);
-      if (v("notes")) rows.push(["Notes", v("notes")]);
-      document.getElementById("confirm-list").innerHTML = rows.map(function (r) {
-        return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
-      }).join("");
-      document.getElementById("c-name").textContent = v("name").split(" ")[0];
-      form.hidden = true;
-      var c = document.getElementById("booking-confirm");
-      c.hidden = false;
-      c.focus();
-    });
-    document.getElementById("booking-edit").addEventListener("click", function () {
-      document.getElementById("booking-confirm").hidden = true;
-      form.hidden = false;
-      document.getElementById("f-name").focus();
-    });
-  }
-
-  /* ---------- Hours: highlight today in Sydney ---------- */
-  (function () {
-    var p = sydneyParts();
-    var row = document.querySelector('#hours-body tr[data-day="' + p.wd + '"]');
-    if (row) { row.classList.add("today"); row.setAttribute("aria-current", "date"); }
-    var mins = p.h * 60 + p.min;
-    var open = (p.wd >= 1 && p.wd <= 5 && mins >= 480 && mins < 1020) || (p.wd === 6 && mins >= 480 && mins < 840);
-    var st = document.getElementById("open-status");
-    if (st) { st.textContent = open ? "Open now" : "Closed now"; st.classList.add(open ? "is-open" : "is-closed"); }
-  })();
-
-  /* ---------- Reviews ---------- */
-  var REVIEWS = [
-    { name: "Yannick De Silva", date: "2 years ago", featured: true, themes: ["value", "loyal"], text: "My family and I have been coming here for car repairs, servicing and rego checks for many years now. Wajith and his team always deliver an excellent service at a competitive price and with great flexibility. The best team of mechanics in the Hills!" },
-    { name: "Adrian Barden", date: "11 months ago", wide: true, themes: ["speed"], text: "Wajith fixed my Toyota Corolla same day. It had dropped a cylinder and he saw me straight away and fixed in under an hour. I have always found Wajith to be knowledgeable and hard working. I recommend his business." },
-    { name: "Trihara Gunawardhena", date: "6 months ago", themes: ["speed", "value"], text: "Quick reliable service! Excellent customer service and value for money!" },
-    { name: "Ranjith Asoka", date: "Edited 8 months ago", themes: ["honest"], text: "Genuinely super service. Vajith pay attention to detail." },
-    { name: "Manoj de Mel", date: "10 years ago", wide: true, themes: ["value", "loyal"], text: "Genuine Auto Repairs is a very professional and very reliable Auto repair service. I have been using their services for more than 7 years now. Their service is excellent and reasonably priced. Wajith, the chief mechanic and the owner of the centre is a very experienced and a very helpful guy. I would highly recommend Genuine Auto Repairs to anyone." },
-    { name: "TingTong JuandererZ", date: "a year ago", themes: ["speed", "honest"], text: "fast and transparent transaction. thanks wijit and jimmy and whole team! see u again on my next service! - Donna" },
-    { name: "Jay T (Jay)", date: "2 years ago", themes: ["honest", "value"], text: "went there with my friend for his service and pink slip , I saw the owner treating my friend with respect and explained everything to my friend. Job was done at a reasonable price." },
-    { name: "Harmeet Singh", date: "Aug 2022", wide: true, themes: ["honest"], text: "Excellent and profesional repair and service, Both manager and staff Jimmy is true expert at their craft. Highly recomennded auto shop. NO HIDDEN COST TRUE AND HONEST , always friendly and prompt service with qualitly workmanship. All the best !! wish Genuine Auto lots of success and thank you for taking care of me and my vehicle." },
-    { name: "Andrew K", date: "5 years ago", themes: ["speed", "loyal"], text: "When in Seven hills i go to Genuine Auto repairs. Quick central convenient and reliable. Reputable guys with service history on all popular models. Give them a go. I do recommend them. Any type of repair is an easy fix for these mechanics." },
-    { name: "Vrajesh Mehta", date: "Nov 2022", themes: ["honest"], text: "Wajith is a good mechanic always helpful and provide very great service." }
-  ];
-  var G_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.6 3.8-5.4 3.8-3.3 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.4 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/></svg>';
-  var wall = document.getElementById("review-wall");
-  if (wall) {
-    wall.innerHTML = REVIEWS.map(function (r) {
-      var cls = "review" + (r.featured ? " featured" : "") + (r.wide ? " wide" : "");
-      return '<figure class="' + cls + '" data-themes="' + r.themes.join(" ") + '">' +
-        '<div class="review-top"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="g-badge mono">' + G_ICON + 'Google review</span></div>' +
-        '<blockquote>' + esc(r.text) + '</blockquote>' +
-        '<figcaption><cite>' + esc(r.name) + '</cite><time class="mono">' + esc(r.date) + '</time></figcaption>' +
-        '</figure>';
-    }).join("");
-
-    var chips = document.querySelectorAll(".chip");
-    chips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip); });
-        var t = chip.dataset.theme;
-        var first = null;
-        wall.querySelectorAll(".review").forEach(function (card) {
-          var match = t === "all" || card.dataset.themes.split(" ").indexOf(t) > -1;
-          card.classList.toggle("dim", !match);
-          if (match && !first) first = card;
-        });
-        // On the mobile carousel, bring the first match into view
-        if (first && wall.scrollWidth > wall.clientWidth + 4) {
-          wall.scrollTo({ left: first.offsetLeft - wall.offsetLeft - parseFloat(getComputedStyle(wall).paddingLeft), behavior: reduceMotion ? "auto" : "smooth" });
-        }
-      });
-    });
-  }
-
-  /* ---------- Header, menu, mobile bar ---------- */
-  var header = document.querySelector(".site-header");
-  var mobileBar = document.querySelector(".mobile-bar");
-  var hero = document.querySelector(".hero");
-  function onScroll() {
-    var y = window.pageYOffset;
-    header.classList.toggle("solid", y > 40);
-    if (mobileBar && hero) mobileBar.classList.toggle("show", y > hero.offsetHeight * 0.6);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  var menuBtn = document.querySelector(".menu-btn");
-  var nav = document.querySelector(".nav");
+  /* ---------- header menu ---------- */
+  var menuBtn = $("#menuBtn"), nav = $(".nav");
   function closeMenu() { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-label", "Open menu"); }
   menuBtn.addEventListener("click", function () {
     var open = !nav.classList.contains("open");
     nav.classList.toggle("open", open);
-    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   });
-  nav.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
+  $$(".nav a").forEach(function (a) { a.addEventListener("click", closeMenu); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { closeMenu(); menuBtn.focus(); } });
+  document.addEventListener("click", function (e) { if (nav.classList.contains("open") && !e.target.closest(".nav, #menuBtn")) closeMenu(); });
 
-  var yr = document.getElementById("year");
-  if (yr) yr.textContent = sydneyParts().y;
-
-  /* ---------- GSAP motion ---------- */
-  if (!reduceMotion && window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.to(".hero-img", {
-      scale: 1.08, yPercent: 4, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-    });
-    gsap.to(".hero-vignette", {
-      opacity: 1, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-      startAt: { opacity: 0.85 }
-    });
-    if (window.innerWidth > 860) gsap.to(".hero-content", {
-      yPercent: -18, opacity: 0.2, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-    });
-    gsap.from(".hero-content > *", { y: 24, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.12, delay: 0.1 });
-
-    document.querySelectorAll("[data-parallax]").forEach(function (img) {
-      gsap.fromTo(img, { yPercent: -6 }, {
-        yPercent: 6, ease: "none",
-        scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true }
-      });
-    });
-
-    gsap.utils.toArray(".section-head, .selector, .g-item, .g-copy, .visit-info, .booking").forEach(function (el) {
-      gsap.from(el, { y: 28, opacity: 0, duration: 0.8, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+  /* ---------- progress bar, mobile bar, active nav ---------- */
+  var bar = $("#progressBar"), mbar = $(".mbar"), craftEl = $("#craft"), ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var h = doc.scrollHeight - window.innerHeight;
+      var p = h > 0 ? window.scrollY / h : 0;
+      bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      var cr = craftEl ? craftEl.getBoundingClientRect() : null;
+      var inCraft = cr && cr.top < window.innerHeight * 0.5 && cr.bottom > window.innerHeight * 0.5 && !craftEl.classList.contains("static");
+      mbar.classList.toggle("show", window.scrollY > 300 && !inCraft);
+      if (window.scrollY < 200) $$(".nav a").forEach(function (x) { x.removeAttribute("aria-current"); });
+      ticking = false;
     });
   }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  if ("IntersectionObserver" in window) {
+    var links = {};
+    $$(".nav a[href^='#']").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    var secIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var l = links[e.target.id]; if (!l) return;
+        if (e.isIntersecting) { $$(".nav a").forEach(function (x) { x.removeAttribute("aria-current"); }); l.setAttribute("aria-current", "true"); }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ["craft", "services", "reviews", "visit"].forEach(function (id) { var el = document.getElementById(id); if (el) secIO.observe(el); });
+  }
+
+  /* ---------- reveals ---------- */
+  var revealEls = $$(".sec-head, .veh, .tiles, .svc-panel, .why-intro, .stack-card, .rv-head, .chips, .rv, .visit-band > *, .visit-grid > *, .ft-grid > *");
+  if (!RM && "IntersectionObserver" in window) {
+    revealEls.forEach(function (el) { el.classList.add("rev"); });
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    revealEls.forEach(function (el) { rio.observe(el); });
+  }
+
+  /* ---------- hero: tilt + parallax ---------- */
+  var plate = $("#plate");
+  if (FINE && !RM && plate) {
+    var wrap = $(".hero-plate-wrap");
+    wrap.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var r = wrap.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      plate.style.transform = "rotateY(" + (x * 9).toFixed(2) + "deg) rotateX(" + (-y * 7).toFixed(2) + "deg)";
+    });
+    wrap.addEventListener("pointerleave", function () { plate.style.transform = "rotateY(-4deg) rotateX(2deg)"; });
+    plate.style.transform = "rotateY(-4deg) rotateX(2deg)";
+  }
+  if (hasGSAP && !RM) {
+    /* parallax + gentle zoom on the whole plate so the sign is never cropped */
+    gsap.to(".plate-inner", { scale: 1.03, yPercent: -3, ease: "none", transformOrigin: "50% 40%",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".hero-panel h1", { yPercent: -12, ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.from(".hero h1 span", { yPercent: 40, opacity: 0, duration: .8, stagger: .08, ease: "power3.out", delay: .1 });
+    gsap.from(".hero-plate-wrap", { opacity: 0, y: 30, duration: 1, ease: "power3.out" });
+  }
+
+  /* ---------- 3D scrubbed showcase ---------- */
+  (function craft() {
+    var section = $("#craft"), canvas = $("#craftCanvas");
+    if (!section || !canvas) return;
+    var ctx = canvas.getContext && canvas.getContext("2d");
+    var callouts = $$(".callout"), frameNo = $("#frameNo"), frameBar = $("#frameBar"), chapterName = $("#chapterName"), frameState = $("#frameState");
+    var N = 48, mobile = window.matchMedia("(max-width: 820px)").matches;
+    function src(i) {
+      var n = String(i + 1); while (n.length < 3) n = "0" + n;
+      return mobile ? "assets/frames-mobile/m_frame_" + n + ".webp" : "assets/frames/frame_" + n + ".webp";
+    }
+    if (!ctx) { section.classList.add("static"); return; }
+    var imgs = new Array(N), current = -1, target = 0, w = 0, h = 0, dpr = 1;
+
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var r = canvas.getBoundingClientRect();
+      w = Math.max(1, r.width); h = Math.max(1, r.height);
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      current = -1; draw();
+    }
+    function nearestLoaded(i) {
+      for (var d = 0; d < N; d++) {
+        if (imgs[i - d] && imgs[i - d].ok) return imgs[i - d];
+        if (imgs[i + d] && imgs[i + d].ok) return imgs[i + d];
+      }
+      return null;
+    }
+    var headEl = $(".craft-head", section);
+    function mobileRegion() {
+      var top = headEl.offsetTop + headEl.offsetHeight + 8, bottom = h;
+      callouts.forEach(function (c) { bottom = Math.min(bottom, c.offsetTop - 8); });
+      if (bottom - top < 120) { top = Math.max(0, bottom - 120); }
+      return [top, bottom];
+    }
+    function draw() {
+      var idx = Math.round(target);
+      if (idx === current) return;
+      var im = nearestLoaded(idx); if (!im) return;
+      current = idx;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = "#010101"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      var iw = im.naturalWidth, ih = im.naturalHeight;
+      var cw = canvas.width, ch = canvas.height, s, dx, dy;
+      if (section.classList.contains("static")) {
+        s = Math.min(cw / iw, ch / ih);
+      } else if (w <= 820) {
+        /* mobile: fit between the heading and the callout card */
+        var reg = mobileRegion();
+        s = Math.min(cw / iw * 1.04, (reg[1] - reg[0]) * dpr / ih);
+      } else {
+        /* desktop: contain, slightly enlarged; black edges blend */
+        s = Math.min(cw / iw, ch / ih) * 1.02;
+      }
+      var dw = iw * s, dh = ih * s;
+      dx = (cw - dw) / 2;
+      if (w > 1100 && !section.classList.contains("static")) dx += cw * 0.025;
+      if (w <= 820 && !section.classList.contains("static")) {
+        var rg = mobileRegion();
+        dy = (rg[0] + rg[1]) / 2 * dpr - dh / 2;
+      } else dy = (ch - dh) / 2;
+      ctx.drawImage(im, dx, dy, dw, dh);
+    }
+    function load(i, cb) {
+      var im = new Image(); im.decoding = "async";
+      im.onload = function () { im.ok = true; if (Math.abs(i - target) < 3 || current === -1) { current = -1; draw(); } if (cb) cb(); };
+      im.onerror = function () { if (cb) cb(); };
+      im.src = src(i); imgs[i] = im;
+    }
+
+    var chapters = ["Assembly", "Rotor & vanes", "Exploded view", "Hub & studs", "Reassembly"];
+    var states = ["ROTOR · CALIPER · SPANNER", "ROTATING ASSEMBLY", "EXPLODED · COOLING VANES", "HUB · STUDS EXPOSED", "REASSEMBLED"];
+    function setProgress(p) {
+      p = Math.max(0, Math.min(1, p));
+      target = p * (N - 1);
+      var f = Math.round(target) + 1;
+      frameNo.textContent = (f < 10 ? "0" : "") + f;
+      frameBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      var active = p < 0.06 ? -1 : Math.min(4, Math.floor((p - 0.06) / 0.18));
+      if (p > 0.97) active = 4;
+      callouts.forEach(function (c, i) { c.classList.toggle("on", i === active); });
+      var ch = Math.max(0, active);
+      chapterName.textContent = chapters[ch];
+      frameState.textContent = states[ch];
+      requestAnimationFrame(draw);
+    }
+
+    if (RM) {
+      section.classList.add("static");
+      load(0); size();
+      window.addEventListener("resize", size);
+      return;
+    }
+
+    /* load first frame, then the rest in order of distance from start */
+    load(0, function () {
+      var i = 1;
+      (function next() { if (i >= N) return; var k = i++; load(k, next); })();
+      var j = 24; (function next2() { if (j >= N) return; var k = j++; if (!imgs[k]) load(k, next2); else next2(); })();
+    });
+    size();
+    window.addEventListener("resize", function () { size(); });
+
+    if (hasGSAP) {
+      ScrollTrigger.create({ trigger: section, start: "top top", end: "bottom bottom", scrub: true,
+        onUpdate: function (self) { setProgress(self.progress); } });
+    } else {
+      window.addEventListener("scroll", function () {
+        var r = section.getBoundingClientRect();
+        var total = r.height - window.innerHeight;
+        setProgress(total > 0 ? -r.top / total : 0);
+      }, { passive: true });
+    }
+    setProgress(0);
+  })();
+
+  /* ---------- services ---------- */
+  var SERVICES = [
+    { name: "Logbook & General Servicing",
+      intro: "Regular servicing keeps your car reliable and your logbook history up to date.",
+      list: ["Engine oil and filter change", "Fluid levels checked and topped up", "Brakes, tyres, belts, hoses and lights inspected", "Service items done to your vehicle's logbook schedule", "Anything else we spot is explained before any extra work"] },
+    { name: "Pink Slip / Vehicle Safety Check",
+      intro: "The safety inspection needed to renew NSW registration on vehicles that require one.",
+      list: ["Tyres, brakes, steering and suspension checked", "Lights, indicators, horn, wipers and windscreen", "Seatbelts, body and other required safety items", "If something fails, we tell you what it needs and why", "Book ahead of your rego due date"] },
+    { name: "Brakes & Suspension",
+      intro: "Noisy brakes, a soft pedal, pulling or a rough ride? We inspect and tell you what we find.",
+      list: ["Brake pads, rotors and calipers inspected", "Brake fluid condition checked", "Shocks, springs, bushes and steering parts checked", "Repairs and replacement parts quoted first", "Test drive to confirm the fix"] },
+    { name: "Diagnostics & Engine",
+      intro: "Warning light on, misfiring or running rough? We find the cause, then fix it.",
+      list: ["Scan for fault codes and check warning lights", "Misfires, rough running and starting faults", "Engine repairs for petrol and diesel", "Findings explained in plain language", "Repair options and a quote before work starts"] },
+    { name: "Auto Air Conditioning",
+      intro: "Auto air conditioning is right there on the shop sign. If it's blowing warm, bring it in.",
+      list: ["System performance check", "Leak checks", "Re-gas when the system needs it", "Fault finding on air con components", "Repairs quoted before work starts"] },
+    { name: "Pre-Purchase Inspection",
+      intro: "Looking at a used car? Get a mechanic's opinion before you hand over the money.",
+      list: ["Mechanical condition checked from engine to suspension", "Brakes, tyres, steering and fluids looked over", "Signs of leaks, wear or warning lights", "An honest opinion on what you're buying", "Call ahead to arrange a time with the seller's car"] }
+  ];
+  var VEH_NOTES = {
+    "Car": "Cars: all makes and models, petrol or diesel.",
+    "4WD": "4WD: all makes and models, petrol or diesel.",
+    "Light commercial": "Light commercials: utes and vans, petrol or diesel."
+  };
+  var curSvc = 0, curVeh = "Car";
+  var tiles = $$(".tile"), panel = $("#svcPanel");
+  function renderPanel(flash) {
+    var s = SERVICES[curSvc];
+    $("#spNum").textContent = "0" + (curSvc + 1) + " / 06";
+    $("#spVeh").textContent = "Vehicle: " + curVeh;
+    $("#spTitle").textContent = s.name;
+    $("#spIntro").textContent = s.intro;
+    var ul = $("#spList"); ul.innerHTML = "";
+    s.list.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    $("#spVehNote").textContent = VEH_NOTES[curVeh];
+    if (flash && !RM) { panel.classList.remove("flash"); void panel.offsetWidth; panel.classList.add("flash"); }
+  }
+  tiles.forEach(function (t, i) {
+    t.addEventListener("click", function () {
+      curSvc = i;
+      tiles.forEach(function (x) { x.setAttribute("aria-pressed", String(x === t)); });
+      renderPanel(true);
+      if (window.matchMedia("(max-width: 1180px)").matches) {
+        var r = panel.getBoundingClientRect();
+        if (r.top > window.innerHeight * 0.8 || r.top < 0) panel.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+      }
+    });
+    if (FINE && !RM) {
+      t.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        var r = t.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        t.style.transform = "rotateX(" + (-y * 12).toFixed(2) + "deg) rotateY(" + (x * 12).toFixed(2) + "deg) translateZ(6px)";
+      });
+      t.addEventListener("pointerleave", function () { t.style.transform = ""; });
+    }
+  });
+  var vehBtns = $$(".veh-btn");
+  function setVeh(btn, focus) {
+    curVeh = btn.getAttribute("data-veh");
+    vehBtns.forEach(function (b) { var on = b === btn; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
+    if (focus) btn.focus();
+    $("#fVtype").value = curVeh;
+    renderPanel(true);
+  }
+  vehBtns.forEach(function (b, i) {
+    b.addEventListener("click", function () { setVeh(b); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key, n = null;
+      if (k === "ArrowRight" || k === "ArrowDown") n = vehBtns[(i + 1) % vehBtns.length];
+      if (k === "ArrowLeft" || k === "ArrowUp") n = vehBtns[(i - 1 + vehBtns.length) % vehBtns.length];
+      if (n) { e.preventDefault(); setVeh(n, true); }
+    });
+  });
+  renderPanel(false);
+
+  function goBook() {
+    var b = $("#book");
+    b.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+    setTimeout(function () { var f = $("#fName"); if (f && !$("#bookForm").hidden) f.focus({ preventScroll: true }); }, RM ? 0 : 700);
+  }
+  $("#spBook").addEventListener("click", function () {
+    $("#fService").value = SERVICES[curSvc].name;
+    $("#fVtype").value = curVeh;
+    showForm();
+    goBook();
+  });
+  $("#fService").addEventListener("change", function () {
+    var v = this.value;
+    SERVICES.forEach(function (s, i) {
+      if (s.name === v) { curSvc = i; tiles.forEach(function (x, j) { x.setAttribute("aria-pressed", String(j === i)); }); renderPanel(false); }
+    });
+  });
+  $("#fVtype").addEventListener("change", function () {
+    var v = this.value;
+    vehBtns.forEach(function (b) { if (b.getAttribute("data-veh") === v) { curVeh = v; vehBtns.forEach(function (x) { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; }); renderPanel(false); } });
+  });
+
+  /* ---------- reviews filter ---------- */
+  var chips = $$(".chip"), rvs = $$(".rv"), rvStatus = $("#rvStatus");
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var f = c.getAttribute("data-f"), n = 0;
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+      rvs.forEach(function (r) {
+        var show = f === "all" || (" " + r.getAttribute("data-t") + " ").indexOf(" " + f + " ") > -1;
+        r.classList.toggle("hide", !show);
+        if (show) { n++; r.classList.add("in"); }
+      });
+      rvStatus.textContent = "Showing " + n + " review" + (n === 1 ? "" : "s");
+    });
+  });
+
+  /* ---------- live hours (Australia/Sydney) ---------- */
+  var HOURS = { 0: null, 1: [8, 17], 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17], 6: [8, 14] };
+  var DAYN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function sydNow() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+      var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+      var map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      var hh = parseInt(o.hour, 10) % 24, mm = parseInt(o.minute, 10);
+      return { d: map[o.weekday.slice(0, 3)], h: hh, m: mm };
+    } catch (e) { var d = new Date(); return { d: d.getDay(), h: d.getHours(), m: d.getMinutes() }; }
+  }
+  function fmt(h) { var ap = h >= 12 ? "PM" : "AM"; var x = h % 12 || 12; return x + ":00 " + ap; }
+  function updateHours() {
+    var n = sydNow(), t = n.h + n.m / 60, today = HOURS[n.d];
+    $$("#hoursTable tr").forEach(function (tr) { tr.classList.toggle("today", +tr.getAttribute("data-d") === n.d); });
+    var st = $("#openStatus"), label, open = false;
+    if (today && t >= today[0] && t < today[1]) { open = true; label = "Open now · until " + fmt(today[1]); }
+    else {
+      var nd = n.d, k = 0;
+      if (today && t < today[0]) label = "Closed · opens " + fmt(today[0]) + " today";
+      else {
+        do { nd = (nd + 1) % 7; k++; } while (!HOURS[nd] && k < 7);
+        label = "Closed · opens " + (k === 1 ? "tomorrow" : DAYN[nd]) + " " + fmt(HOURS[nd][0]);
+      }
+    }
+    st.className = "status " + (open ? "open" : "closed");
+    st.querySelector("span").textContent = label;
+    var hm = (n.h % 12 || 12) + ":" + (n.m < 10 ? "0" : "") + n.m + (n.h >= 12 ? " PM" : " AM");
+    $("#sydTime").textContent = "Sydney time now: " + DAYN[n.d] + " " + hm;
+    $("#heroToday").textContent = today ? (open ? "Open now, to " + fmt(today[1]) : DAYN[n.d] + " " + fmt(today[0]) + " to " + fmt(today[1])) : "Sunday: closed";
+  }
+  updateHours(); setInterval(updateHours, 60000);
+
+  /* ---------- booking form ---------- */
+  var form = $("#bookForm"), confirmBox = $("#confirm"), err = $("#formErr");
+  function showForm() { form.hidden = false; confirmBox.hidden = true; }
+  $$("[data-book]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); showForm(); goBook(); });
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var bad = [];
+    var name = $("#fName"), phone = $("#fPhone"), email = $("#fEmail"), veh = $("#fVehicle"), svc = $("#fService");
+    [name, phone, email, veh, svc].forEach(function (f) { f.classList.remove("bad"); f.removeAttribute("aria-invalid"); });
+    if (name.value.trim().length < 2) bad.push([name, "your name"]);
+    var digits = phone.value.replace(/[^\d]/g, "");
+    if (digits.length < 8 || digits.length > 12) bad.push([phone, "a valid phone number"]);
+    if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) bad.push([email, "a valid email (or leave it blank)"]);
+    if (veh.value.trim().length < 2) bad.push([veh, "your vehicle make and model"]);
+    if (!svc.value) bad.push([svc, "a service"]);
+    if (bad.length) {
+      bad.forEach(function (b) { b[0].classList.add("bad"); b[0].setAttribute("aria-invalid", "true"); });
+      err.textContent = "Please add " + bad.map(function (b) { return b[1]; }).join(", ") + ".";
+      bad[0][0].focus();
+      return;
+    }
+    err.textContent = "";
+    $("#cName").textContent = name.value.trim().split(" ")[0];
+    $("#cSummary").textContent = svc.value + " · " + veh.value.trim() + " (" + $("#fVtype").value + ") · Preferred: " + $("#fDay").value + " · Phone: " + phone.value.trim();
+    form.hidden = true; confirmBox.hidden = false; confirmBox.focus();
+  });
+  $("#cEdit").addEventListener("click", function () { showForm(); $("#fName").focus(); });
+
+  $("#yr").textContent = new Date().getFullYear();
+  if (hasGSAP) window.addEventListener("load", function () { ScrollTrigger.refresh(); });
 })();

@@ -21,7 +21,7 @@
 <link rel="preload" as="image" href="frames/frame_0001.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=optional" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -151,7 +151,7 @@ h2 em,h1 em{font-style:italic;color:var(--amber);font-weight:500}
   position:absolute;inset:var(--header-h) 0 0 0;display:flex;align-items:flex-end;
   padding-bottom:96px;pointer-events:none
 }
-.hero-copy{
+.hero-copy{contain:layout style;
   pointer-events:auto;will-change:transform,opacity;
   max-width:640px;padding:28px 30px 26px;border-radius:22px;
   background:linear-gradient(160deg, rgba(9,27,23,.88), rgba(14,41,35,.80));

@@ -391,6 +391,8 @@ function createAds(root) {
    ========================================================= */
 function createWebsites(root) {
   const SITES = [
+    { url: 'previews.dx8.com.au/genuine-auto-repairs', href: 'https://previews.dx8.com.au/genuine-auto-repairs/' },
+    { url: 'previews.dx8.com.au/crown-tax', href: 'https://previews.dx8.com.au/crown-tax/' },
     { url: 'previews.dx8.com.au/la-bakehouse-penrith', href: 'https://previews.dx8.com.au/la-bakehouse-penrith/' },
     { url: 'previews.dx8.com.au/salon-zamia', href: 'https://previews.dx8.com.au/salon-zamia/' },
     { url: 'previews.dx8.com.au/blacktown-auto-services', href: 'https://previews.dx8.com.au/blacktown-auto-services/' },
@@ -403,7 +405,8 @@ function createWebsites(root) {
   const wrap = $('[data-tiltwrap]', root);
   const browser = $('[data-browser]', root);
   const glare = $('.browser__glare', root);
-  let current = 0;
+  const panel = $('[role="tabpanel"]', root);
+  let current = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
 
   const loadShot = (i) => {
     const img = shots[i];
@@ -421,16 +424,18 @@ function createWebsites(root) {
     shots.forEach((s, j) => s.classList.toggle('is-on', j === i));
     url.textContent = SITES[i].url;
     open.href = SITES[i].href;
+    if (panel && tabs[i].id) panel.setAttribute('aria-labelledby', tabs[i].id);
     if (focus) tabs[i].focus();
   }
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(i));
     t.addEventListener('keydown', (e) => {
-      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!d) return;
+      const last = tabs.length - 1;
+      const to = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: last }[e.key];
+      if (to === undefined) return;
       e.preventDefault();
       e.stopPropagation();
-      select((current + d + tabs.length) % tabs.length, true);
+      select((to + tabs.length) % tabs.length, true);
     });
   });
 
@@ -934,10 +939,21 @@ function initHero() {
     const i = fromHash();
     if (i >= 0) {
       setActive(i, { manual: true });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reducedMQ.matches ? 'auto' : 'smooth' });
     }
   });
   syncPaused();
+
+  // "Work" links: jump to the hero and open the Flagship Websites switcher
+  $$('[data-show-service]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const i = IDS.indexOf(a.dataset.showService);
+      if (i < 0) return;
+      e.preventDefault();
+      setActive(i, { manual: true });
+      window.scrollTo({ top: 0, behavior: reducedMQ.matches ? 'auto' : 'smooth' });
+    });
+  });
 
 
   // expose for self-checks

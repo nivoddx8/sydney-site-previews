@@ -55,7 +55,8 @@
      2. Header state, active nav and mobile drawer
      ===================================================================== */
   var header = $('#site-header');
-  var heroStage = $('#hero');
+  /* The dark zone now runs from the 3D cover through the obsidian film band */
+  var heroStage = $('#film-band') || $('#hero');
   var themeMeta = $('meta[name="theme-color"]');
   var headerTicking = false;
   var headerLight = null;
@@ -122,6 +123,166 @@
   window.addEventListener('resize', function () {
     if (window.innerWidth >= 960 && body.classList.contains('drawer-open')) setDrawer(false);
   });
+
+  /* =====================================================================
+     2b. 3D ledger cover: scroll-scrubbed Blender frame sequence on canvas
+     ===================================================================== */
+  (function folioCover() {
+    var track = $('#hero-track');
+    var hero = $('#hero');
+    var scene = $('#hero-scene');
+    var canvas = $('#folio-canvas');
+    var cue = $('#scroll-cue');
+    if (!track || !hero || !scene || !canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var COUNT = 48;
+    var W = canvas.width;
+    var H = canvas.height;
+    var BASE = './assets/folio3d/';
+    var frames = new Array(COUNT);
+    var state = new Array(COUNT); /* undefined idle, 1 loading, 2 ready, 3 failed */
+    var drawn = -1;
+    var live = false;
+    var current = 0;
+    var target = 0;
+    var raf = 0;
+    var lastT = 0;
+    var vh = window.innerHeight;
+    var pStart = 0;
+    var pEnd = 1;
+
+    function src(i) {
+      /* Frame 1 is the preloaded poster, so the first paint reuses that request */
+      return i === 0 ? BASE + 'poster.webp' : BASE + 'f_' + ('00' + (i + 1)).slice(-3) + '.webp';
+    }
+
+    function draw(idx) {
+      var n = -1;
+      for (var d = 0; d < COUNT && n < 0; d++) {
+        if (state[idx - d] === 2) n = idx - d;
+        else if (state[idx + d] === 2) n = idx + d;
+      }
+      if (n < 0 || n === drawn) return;
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(frames[n], 0, 0, W, H);
+      drawn = n;
+      if (!live) { live = true; scene.classList.add('is-live'); }
+    }
+
+    function tick(now) {
+      raf = 0;
+      var dt = lastT ? Math.min(64, now - lastT) : 16.7;
+      lastT = now;
+      var diff = target - current;
+      if (Math.abs(diff) < 0.01) current = target;
+      else current += diff * (1 - Math.pow(1 - 0.16, dt / 16.7));
+      draw(clamp(Math.round(current), 0, COUNT - 1));
+      if (current !== target) raf = requestAnimationFrame(tick);
+      else lastT = 0;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+
+    var pending = [];
+    var active = 0;
+    var MAX_ACTIVE = 4;
+    function pump() {
+      while (active < MAX_ACTIVE && pending.length) {
+        var i = pending.shift();
+        if (state[i]) continue;
+        active++;
+        load(i, function () { active--; pump(); });
+      }
+    }
+    function load(i, done) {
+      state[i] = 1;
+      var img = new Image();
+      img.decoding = 'async';
+      img.onload = function () {
+        var fin = function () { frames[i] = img; state[i] = 2; kick(); done(); };
+        if (img.decode) img.decode().then(fin, fin); else fin();
+      };
+      img.onerror = function () { state[i] = 3; done(); };
+      img.src = src(i);
+    }
+    function queue(list) {
+      list.forEach(function (i) { if (!state[i] && pending.indexOf(i) < 0) pending.push(i); });
+      pump();
+    }
+
+    if (REDUCED) {
+      /* Reduced motion: no tall track (CSS), just the fully opened ledger */
+      target = current = COUNT - 1;
+      queue([COUNT - 1]);
+      return;
+    }
+
+    function measure() {
+      vh = window.innerHeight;
+      var heroH = hero.offsetHeight;
+      track.style.setProperty('--hero-h', heroH + 'px');
+      /* Sticky offset. Default: a stage taller than the viewport pins with its
+         bottom on the viewport bottom. Mobile (scene in flow under the
+         headline): never pin higher than needed to keep the whole 3D scene
+         below the fixed header, so the ledger stays in view while it scrubs. */
+      var top = Math.min(0, vh - heroH);
+      if (getComputedStyle(scene).position !== 'absolute') {
+        var head = $('#site-header');
+        var headH = head ? head.offsetHeight : 0;
+        top = Math.min(0, Math.max(top, headH + 8 - scene.offsetTop));
+      }
+      hero.style.setProperty('--hero-top', top + 'px');
+      var over = -top;
+      /* Pin releases when the track bottom meets the stage bottom */
+      var pinEnd = track.offsetHeight - Math.max(vh, heroH - over);
+      /* Start opening as the scene comes into full view; hold the final frame briefly before release */
+      pStart = Math.max(0, over - vh * 0.25);
+      pEnd = Math.max(pStart + 1, pinEnd - vh * 0.12);
+    }
+
+    function onScroll() {
+      var scrolled = -track.getBoundingClientRect().top;
+      var p = clamp((scrolled - pStart) / (pEnd - pStart), 0, 1);
+      var t = p * (COUNT - 1);
+      if (cue) cue.classList.toggle('is-hidden', p > 0.03);
+      if (t !== target) { target = t; kick(); }
+    }
+
+    measure();
+    onScroll();
+    current = target; /* restored mid-page: no long lerp on load */
+    queue([0, Math.round(target)]);
+
+    function bulk() {
+      var saveData = navigator.connection && navigator.connection.saveData;
+      var order = [COUNT - 1];
+      [16, 8, 4, 2, 1].forEach(function (step) {
+        if (saveData && step < 4) return;
+        for (var i = 0; i < COUNT; i += step) order.push(i);
+      });
+      queue(order);
+    }
+    var started = false;
+    function startBulk() {
+      if (started) return;
+      started = true;
+      if ('requestIdleCallback' in window) window.requestIdleCallback(bulk, { timeout: 400 });
+      else setTimeout(bulk, 120);
+    }
+    if (doc.readyState === 'complete') startBulk();
+    else { window.addEventListener('load', startBulk); setTimeout(startBulk, 900); }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    var resizeTimer = 0;
+    function onResize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { measure(); onScroll(); }, 60);
+    }
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(hero);
+  })();
 
   /* =====================================================================
      3. Planner data (shared by the hero readiness card)
@@ -542,7 +703,7 @@
      8. Section reveals (never hides content already on screen)
      ===================================================================== */
   if (!REDUCED && 'IntersectionObserver' in window) {
-    var revealEls = $$('.services-sticky, .service-grid, .planner-head, .planner-brief, .about-frame, .about-copy, .pillar, .testimonial, .section-head, .office-card, .contact-intro, .form-shell');
+    var revealEls = $$('.film-band-head, .services-sticky, .service-grid, .planner-head, .planner-brief, .about-frame, .about-copy, .pillar, .testimonial, .section-head, .office-card, .contact-intro, .form-shell');
     var revealIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) { entry.target.classList.add('is-in'); revealIO.unobserve(entry.target); }
@@ -568,7 +729,8 @@
   var lbScrub = $('#lb-scrub');
   var lbCur = $('#lb-cur');
   var lbDur = $('#lb-dur');
-  var heroInView = true;
+  /* The film now lives in the band below the cover: wait for the observer before playing */
+  var heroInView = !('IntersectionObserver' in window);
   var lbOpen = false;
   var lbLastFocus = null;
   var heroRaf = 0;
@@ -842,22 +1004,20 @@
     update();
   }
 
-  /* Cinema bezel: 3D tilt at rest, easing to flat and lifted as the hero scrolls away */
+  /* Cinema bezel: 3D tilt at rest, easing to flat and lifted as the film band scrolls into view */
   var cinemaFrame = $('#hero-cinema-frame');
-  var heroSection = $('#hero');
+  var cinemaStage = $('#hero-cinema-stage');
   var desktopMQ = window.matchMedia ? window.matchMedia('(min-width: 960px)') : { matches: true };
 
-  function tiltSpan() { return Math.max(240, heroSection.offsetHeight * 0.6); }
-
   function gsapTilt() {
-    if (!cinemaFrame || !heroSection) return;
+    if (!cinemaFrame || !cinemaStage) return;
     window.gsap.fromTo(cinemaFrame, { '--p': 0 }, {
       '--p': 1,
       ease: 'none',
       scrollTrigger: {
-        trigger: heroSection,
-        start: 'top top',
-        end: function () { return '+=' + tiltSpan(); },
+        trigger: cinemaStage,
+        start: 'top bottom',
+        end: 'center 55%',
         scrub: 0.8,
         invalidateOnRefresh: true
       }
@@ -865,12 +1025,16 @@
   }
 
   function nativeTilt() {
-    if (!cinemaFrame || !heroSection) return;
+    if (!cinemaFrame || !cinemaStage) return;
     var ticking = false;
     function update() {
       ticking = false;
       if (!desktopMQ.matches) return;
-      var p = clamp((window.scrollY || window.pageYOffset) / tiltSpan(), 0, 1);
+      var vh = window.innerHeight;
+      var r = cinemaStage.getBoundingClientRect();
+      var start = vh;
+      var end = vh * 0.55 - r.height / 2;
+      var p = clamp((start - r.top) / Math.max(1, start - end), 0, 1);
       cinemaFrame.style.setProperty('--p', p.toFixed(3));
     }
     window.addEventListener('scroll', function () {

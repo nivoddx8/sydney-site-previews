@@ -223,9 +223,20 @@ address { font-style: normal; }
 .site-header.is-light ~ .drawer .drawer-lines { color: var(--ink-2); }
 
 /* ---------- Hero: deep obsidian & burnished gold stage ---------- */
-.hero {
-  position: relative; isolation: isolate;
+/* Tall scroll track; the hero inside is a sticky stage that scrubs the 3D ledger.
+   --hero-h (px) is measured by app.js so a stage taller than the viewport
+   (small phones) scrolls its copy first, then pins with the 3D scene in view. */
+.hero-track {
+  position: relative;
   margin-top: calc(-1 * var(--header-h));
+  height: max(260vh, calc(var(--hero-h, 100vh) + 160vh));
+  height: max(260svh, calc(var(--hero-h, 100svh) + 160svh));
+  background: #080A09;
+}
+.hero {
+  position: sticky; top: var(--hero-top, 0px); isolation: isolate; overflow: clip;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
   padding: calc(var(--header-h) + clamp(28px, 4.2vw, 56px)) 0 clamp(56px, 6vw, 80px);
   background:
     radial-gradient(44% 56% at 76% 46%, rgba(200, 162, 74, 0.11), transparent 70%),
@@ -240,13 +251,50 @@ address { font-style: normal; }
   background: linear-gradient(90deg, rgba(200, 162, 74, 0) 0%, rgba(200, 162, 74, .55) 18%, #D8B45E 50%, rgba(200, 162, 74, .55) 82%, rgba(200, 162, 74, 0) 100%);
   pointer-events: none;
 }
-.hero + .impact { border-top: 0; }
 .hero-grid {
+  position: relative; z-index: 2;
   display: grid; grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
   gap: clamp(32px, 4.5vw, 72px); align-items: center;
-  min-height: min(calc(100svh - var(--header-h) - 96px), 720px);
 }
 .hero-copy { max-width: 640px; }
+
+/* 3D ledger scene: right half on desktop. The frame box is sized so the
+   content-safe area of the 1280x720 render (x 20..1170, y 110..650) is
+   contained in the scene box, keeping ledger, notes and callouts visible. */
+.hero-scene {
+  position: absolute; z-index: 1; pointer-events: none;
+  top: var(--header-h); bottom: 0; right: 0;
+  left: calc(max(0px, (100% - var(--maxw)) / 2) + var(--gutter) + (min(100%, var(--maxw)) - 2 * var(--gutter)) * 0.5);
+  container-type: size;
+}
+.hero-scene::before {
+  /* soft burnished gold pool under the ledger */
+  content: ''; position: absolute; left: 8%; right: 4%; top: 18%; bottom: 10%; z-index: -1;
+  background: radial-gradient(50% 50% at 50% 55%, rgba(200, 162, 74, .14), transparent 70%);
+}
+.folio-frame {
+  position: absolute; left: 50%; top: 50%;
+  width: min(111.3cqw, 237cqh); height: auto; aspect-ratio: 16 / 9; max-width: none;
+  transform: translate(-46.48%, -52.78%);
+}
+#folio-canvas { opacity: 0; }
+.hero-scene.is-live #folio-canvas { opacity: 1; }
+.hero-scene.is-live .folio-poster { visibility: hidden; }
+
+.scroll-cue {
+  position: absolute; z-index: 2; left: 50%; bottom: clamp(16px, 3vh, 30px);
+  transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--bgold);
+  transition: opacity .4s var(--ease);
+}
+.scroll-cue-line { position: relative; width: 1px; height: 26px; background: rgba(200, 162, 74, .25); overflow: hidden; }
+.scroll-cue-line::after {
+  content: ''; position: absolute; left: 0; right: 0; top: -40%; height: 40%;
+  background: var(--bgold-light); animation: cue-drop 1.8s var(--ease) infinite;
+}
+@keyframes cue-drop { 0% { transform: translateY(0); } 100% { transform: translateY(350%); } }
+.scroll-cue.is-hidden { opacity: 0; }
 .hero-badge {
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
   padding: 8px 16px 8px 12px; border-radius: 999px;
@@ -419,6 +467,68 @@ address { font-style: normal; }
 .ready-k { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #B49655; padding-top: 3px; }
 .ready-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13.5px; font-weight: 600; color: var(--bgold-light); border-bottom: 1px solid rgba(200, 162, 74, .55); padding-bottom: 2px; transition: color .2s, border-color .2s; }
 .ready-link:hover { color: #F0D9A0; border-bottom-color: var(--bgold-light); }
+
+/* ---------- Firm Film & Tax Readiness showcase band (obsidian, gold hairlines) ---------- */
+.film-band {
+  position: relative; isolation: isolate;
+  padding: clamp(72px, 9vw, 120px) 0 clamp(72px, 9vw, 112px);
+  background:
+    radial-gradient(48% 60% at 30% 58%, rgba(200, 162, 74, 0.08), transparent 72%),
+    radial-gradient(60% 70% at 100% 0%, #0C1511, transparent 70%),
+    #080A09;
+  color: var(--obs-ivory);
+}
+.film-band::before, .film-band::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(200, 162, 74, 0) 0%, rgba(200, 162, 74, .5) 18%, #D8B45E 50%, rgba(200, 162, 74, .5) 82%, rgba(200, 162, 74, 0) 100%);
+}
+.film-band::before { top: 0; opacity: .5; }
+.film-band::after { bottom: 0; }
+.film-band + .impact { border-top: 0; }
+.film-band-head {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 80px); align-items: end;
+  padding-bottom: clamp(28px, 3.4vw, 44px); margin-bottom: clamp(32px, 4vw, 56px);
+  border-bottom: 1px solid rgba(200, 162, 74, .18);
+}
+.film-band-head .eyebrow { color: var(--bgold); }
+.film-band-head .eyebrow .mono { color: var(--bgold-light); }
+.film-band-head .section-title { color: var(--obs-ivory); }
+.film-band-head .section-title em { color: #D8B45E; }
+.film-band-head .section-lede { margin-top: 0; color: var(--obs-alabaster); }
+.film-band-grid {
+  display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px); align-items: center;
+}
+.film-band-film { min-width: 0; }
+.film-band-caption {
+  margin-top: 18px; display: flex; justify-content: space-between; gap: 16px;
+  padding-top: 12px; border-top: 1px solid rgba(200, 162, 74, .16);
+  font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #B49655;
+}
+.film-band-side { position: relative; min-width: 0; }
+.film-band-side::before {
+  /* vertical gold hairline tying the card to the film */
+  content: ''; position: absolute; left: calc(-0.5 * clamp(28px, 4vw, 64px)); top: 8%; bottom: 8%; width: 1px;
+  background: linear-gradient(180deg, rgba(200, 162, 74, 0), rgba(200, 162, 74, .38) 50%, rgba(200, 162, 74, 0));
+}
+.film-band .ready-card {
+  margin-top: 0; grid-template-columns: minmax(0, 1fr);
+  padding: clamp(22px, 2.4vw, 32px);
+  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(24, 29, 26, .92), rgba(14, 18, 16, .92));
+  border-color: rgba(200, 162, 74, .32);
+  box-shadow: 0 1px 0 rgba(255, 236, 190, .06) inset, 0 0 40px -12px rgba(200, 162, 74, .14), 0 30px 60px -34px rgba(0, 0, 0, .95);
+}
+.film-band .ready-card::before {
+  content: ''; position: absolute; left: 24px; right: 24px; top: -1px; height: 1px;
+  background: linear-gradient(90deg, rgba(223, 190, 111, 0), #DFBE6F 50%, rgba(223, 190, 111, 0));
+}
+.film-band .ready-card > .ready-link { grid-column: 1; grid-row: 4; justify-self: start; margin-top: 18px; }
+.film-band .ready-eyebrow { font-size: 11px; }
+.film-band .ready-tabs { margin-top: 16px; gap: 8px; }
+.film-band .ready-tab { padding: 8px 13px; font-size: 13px; }
+.film-band .ready-panel { margin-top: 18px; gap: 10px; min-height: 96px; padding-top: 16px; border-top: 1px solid rgba(200, 162, 74, .14); }
+.film-band .ready-line { font-size: 14px; grid-template-columns: 78px minmax(0, 1fr); }
 
 /* ---------- Impact band ---------- */
 .impact { background: var(--travertine); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
@@ -615,8 +725,48 @@ address { font-style: normal; }
   .header-phone { display: inline-flex; }
   .menu-toggle { display: block; }
 
-  .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 44px; }
-  .hero-copy { max-width: none; }
+  /* Mobile cover: the 3D ledger sits in the first viewport, directly under
+     the headline. The grid and copy wrappers are flattened so every hero
+     element is a flex item of .hero and can be ordered (no DOM change, so
+     desktop is untouched). Text never sits over the scene. */
+  .hero-grid, .hero-copy { display: contents; }
+  .hero-track {
+    height: max(200vh, calc(var(--hero-h, 100vh) + 100vh));
+    height: max(200svh, calc(var(--hero-h, 100svh) + 100svh));
+  }
+  .hero {
+    justify-content: flex-start; align-items: stretch;
+    padding-top: calc(var(--header-h) + clamp(18px, 4vw, 40px)); padding-bottom: 0;
+  }
+  .hero-badge, .hero-title, .hero-lede, .hero-ctas, .cred-strip {
+    position: relative; z-index: 2;
+    margin-left: var(--gutter); margin-right: var(--gutter);
+  }
+  .hero-badge { order: 1; align-self: flex-start; }
+  .hero-title { order: 2; margin-top: 18px; font-size: clamp(2.25rem, 1.5rem + 3.6vw, 3.6rem); }
+  /* Full-bleed scene, cropped to the content box of the 1280x720 render
+     (x 40..1150, y 122..600): ledger, notes and all four callouts stay in
+     frame at every scrub position, only empty margin and ground shadow trim. */
+  .hero-scene {
+    order: 3; position: relative; top: auto; bottom: auto; left: auto; right: auto;
+    flex: none; align-self: center;
+    width: 100%; max-width: 760px; margin: clamp(10px, 3vw, 24px) 0 0;
+    aspect-ratio: 1110 / 478; overflow: hidden;
+  }
+  .hero-scene::before { left: 4%; right: 4%; top: 6%; bottom: 0; }
+  .folio-frame {
+    width: min(115.32cqw, 267.8cqh);
+    transform: translate(-46.48%, -50.14%);
+  }
+  .scroll-cue { order: 4; position: relative; left: auto; bottom: auto; transform: none; align-self: center; margin: 4px 0 0; font-size: 10.5px; gap: 10px; }
+  .scroll-cue-line { height: 14px; }
+  .hero-lede { order: 5; margin-top: 18px; }
+  .hero-ctas { order: 6; margin-top: 24px; }
+  .cred-strip { order: 7; margin-top: 28px; margin-bottom: 26px; padding-top: 18px; }
+
+  .film-band-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .film-band-grid { grid-template-columns: minmax(0, 1fr); }
+  .film-band-side::before { display: none; }
 
   .impact-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .impact-cell { grid-column: span 2; border-top: 1px solid var(--hairline-strong); }
@@ -693,6 +843,10 @@ address { font-style: normal; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .about-frame img { transform: none !important; }
   .hero-cinema-frame { transform: none !important; }
+  /* No tall track: the cover shows the final, fully opened frame */
+  .hero-track { height: auto !important; }
+  .hero { position: relative; top: auto; }
+  .scroll-cue { display: none; }
   .eq i { animation: none; transform: scaleY(.6); }
   .eq i:nth-child(2) { transform: scaleY(1); }
 }

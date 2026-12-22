@@ -663,7 +663,10 @@ ul, ol { list-style: none; }
 .foot__in { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
 .foot__brand { display: flex; gap: 16px; align-items: flex-start; }
 .foot__brand { flex-direction: column; gap: 14px; }
-.foot__logo { display: block; width: auto; height: 72px; flex: none; }
+.foot__logo-pic { display: block; flex: none; }
+.foot__logo { display: block; width: auto; height: 120px; flex: none; }
+@media (max-width: 719px) { .foot__logo { height: 104px; } }
+@media (max-width: 340px) { .foot__logo { height: 96px; } }
 .foot__name { font-size: var(--fs-label); letter-spacing: .18em; color: var(--mu); }
 .foot__sub { margin-top: 6px; font-size: 13.5px; color: var(--mu); max-width: 320px; }
 .foot__nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; align-content: start; }

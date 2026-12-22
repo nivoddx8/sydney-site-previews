@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blakeney's Pies | Handmade Pies Since 1992 | East Maitland NSW</title>
+<meta name="description" content="Blakeney's Pies, 52 Melbourne St East Maitland NSW. Handmade, hand-rolled meat pies, slow-braised beef and pepper pies and flaky sausage rolls baked in store since 1992. Ovens hot from 4:30 AM, Monday to Friday.">
+<meta name="theme-color" content="#1B1815">
+<meta property="og:title" content="Blakeney's Pies | East Maitland Bakehouse Since 1992">
+<meta property="og:description" content="Hand-rolled pies and sausage rolls, hot from 4:30 AM on Melbourne St, East Maitland.">
+<meta property="og:image" content="images/hero.webp">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/hero.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Blakeney's Pies",
+  "legalName": "BURKIE'S PIES PTY LTD",
+  "taxID": "65 666 879 278",
+  "image": "images/hero.webp",
+  "description": "Handmade, hand-rolled meat pies, slow-braised beef and pepper pies, flaky golden sausage rolls and country bakery savoury pastries, baked in store in East Maitland since 1992.",
+  "foundingDate": "1992",
+  "telephone": "+61436407981",
+  "email": "blakeneypies@outlook.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "52 Melbourne St",
+    "addressLocality": "East Maitland",
+    "addressRegion": "NSW",
+    "postalCode": "2323",
+    "addressCountry": "AU"
+  },
+  "areaServed": ["East Maitland", "Maitland", "Newcastle", "Hunter Valley"],
+  "openingHours": "Mo-Fr 04:30-15:00",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "04:30",
+    "closes": "15:00"
+  }],
+  "servesCuisine": ["Australian", "Bakery", "Pies"],
+  "sameAs": ["https://www.facebook.com/Blakeneypies"],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.6",
+    "reviewCount": "216",
+    "bestRating": "5"
+  }
+}
+</script>
+<style>
+:root{
+  --flour:#F5EFE4;
+  --flour-2:#EDE5D6;
+  --iron:#1B1815;
+  --iron-2:#2A2621;
+  --ochre:#C67D2C;
+  --ochre-d:#A9661E;
+  --crimson:#9E2A2B;
+  --line:#D8CEBC;
+  --muted:#6B6257;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --body:"Inter",system-ui,sans-serif;
+  --pad:clamp(16px,4vw,48px);
+  --max:1320px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;max-width:100%}
+body{
+  margin:0;background:var(--flour);color:var(--iron);
+  font-family:var(--body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+input,textarea,select{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+img{max-width:100%;display:block;-webkit-user-drag:none;user-drag:none}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);letter-spacing:.04em}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:12px;top:12px;z-index:100;background:var(--iron);color:var(--flour);padding:8px 12px}
+
+/* Preview ribbon */
+.preview{background:var(--iron);color:#CFC5B4;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-align:center;padding:7px var(--pad);text-transform:uppercase}
+.preview a{color:var(--ochre);text-decoration:none}
+
+/* Ticker */
+.ticker{border-bottom:1px solid var(--line);background:var(--flour);overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;gap:0;animation:tick 38s linear infinite;will-change:transform}
+.ticker span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-right:1px solid var(--line);display:inline-flex;align-items:center;gap:8px}
+.ticker i{width:6px;height:6px;border-radius:50%;background:var(--ochre);display:inline-block;font-style:normal}
+.ticker span:nth-child(3n) i{background:var(--crimson)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Nav */
+header.nav{position:sticky;top:0;z-index:40;background:rgba(245,239,228,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-mark{width:34px;height:34px;flex:none;border:1.5px solid var(--iron);border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;background:var(--ochre);color:var(--iron);box-shadow:2px 2px 0 var(--iron)}
+.brand-name{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.brand-sub{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-weight:400}
+.nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:8px 12px;border-radius:6px;transition:background .2s}
+.nav-links a:hover{background:var(--flour-2)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.status-pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.dot.on{background:#3D8B3D;box-shadow:0 0 0 0 rgba(61,139,61,.5);animation:pulse 2s infinite}
+.dot.off{background:var(--crimson)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,139,61,0)}100%{box-shadow:0 0 0 0 rgba(61,139,61,0)}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--iron);border-radius:10px;padding:14px 20px;transition:transform .15s,box-shadow .15s,background .2s;box-shadow:3px 3px 0 var(--iron);min-height:48px;text-align:center}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--iron)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--iron)}
+.btn-primary{background:var(--ochre);color:var(--iron)}
+.btn-dark{background:var(--iron);color:var(--flour)}
+.btn-ghost{background:var(--flour);color:var(--iron)}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* Hero */
+.hero{border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.hero-copy{padding:clamp(32px,5vw,72px) clamp(20px,4vw,56px) clamp(32px,5vw,64px) 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px;min-width:0}
+.hero-copy,.hero-visual{padding-left:clamp(16px,3vw,40px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:5px 10px;border-radius:6px;background:#FBF8F2}
+.chip b{color:var(--crimson);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6.4vw,92px);line-height:.94;letter-spacing:-.035em;margin:0}
+h1 .o{color:var(--ochre)}
+h1 .c{color:var(--crimson)}
+.lede{font-size:clamp(16px,1.35vw,19px);max-width:540px;color:#3C352E;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#FBF8F2}
+.stat{padding:14px 16px;border-right:1px solid var(--line);min-width:0}
+.stat:last-child{border-right:0}
+.stat .v{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1}
+.stat .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.stars{color:var(--ochre);letter-spacing:1px}
+
+.hero-visual{padding:clamp(24px,4vw,56px) clamp(16px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:14px;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(216,206,188,.45) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(216,206,188,.45) 23px 24px);min-width:0}
+.tilt{perspective:1200px}
+.frame{position:relative;border:1.5px solid var(--iron);border-radius:16px;background:var(--iron);padding:10px;box-shadow:8px 8px 0 var(--iron);transform-style:preserve-3d;transition:transform .25s ease-out}
+.frame-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 6px 10px;color:#CFC5B4;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.frame-bar .leds{display:flex;gap:6px}
+.frame-bar .leds i{width:8px;height:8px;border-radius:50%;background:#4a433b}
+.frame-bar .leds i:first-child{background:var(--crimson)}
+.frame-bar .leds i:nth-child(2){background:var(--ochre)}
+.photo{border-radius:9px;overflow:hidden;aspect-ratio:16/9;background:#2A2621}
+.photo img{width:100%;height:100%;object-fit:cover}
+.frame-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#3a342d;border-radius:8px;overflow:hidden;margin-top:10px}
+.frame-foot div{background:var(--iron-2);color:#E9E1D2;padding:9px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;min-width:0}
+.frame-foot b{display:block;color:var(--ochre);font-size:13px;letter-spacing:.02em;margin-top:2px}
+.caption{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+
+/* Sections */
+section{scroll-margin-top:70px}
+.sec{padding:clamp(56px,8vw,112px) 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;margin-bottom:clamp(28px,4vw,48px);align-items:end}
+.sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--crimson);text-transform:uppercase;border-top:2px solid var(--iron);padding-top:10px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.6vw,62px);line-height:1;letter-spacing:-.03em;margin:0}
+h2 em{font-style:normal;color:var(--ochre)}
+.sec-intro{color:#4A4239;max-width:640px;margin:14px 0 0}
+
+/* Rack */
+.rack{border:1.5px solid var(--iron);border-radius:18px;background:#FBF8F2;overflow:hidden;box-shadow:6px 6px 0 var(--iron)}
+.rack-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--iron);color:#E9E1D2}
+.rack-top .mono{font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.clock{font-family:var(--mono);font-size:12px;color:var(--ochre)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tab{background:transparent;border:0;border-right:1px solid var(--line);padding:16px 14px;text-align:left;display:flex;flex-direction:column;gap:4px;color:var(--iron);transition:background .2s;position:relative;min-width:0}
+.tab:last-child{border-right:0}
+.tab .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
+.tab .t{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.15}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:transparent;transition:background .2s}
+.tab:hover{background:var(--flour-2)}
+.tab[aria-selected="true"]{background:var(--flour)}
+.tab[aria-selected="true"]::after{background:var(--ochre)}
+.tab[aria-selected="true"] .n{color:var(--crimson)}
+.panel{display:none;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:340px}
+.panel.active{display:grid;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-main{padding:clamp(20px,3vw,36px);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel-main h3{font-family:var(--display);font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1.05;margin:0}
+.panel-main p{margin:0;color:#4A4239}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.spec > div{padding:10px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.spec > div:nth-child(2n){border-right:0}
+.spec > div:nth-last-child(-n+2){border-bottom:0}
+.spec .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.spec .v{font-family:var(--mono);font-size:13px;font-weight:500}
+.panel-side{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:14px;background:var(--flour);min-width:0}
+.trays{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:14px;border:1px solid var(--iron);border-radius:12px;background:var(--iron-2)}
+.pie{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#F0B65F 0 18%,#D99038 40%,#A9661E 70%,#6E3F12 100%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 2px 0 rgba(0,0,0,.4);transform:scale(.4);opacity:0;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.pie.roll{border-radius:30%/50%;background:radial-gradient(ellipse at 50% 40%,#F0B65F 0 20%,#CF8A35 55%,#8A5218 100%)}
+.pie.big{background:radial-gradient(circle at 38% 34%,#F3C06E 0 16%,#C67D2C 45%,#8C2A22 85%,#5E1B16 100%)}
+.pie.on{transform:scale(1);opacity:1}
+.meter{display:flex;flex-direction:column;gap:6px}
+.meter-row{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.bar{height:8px;border:1px solid var(--iron);border-radius:99px;overflow:hidden;background:#fff}
+.bar span{display:block;height:100%;background:var(--ochre);width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar.crim span{background:var(--crimson)}
+.note{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em;line-height:1.5}
+
+/* Estimator */
+.est{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1.5px solid var(--iron);border-radius:18px;overflow:hidden;background:#FBF8F2}
+.est-ctrl{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:22px;border-right:1px solid var(--line);min-width:0}
+.est-ctrl h3{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;margin:0;line-height:1.05}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{border:1.5px solid var(--iron);background:var(--flour);border-radius:10px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .15s,transform .15s;box-shadow:2px 2px 0 var(--iron);color:var(--iron);min-width:0}
+.seg button b{font-family:var(--display);font-size:26px;line-height:1}
+.seg button small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.seg button[aria-pressed="true"]{background:var(--ochre)}
+.seg.three button b{font-size:15px}
+.stepper{display:flex;align-items:center;border:1.5px solid var(--iron);border-radius:10px;overflow:hidden;width:max-content;max-width:100%;background:#fff}
+.stepper button{width:48px;height:48px;border:0;background:var(--flour-2);font-size:20px;color:var(--iron)}
+.stepper output{min-width:64px;text-align:center;font-family:var(--mono);font-weight:700;font-size:18px}
+.mix{display:flex;flex-direction:column;gap:12px}
+.mix label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.mix input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--ochre)}
+.est-out{padding:clamp(20px,3vw,36px);background:var(--iron);color:#E9E1D2;display:flex;flex-direction:column;gap:18px;min-width:0}
+.readout{font-family:var(--display);font-weight:700;font-size:clamp(56px,8vw,96px);line-height:.9;color:var(--flour);letter-spacing:-.04em}
+.readout small{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ochre);display:block;margin-top:8px;font-weight:500;text-transform:uppercase}
+.out-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#3a342d;border:1px solid #3a342d;border-radius:10px;overflow:hidden}
+.out-grid div{background:var(--iron-2);padding:12px;min-width:0}
+.out-grid .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#A89D8C}
+.out-grid .v{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--flour);overflow-wrap:anywhere}
+.est-out .note{color:#A89D8C}
+.est-out .btn{border-color:var(--flour);box-shadow:3px 3px 0 var(--ochre)}
+
+/* Craft */
+.craft-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.xsec{border:1.5px solid var(--iron);border-radius:18px;overflow:hidden;background:var(--iron);box-shadow:8px 8px 0 var(--crimson);position:relative}
+.xsec .photo{aspect-ratio:4/3;border-radius:0}
+.xsec-label{position:absolute;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--flour);color:var(--iron);border:1px solid var(--iron);padding:4px 8px;border-radius:6px;white-space:nowrap}
+.xsec-label::before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--ochre);border:1.5px solid var(--iron);top:50%;transform:translateY(-50%)}
+.l1{left:6%;top:12%}.l1::before{left:calc(100% + 6px)}
+.l2{left:8%;bottom:14%}.l2::before{left:calc(100% + 6px)}
+.l3{right:5%;top:8%}.l3::before{right:calc(100% + 6px)}
+.craft-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.craft-copy p{margin:0;color:#4A4239}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:clamp(28px,4vw,48px);background:#FBF8F2}
+.step{padding:clamp(20px,2.6vw,32px);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;min-width:0;transition:background .25s}
+.step:last-child{border-right:0}
+.step:hover{background:var(--flour)}
+.step .ix{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.step .ix b{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--iron);display:grid;place-items:center;font-size:13px;color:var(--iron);background:var(--ochre)}
+.step h3{font-family:var(--display);font-size:24px;letter-spacing:-.02em;margin:0;line-height:1.1}
+.step p{margin:0;color:#4A4239;font-size:15px}
+
+/* Visit + form */
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.card{border:1px solid var(--line);border-radius:16px;background:#FBF8F2;overflow:hidden}
+.card-row{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.card-row:last-child{border-bottom:0}
+.card-row .k{padding:14px 16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--line)}
+.card-row .v{padding:14px 16px;font-weight:500;overflow-wrap:anywhere;min-width:0}
+.card-row .v a{text-decoration:none;border-bottom:1px solid var(--ochre)}
+.hours{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:13px}
+.hours li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.hours li.today{color:var(--crimson);font-weight:700}
+.rating-card{margin-top:16px;padding:20px;border:1.5px solid var(--iron);border-radius:16px;display:flex;align-items:center;gap:18px;background:var(--flour);box-shadow:4px 4px 0 var(--ochre);flex-wrap:wrap}
+.rating-card .big{font-family:var(--display);font-weight:700;font-size:54px;line-height:1;letter-spacing:-.04em}
+.rating-card .stars{font-size:20px}
+form.order{border:1.5px solid var(--iron);border-radius:18px;background:#FBF8F2;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;box-shadow:6px 6px 0 var(--iron)}
+form.order h3{grid-column:1/-1;font-family:var(--display);font-size:clamp(24px,2.6vw,32px);margin:0;letter-spacing:-.02em;line-height:1.05}
+form.order .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;border:1px solid #BFB4A0;background:#fff;border-radius:10px;padding:12px 14px;color:var(--iron);width:100%;min-width:0}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--ochre);outline-offset:0;border-color:var(--iron)}
+.form-msg{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--crimson);min-height:1em;margin:0}
+
+/* Footer */
+footer{background:var(--iron);color:#CFC5B4;padding:clamp(48px,6vw,80px) 0 28px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;padding-bottom:40px;border-bottom:1px solid #3a342d}
+.foot-big{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,48px);line-height:1;color:var(--flour);letter-spacing:-.03em;margin:0 0 12px}
+footer h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);margin:0 0 12px;font-weight:500}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+footer a{text-decoration:none;color:#E9E1D2}
+footer a:hover{color:var(--ochre)}
+.foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.foot-base a{color:var(--ochre)}
+
+/* Mobile call bar */
+.callbar{display:none}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .nav-links{display:none}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tab:nth-child(2){border-right:0}
+  .tab:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);border-left:0;border-right:0}
+  .hero-copy{border-right:0;border-bottom:1px solid var(--line);padding-right:clamp(16px,3vw,40px)}
+  .panel,.panel.active{grid-template-columns:minmax(0,1fr)}
+  .panel-main{border-right:0;border-bottom:1px solid var(--line)}
+  .est{grid-template-columns:minmax(0,1fr)}
+  .est-ctrl{border-right:0;border-bottom:1px solid var(--line)}
+  .craft-grid,.visit-grid{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step{border-right:0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .sec-head{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+@media (max-width:640px){
+  .status-pill .txt-long{display:none}
+  .nav-cta .btn{display:none}
+  .hero-stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+  .stat{padding:12px 10px}
+  .hero-actions .btn{flex:1 1 100%}
+  form.order{grid-template-columns:minmax(0,1fr)}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--iron);border-top:1px solid #3a342d}
+  .callbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;color:var(--flour);text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .callbar a:first-child{background:var(--ochre);color:var(--iron)}
+  body{padding-bottom:50px}
+  .foot-grid{grid-template-columns:minmax(0,1fr)}
+  .xsec-label{font-size:9px;padding:3px 6px}
+  .card-row{grid-template-columns:minmax(0,1fr)}
+  .card-row .k{border-right:0;padding-bottom:0}
+  .card-row .v{padding-top:4px}
+}
+@media (max-width:380px){
+  .brand-sub{display:none}
+  .brand-name{font-size:17px}
+  .trays{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .seg button b{font-size:22px}
+  .frame-foot div{font-size:9px;padding:8px 6px}
+  .stat .k{font-size:9px}
+  .l2{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .pie{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="preview">Complimentary preview concept by <a href="https://dx8.com.au" target="_blank" rel="noopener">DX8 (dx8.com.au)</a> for Blakeney's Pies</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span><i></i>EST. 1992</span><span><i></i>52 MELBOURNE ST EAST MAITLAND</span><span><i></i>OVENS HOT FROM 4:30 AM</span><span><i></i>HAND-ROLLED IN STORE</span><span><i></i>4.6 STARS / 216 GOOGLE REVIEWS</span><span><i></i>MON-FRI 4:30 AM - 3:00 PM</span><span><i></i>SMOKO BOXES 6 / 12 / 24</span>
+    <span><i></i>EST. 1992</span><span><i></i>52 MELBOURNE ST EAST MAITLAND</span><span><i></i>OVENS HOT FROM 4:30 AM</span><span><i></i>HAND-ROLLED IN STORE</span><span><i></i>4.6 STARS / 216 GOOGLE REVIEWS</span><span><i></i>MON-FRI 4:30 AM - 3:00 PM</span><span><i></i>SMOKO BOXES 6 / 12 / 24</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Blakeney's Pies home">
+      <span class="brand-mark">BP</span>
+      <span class="brand-name">Blakeney's Pies<span class="brand-sub">East Maitland / Since 1992</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#rack">Pie Rack</a></li>
+      <li><a href="#smoko">Smoko Boxes</a></li>
+      <li><a href="#craft">The Craft</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <div class="nav-cta">
+      <span class="status-pill" id="statusPill"><span class="dot" id="statusDot"></span><span id="statusTxt">Checking ovens</span></span>
+      <a class="btn btn-dark" href="tel:0436407981">Call</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-meta">
+          <span class="chip"><b>No. 52</b> Melbourne St</span>
+          <span class="chip">Hunter Valley NSW</span>
+          <span class="chip">Est. 1992</span>
+        </div>
+        <h1>Hand-rolled<br>at <span class="o">4:30 AM.</span><br>Gone by <span class="c">smoko.</span></h1>
+        <p class="lede">Since 1992, Blakeney's Pies has rolled every pastry by hand, right here in the East Maitland bakehouse. Golden meat pies, slow-braised beef and pepper, flaky sausage rolls, ready for tradies, commuters and early risers before the sun is properly up.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#rack">See Today's Pie Rack
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="tel:0436407981">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            Call 0436 407 981</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="v">4.6<span class="stars" aria-hidden="true"> &#9733;</span></div><div class="k">216 Google reviews</div></div>
+          <div class="stat"><div class="v">1992</div><div class="k">Baking in store</div></div>
+          <div class="stat"><div class="v">4:30</div><div class="k">AM ovens, Mon-Fri</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="tilt" id="tilt">
+          <div class="frame" id="frame">
+            <div class="frame-bar"><span class="leds"><i></i><i></i><i></i></span><span>Rack 01 / Fresh Batch</span><span id="frameClock">--:--</span></div>
+            <div class="photo"><img src="images/hero.webp" width="1280" height="720" alt="Rows of golden hand-rolled puff pastry pies on dark cast-iron trays in front of a glowing bakehouse oven" fetchpriority="high"></div>
+            <div class="frame-foot">
+              <div>Pastry<b>Hand-rolled</b></div>
+              <div>Ovens<b>From 4:30</b></div>
+              <div>Status<b id="frameStatus">Live</b></div>
+            </div>
+          </div>
+        </div>
+        <p class="caption">FIG. 01 / Golden puff pastry pies, straight off the cast-iron trays.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rack">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">01 / Bakehouse Rack</div>
+      <div>
+        <h2>Dawn-to-afternoon <em>pie rack.</em></h2>
+        <p class="sec-intro">Flick through the four shelves of the counter. Each one is made in house from scratch, and the rack is fullest early, so the trick every local knows is simple: come in before the work crews do.</p>
+      </div>
+    </div>
+
+    <div class="rack rv">
+      <div class="rack-top">
+        <span class="mono">Rack Console / Select a shelf</span>
+        <span class="clock" id="rackClock">East Maitland time --:--</span>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Pastry categories">
+        <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="n">SHELF A</span><span class="t">Classic Meat Pies</span></button>
+        <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="n">SHELF B</span><span class="t">Slow-Braised Specials</span></button>
+        <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="n">SHELF C</span><span class="t">Sausage Rolls &amp; Savouries</span></button>
+        <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span class="n">SHELF D</span><span class="t">Bulk Smoko &amp; Event Boxes</span></button>
+      </div>
+
+      <div class="panel active" role="tabpanel" id="p1" aria-labelledby="t1" data-fill="18" data-type="pie" data-heat="92">
+        <div class="panel-main">
+          <span class="tag">Shelf A / The everyday hero</span>
+          <h3>The classic hand-rolled meat pie.</h3>
+          <p>The one that built the shop. Pastry rolled by hand in store, a rich meat filling, and a lid baked until it shatters just right. Built to be eaten one-handed in the ute or on the tailgate.</p>
+          <div class="spec">
+            <div><div class="k">Pastry</div><div class="v">Hand-rolled</div></div>
+            <div><div class="k">Made</div><div class="v">In store daily</div></div>
+            <div><div class="k">Best time</div><div class="v">4:30 - 8:00 AM</div></div>
+            <div><div class="k">Good for</div><div class="v">Brekkie, smoko</div></div>
+          </div>
+        </div>
+        <div class="panel-side">
+          <span class="tag">Tray view</span>
+          <div class="trays" aria-hidden="true"></div>
+          <div class="meter"><div class="meter-row"><span>Morning demand</span><span>High</span></div><div class="bar"><span></span></div></div>
+          <p class="note">Visual guide only. For what is on the rack right now, call 0436 407 981.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" data-fill="12" data-type="big" data-heat="80" hidden>
+        <div class="panel-main">
+          <span class="tag">Shelf B / Low and slow</span>
+          <h3>Slow-braised beef and pepper.</h3>
+          <p>Chunky beef braised slowly until it falls apart, cracked pepper through the gravy, sealed under a flaky golden lid. The pie people drive across the Hunter for.</p>
+          <div class="spec">
+            <div><div class="k">Filling</div><div class="v">Slow-braised beef</div></div>
+            <div><div class="k">Kick</div><div class="v">Cracked pepper</div></div>
+            <div><div class="k">Texture</div><div class="v">Chunky, rich</div></div>
+            <div><div class="k">Pair with</div><div class="v">A cold morning</div></div>
+          </div>
+        </div>
+        <div class="panel-side">
+          <span class="tag">Tray view</span>
+          <div class="trays" aria-hidden="true"></div>
+          <div class="meter"><div class="meter-row"><span>Sell-out risk</span><span>Early</span></div><div class="bar crim"><span></span></div></div>
+          <p class="note">Range can vary day to day. Ring ahead to put some aside.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" data-fill="24" data-type="roll" data-heat="74" hidden>
+        <div class="panel-main">
+          <span class="tag">Shelf C / The flaky side</span>
+          <h3>Sausage rolls &amp; country savouries.</h3>
+          <p>Flaky, golden sausage rolls with a generous seasoned filling, plus the country bakery savoury pastries that fill out the counter. Easy grabs for the school run or the job site.</p>
+          <div class="spec">
+            <div><div class="k">Pastry</div><div class="v">Flaky, golden</div></div>
+            <div><div class="k">Style</div><div class="v">Country bakery</div></div>
+            <div><div class="k">Grab size</div><div class="v">Single or bulk</div></div>
+            <div><div class="k">Good for</div><div class="v">Kids, crews</div></div>
+          </div>
+        </div>
+        <div class="panel-side">
+          <span class="tag">Tray view</span>
+          <div class="trays" aria-hidden="true"></div>
+          <div class="meter"><div class="meter-row"><span>Grab-and-go rating</span><span>Max</span></div><div class="bar"><span></span></div></div>
+          <p class="note">Visual guide only. Ask at the counter for today's savouries.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" data-fill="24" data-type="mix" data-heat="100" hidden>
+        <div class="panel-main">
+          <span class="tag">Shelf D / Feeding the crew</span>
+          <h3>Bulk smoko &amp; event boxes.</h3>
+          <p>Work sites, footy and netball clubs, office mornings, family gatherings. Pre-order a box of pies and rolls and we will have it ready to collect. Use the estimator below to plan numbers, then call or send an enquiry.</p>
+          <div class="spec">
+            <div><div class="k">Box sizes</div><div class="v">6 / 12 / 24</div></div>
+            <div><div class="k">Collect</div><div class="v">From 4:30 AM</div></div>
+            <div><div class="k">Order by</div><div class="v">Phone or form</div></div>
+            <div><div class="k">Notice</div><div class="v">Ask when ordering</div></div>
+          </div>
+          <a class="btn btn-primary" href="#smoko" style="align-self:flex-start">Open the estimator</a>
+        </div>
+        <div class="panel-side">
+          <span class="tag">Tray view</span>
+          <div class="trays" aria-hidden="true"></div>
+          <div class="meter"><div class="meter-row"><span>Crew satisfaction</span><span>Full</span></div><div class="bar crim"><span></span></div></div>
+          <p class="note">Bulk orders are confirmed directly with the bakehouse.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="est rv" id="smoko">
+      <div class="est-ctrl">
+        <div>
+          <span class="tag">02 / Smoko Box Order Estimator</span>
+          <h3 style="margin-top:8px">How many pies does your crew need?</h3>
+        </div>
+        <div>
+          <span class="lbl" id="lblSize">Box size</span>
+          <div class="seg" role="group" aria-labelledby="lblSize" id="sizeSeg">
+            <button type="button" data-v="6" aria-pressed="false"><b>6</b><small>Small crew</small></button>
+            <button type="button" data-v="12" aria-pressed="true"><b>12</b><small>Work site</small></button>
+            <button type="button" data-v="24" aria-pressed="false"><b>24</b><small>Club / event</small></button>
+          </div>
+        </div>
+        <div>
+          <span class="lbl" id="lblFor">Who is it for</span>
+          <div class="seg three" role="group" aria-labelledby="lblFor" id="forSeg">
+            <button type="button" data-v="site" data-per="1.5" aria-pressed="true"><b>Work site</b><small>Hungry tradies</small></button>
+            <button type="button" data-v="club" data-per="1.25" aria-pressed="false"><b>Sports club</b><small>After the game</small></button>
+            <button type="button" data-v="family" data-per="1" aria-pressed="false"><b>Family</b><small>Gathering</small></button>
+          </div>
+        </div>
+        <div>
+          <span class="lbl" id="lblBoxes">Number of boxes</span>
+          <div class="stepper" aria-labelledby="lblBoxes">
+            <button type="button" id="minus" aria-label="Fewer boxes">-</button>
+            <output id="boxes" aria-live="polite">1</output>
+            <button type="button" id="plus" aria-label="More boxes">+</button>
+          </div>
+        </div>
+        <div class="mix">
+          <span class="lbl" style="margin-bottom:0">Box mix</span>
+          <label for="mPie"><span>Classic meat pies</span><span id="vPie">50%</span><input type="range" id="mPie" min="0" max="100" step="5" value="50"></label>
+          <label for="mBeef"><span>Beef &amp; pepper</span><span id="vBeef">25%</span><input type="range" id="mBeef" min="0" max="100" step="5" value="25"></label>
+          <label for="mRoll"><span>Sausage rolls</span><span id="vRoll">25%</span><input type="range" id="mRoll" min="0" max="100" step="5" value="25"></label>
+        </div>
+      </div>
+      <div class="est-out" aria-live="polite">
+        <span class="tag" style="color:#A89D8C">Estimate readout</span>
+        <div class="readout"><span id="total">12</span><small>items in your order</small></div>
+        <div class="out-grid">
+          <div><div class="k">Meat pies</div><div class="v" id="oPie">6</div></div>
+          <div><div class="k">Beef &amp; pepper</div><div class="v" id="oBeef">3</div></div>
+          <div><div class="k">Sausage rolls</div><div class="v" id="oRoll">3</div></div>
+          <div><div class="k">Feeds about</div><div class="v" id="oFeeds">8 people</div></div>
+        </div>
+        <p class="note" id="tip">Tip: work crews usually go 1.5 items each. Collect early, the ovens are hot from 4:30 AM.</p>
+        <a class="btn btn-primary" href="#order" id="toForm">Send this to the bakehouse</a>
+        <p class="note">Planning tool only, not a quote. Pricing and availability confirmed by Blakeney's directly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="craft">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">03 / Cross-section</div>
+      <div>
+        <h2>Cut one open. <em>That's the proof.</em></h2>
+      </div>
+    </div>
+    <div class="craft-grid">
+      <figure class="xsec rv" style="margin:0">
+        <div class="photo"><img src="images/feature.webp" width="1152" height="864" loading="lazy" alt="A beef and pepper pie cut open to show chunky slow-braised beef filling, beside flaky golden sausage rolls on baking paper"></div>
+        <span class="xsec-label l1">Flaky hand-rolled lid</span>
+        <span class="xsec-label l2">Slow-braised beef</span>
+        <span class="xsec-label l3">Sausage rolls</span>
+      </figure>
+      <div class="craft-copy rv">
+        <span class="tag">Since 1992 / Melbourne St</span>
+        <p style="font-family:var(--display);font-size:clamp(22px,2.2vw,28px);line-height:1.25;color:var(--iron);letter-spacing:-.01em">A good pie tells on itself the moment you break it. Layers that flake, a filling that holds together, gravy that stays where it belongs.</p>
+        <p>Blakeney's has been baking handmade, hand-rolled pastries in store since 1992. No shortcuts in the pastry, no rush on the fillings. Just a small East Maitland bakehouse that fires up the ovens before dawn so the Hunter gets fed properly.</p>
+        <div class="card">
+          <div class="card-row"><div class="k">Pastry</div><div class="v">Rolled by hand, in store</div></div>
+          <div class="card-row"><div class="k">Fillings</div><div class="v">Slow-braised, peppered, generous</div></div>
+          <div class="card-row"><div class="k">Bake</div><div class="v">From 4:30 AM, Monday to Friday</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps rv">
+      <article class="step">
+        <div class="ix"><span>Step 01</span><b>01</b></div>
+        <h3>Rolled In Store</h3>
+        <p>Every sheet of pastry is hand-rolled on the bench at Melbourne St. It is how it has been done here since 1992, and it is why the layers flake the way they do.</p>
+      </article>
+      <article class="step">
+        <div class="ix"><span>Step 02</span><b>02</b></div>
+        <h3>Slow-Braised Fillings</h3>
+        <p>Beef is braised low and slow until it pulls apart, then seasoned with cracked pepper. Time does the heavy lifting, so the filling is rich, not runny.</p>
+      </article>
+      <article class="step">
+        <div class="ix"><span>Step 03</span><b>03</b></div>
+        <h3>Hot From 4:30 AM</h3>
+        <p>The ovens are going before most of the Hunter is awake. Tradies, commuters and shift workers get theirs hot, straight off the tray, on the way through.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="visit">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">04 / Visit &amp; Pre-order</div>
+      <div>
+        <h2>Find the bakehouse. <em>Book the box.</em></h2>
+        <p class="sec-intro">Pull up on Melbourne St, or send a bulk smoko enquiry and the team will get back to you to confirm.</p>
+      </div>
+    </div>
+    <div class="visit-grid">
+      <div class="rv">
+        <div class="card">
+          <div class="card-row"><div class="k">Address</div><div class="v"><a href="https://www.google.com/maps/search/?api=1&amp;query=52+Melbourne+St+East+Maitland+NSW+2323" target="_blank" rel="noopener">52 Melbourne St, East Maitland NSW 2323</a></div></div>
+          <div class="card-row"><div class="k">Phone</div><div class="v"><a href="tel:0436407981">0436 407 981</a></div></div>
+          <div class="card-row"><div class="k">Email</div><div class="v"><a href="mailto:blakeneypies@outlook.com">blakeneypies@outlook.com</a></div></div>
+          <div class="card-row"><div class="k">Hours</div><div class="v">
+            <ul class="hours" id="hours">
+              <li data-d="1"><span>Monday</span><span>4:30 AM - 3:00 PM</span></li>
+              <li data-d="2"><span>Tuesday</span><span>4:30 AM - 3:00 PM</span></li>
+              <li data-d="3"><span>Wednesday</span><span>4:30 AM - 3:00 PM</span></li>
+              <li data-d="4"><span>Thursday</span><span>4:30 AM - 3:00 PM</span></li>
+              <li data-d="5"><span>Friday</span><span>4:30 AM - 3:00 PM</span></li>
+              <li data-d="6"><span>Saturday</span><span>Please call</span></li>
+              <li data-d="0"><span>Sunday</span><span>Please call</span></li>
+            </ul>
+          </div></div>
+          <div class="card-row"><div class="k">Social</div><div class="v"><a href="https://www.facebook.com/Blakeneypies" target="_blank" rel="noopener">facebook.com/Blakeneypies</a></div></div>
+        </div>
+        <div class="rating-card">
+          <div class="big">4.6</div>
+          <div>
+            <div class="stars" aria-label="4.6 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="tag">Across 216 Google reviews</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="order rv" id="order" novalidate>
+        <h3>Bulk / Smoko pre-order enquiry</h3>
+        <div class="field"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="fGroup">Order for</label>
+          <select id="fGroup" name="group">
+            <option>Work site</option><option>Sports club</option><option>Family gathering</option><option>Office / business</option><option>Other</option>
+          </select></div>
+        <div class="field"><label for="fDate">Collection date</label><input id="fDate" name="date" type="date"></div>
+        <div class="field full"><label for="fDetail">Order details</label><textarea id="fDetail" name="details" placeholder="e.g. 2 x 12 boxes, mostly beef and pepper, collect 6:00 AM"></textarea></div>
+        <p class="form-msg" id="formMsg" role="status"></p>
+        <div class="full" style="display:flex;flex-wrap:wrap;gap:12px">
+          <button class="btn btn-primary" type="submit">Send enquiry</button>
+          <a class="btn btn-ghost" href="tel:0436407981">Or call 0436 407 981</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-big">Blakeney's Pies</p>
+        <p style="margin:0;max-width:360px;font-size:14px">Handmade, hand-rolled pies and pastries baked in store in East Maitland since 1992.</p>
+      </div>
+      <div>
+        <h4>Find us</h4>
+        <ul><li>52 Melbourne St</li><li>East Maitland NSW 2323</li><li>Newcastle / Hunter</li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="tel:0436407981">0436 407 981</a></li><li><a href="mailto:blakeneypies@outlook.com">Email the bakehouse</a></li><li><a href="https://www.facebook.com/Blakeneypies" target="_blank" rel="noopener">Facebook</a></li></ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul><li>Mon-Fri: 4:30 AM - 3:00 PM</li><li>Weekends: please call</li></ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; <span id="yr">2026</span> BURKIE'S PIES PTY LTD trading as Blakeney's Pies. ABN 65 666 879 278</span>
+      <span>Preview concept crafted by <a href="https://dx8.com.au" target="_blank" rel="noopener">DX8 (dx8.com.au)</a></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="callbar" aria-label="Quick actions">
+  <a href="tel:0436407981">Call now</a>
+  <a href="#smoko">Smoko box</a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Content protection */
+  var editable = function(t){ return t && t.closest && t.closest("input, textarea, select"); };
+  document.addEventListener("contextmenu", function(e){ if(!editable(e.target)) e.preventDefault(); });
+  document.addEventListener("dragstart", function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest("img, canvas, svg, video")) e.preventDefault();
+  });
+  document.addEventListener("keydown", function(e){
+    var k = (e.key || "").toLowerCase();
+    var mod = e.ctrlKey || e.metaKey;
+    if(e.key === "F12" || e.keyCode === 123){ e.preventDefault(); return; }
+    if(mod && !e.shiftKey && !e.altKey && (k === "s" || k === "u" || k === "p")){ e.preventDefault(); return; }
+    if(e.ctrlKey && e.shiftKey && (k === "i" || k === "j" || k === "c")){ e.preventDefault(); return; }
+    if(e.metaKey && e.altKey && (k === "i" || k === "j" || k === "c" || e.code === "KeyI" || e.code === "KeyJ" || e.code === "KeyC")){ e.preventDefault(); return; }
+  });
+
+  /* East Maitland time + oven status */
+  function aest(){
+    try{
+      var p = new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(new Date());
+      var o = {}; p.forEach(function(x){ o[x.type] = x.value; });
+      var days = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+      var h = parseInt(o.hour,10) % 24, m = parseInt(o.minute,10);
+      return {d:days[o.weekday.slice(0,3)], h:h, m:m, s:(h<10?"0":"")+h+":"+(m<10?"0":"")+m};
+    }catch(err){ var n = new Date(); return {d:n.getDay(),h:n.getHours(),m:n.getMinutes(),s:n.toTimeString().slice(0,5)}; }
+  }
+  function tickClock(){
+    var t = aest();
+    var mins = t.h*60 + t.m;
+    var open = t.d >= 1 && t.d <= 5 && mins >= 270 && mins < 900;
+    var dot = document.getElementById("statusDot");
+    dot.className = "dot " + (open ? "on" : "off");
+    var txt;
+    if(open) txt = "Ovens hot";
+    else if(t.d >= 1 && t.d <= 5 && mins < 270) txt = "Opens 4:30 AM";
+    else if(t.d === 0 || t.d === 6) txt = "Weekend, call";
+    else txt = "Closed, back 4:30 AM";
+    document.getElementById("statusTxt").textContent = txt;
+    document.getElementById("frameClock").textContent = t.s + " AEST";
+    document.getElementById("rackClock").textContent = "East Maitland time " + t.s;
+    document.getElementById("frameStatus").textContent = open ? "Open now" : "Closed";
+    var li = document.querySelectorAll("#hours li");
+    li.forEach(function(x){ x.classList.toggle("today", parseInt(x.getAttribute("data-d"),10) === t.d); });
+  }
+  tickClock(); setInterval(tickClock, 30000);
+
+  /* Hero tilt */
+  var tilt = document.getElementById("tilt"), frame = document.getElementById("frame");
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(fine && !reduce){
+    tilt.addEventListener("mousemove", function(e){
+      var r = tilt.getBoundingClientRect();
+      var x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+      frame.style.transform = "rotateY(" + (x*8).toFixed(2) + "deg) rotateX(" + (-y*8).toFixed(2) + "deg)";
+    });
+    tilt.addEventListener("mouseleave", function(){ frame.style.transform = ""; });
+  }
+
+  /* Rack tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function fillPanel(panel){
+    var tray = panel.querySelector(".trays");
+    var n = parseInt(panel.getAttribute("data-fill"),10), type = panel.getAttribute("data-type");
+    tray.innerHTML = "";
+    for(var i=0;i<24;i++){
+      var d = document.createElement("span");
+      var cls = type === "mix" ? (i%3===0 ? "roll" : (i%3===1 ? "big" : "")) : (type === "pie" ? "" : type);
+      d.className = "pie " + cls;
+      tray.appendChild(d);
+      (function(el, idx){ setTimeout(function(){ if(idx < n) el.classList.add("on"); }, 40*idx); })(d, i);
+    }
+    var bar = panel.querySelector(".bar span");
+    bar.style.width = "0";
+    setTimeout(function(){ bar.style.width = panel.getAttribute("data-heat") + "%"; }, 60);
+  }
+  function select(tab, focus){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute("aria-controls"));
+      p.hidden = !on; p.classList.toggle("active", on);
+      if(on) fillPanel(p);
+    });
+    if(focus) tab.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ select(t); });
+    t.addEventListener("keydown", function(e){
+      if(e.key === "ArrowRight" || e.key === "ArrowLeft"){
+        e.preventDefault();
+        var n = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        select(tabs[n], true);
+      }
+    });
+  });
+
+  /* Estimator */
+  var size = 12, boxes = 1, per = 1.5, who = "Work site";
+  var mPie = document.getElementById("mPie"), mBeef = document.getElementById("mBeef"), mRoll = document.getElementById("mRoll");
+  function segs(id, cb){
+    var b = document.querySelectorAll("#" + id + " button");
+    b.forEach(function(x){
+      x.addEventListener("click", function(){
+        b.forEach(function(y){ y.setAttribute("aria-pressed", y === x ? "true" : "false"); });
+        cb(x); calc();
+      });
+    });
+  }
+  segs("sizeSeg", function(x){ size = parseInt(x.getAttribute("data-v"),10); });
+  segs("forSeg", function(x){ per = parseFloat(x.getAttribute("data-per")); who = x.querySelector("b").textContent; });
+  document.getElementById("minus").addEventListener("click", function(){ boxes = Math.max(1, boxes-1); calc(); });
+  document.getElementById("plus").addEventListener("click", function(){ boxes = Math.min(20, boxes+1); calc(); });
+  [mPie,mBeef,mRoll].forEach(function(r){ r.addEventListener("input", calc); });
+  var summary = "";
+  function calc(){
+    var total = size * boxes;
+    var a = +mPie.value, b = +mBeef.value, c = +mRoll.value, s = a+b+c;
+    if(s === 0){ a = b = c = 1; s = 3; }
+    var pa = Math.round(a/s*100), pb = Math.round(b/s*100), pc = 100 - pa - pb;
+    document.getElementById("vPie").textContent = pa + "%";
+    document.getElementById("vBeef").textContent = pb + "%";
+    document.getElementById("vRoll").textContent = pc + "%";
+    var np = Math.round(total*a/s), nb = Math.round(total*b/s);
+    if(np + nb > total) nb = total - np;
+    var nr = total - np - nb;
+    var feeds = Math.max(1, Math.floor(total / per));
+    document.getElementById("boxes").textContent = boxes;
+    document.getElementById("total").textContent = total;
+    document.getElementById("oPie").textContent = np;
+    document.getElementById("oBeef").textContent = nb;
+    document.getElementById("oRoll").textContent = nr;
+    document.getElementById("oFeeds").textContent = feeds + (feeds === 1 ? " person" : " people");
+    var tip = per === 1.5 ? "Tip: work crews usually go 1.5 items each. Collect early, the ovens are hot from 4:30 AM."
+      : per === 1.25 ? "Tip: after-game crowds go about 1.25 each. Mix in sausage rolls for the juniors."
+      : "Tip: for family gatherings, one each is plenty with sides. Ring ahead for a collection time.";
+    document.getElementById("tip").textContent = tip;
+    summary = boxes + " x " + size + " box" + (boxes > 1 ? "es" : "") + " (" + total + " items) for " + who.toLowerCase() + ": " + np + " meat pies, " + nb + " beef and pepper, " + nr + " sausage rolls.";
+  }
+  calc();
+  document.getElementById("toForm").addEventListener("click", function(){
+    document.getElementById("fDetail").value = summary;
+    var g = document.getElementById("fGroup");
+    for(var i=0;i<g.options.length;i++){ if(g.options[i].text.toLowerCase().indexOf(who.toLowerCase().split(" ")[0]) === 0) g.selectedIndex = i; }
+  });
+
+  /* Enquiry form */
+  document.getElementById("order").addEventListener("submit", function(e){
+    e.preventDefault();
+    var msg = document.getElementById("formMsg");
+    var n = document.getElementById("fName").value.trim(), p = document.getElementById("fPhone").value.trim();
+    if(!n || !p){ msg.textContent = "Please add your name and a phone number so the bakehouse can confirm."; return; }
+    var body = "Name: " + n + "\nPhone: " + p + "\nOrder for: " + document.getElementById("fGroup").value +
+      "\nCollection date: " + (document.getElementById("fDate").value || "TBC") + "\n\nDetails:\n" + document.getElementById("fDetail").value;
+    window.location.href = "mailto:blakeneypies@outlook.com?subject=" + encodeURIComponent("Smoko box pre-order enquiry") + "&body=" + encodeURIComponent(body);
+    msg.style.color = "#3D6B2D";
+    msg.textContent = "Opening your email app. For urgent orders, call 0436 407 981.";
+  });
+
+  /* Reveal */
+  var rv = document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } });
+    }, {threshold:.12});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add("in"); }); }
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  fillPanel(document.getElementById("p1"));
+})();
+</script>
+</body>
+</html>

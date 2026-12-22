@@ -956,13 +956,11 @@ ul, ol { list-style: none; }
 
 /* ---------- navbar Option 2 lockup: spinning Liquid Titanium 8 + static DX8 / www.dx8.com.au wordmark ---------- */
 .brand__lockup { display: flex; align-items: center; gap: 7px; flex: none; transition: opacity .2s var(--ease), filter .2s var(--ease); }
-.brand__mark-wrap { display: block; flex: none; width: 33px; height: 52px; perspective: 420px; }
-.brand__mark { display: block; width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; animation: brand8Spin 9s linear infinite; }
+.brand__mark-wrap { position: relative; display: block; flex: none; width: 33px; height: 52px; }
+.brand__mark { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: opacity .25s ease; }
+.brand__mark-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.brand__mark-wrap.is-3d .brand__mark { opacity: 0; }
 .brand__word { display: block; flex: none; width: auto; height: 56px; }
-@keyframes brand8Spin {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(360deg); }
-}
 .brand:hover .brand__lockup, .brand:focus-visible .brand__lockup { opacity: .88; filter: drop-shadow(0 0 10px rgba(79, 143, 232, .35)); }
 .brand:active .brand__lockup { opacity: .78; }
 @media (max-width: 380px) {
@@ -970,6 +968,4 @@ ul, ol { list-style: none; }
   .brand__mark-wrap { width: 26px; height: 41px; }
   .brand__word { height: 44px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .brand__mark { animation: none; }
-}
+

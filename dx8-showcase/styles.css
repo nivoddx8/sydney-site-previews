@@ -35,7 +35,7 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --sans: 'Inter', 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --nav-h: 64px;
+  --nav-h: 80px;
   --stage-h: clamp(440px, 58vh, 600px);
   /* service accent, updated by [data-svc] */
   --acc: #4f7cff;
@@ -109,7 +109,10 @@ ul, ol { list-style: none; }
 }
 .nav__inner { max-width: 1360px; height: 100%; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 10px; flex: none; min-height: 44px; }
-.brand__logo { display: block; width: auto; height: 28px; }
+.brand__pic, .foot__pic { display: block; flex: none; line-height: 0; }
+.brand__logo { display: block; width: auto; height: 56px; transition: opacity .2s var(--ease), filter .2s var(--ease); }
+.brand:hover .brand__logo, .brand:focus-visible .brand__logo { opacity: .88; filter: drop-shadow(0 0 10px rgba(79, 143, 232, .35)); }
+.brand:active .brand__logo { opacity: .78; }
 .brand__sub { font-size: var(--fs-label); letter-spacing: .18em; color: var(--mu); padding-left: 10px; border-left: 1px solid var(--hl2); }
 .nav__links { flex: 1; display: flex; justify-content: center; gap: 30px; }
 .nav__links a { font-size: 14px; color: #c3c7ce; transition: color .2s; padding: 10px 0; }
@@ -660,7 +663,7 @@ ul, ol { list-style: none; }
 .foot__in { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
 .foot__brand { display: flex; gap: 16px; align-items: flex-start; }
 .foot__brand { flex-direction: column; gap: 14px; }
-.foot__logo { display: block; width: auto; height: 36px; flex: none; }
+.foot__logo { display: block; width: auto; height: 72px; flex: none; }
 .foot__name { font-size: var(--fs-label); letter-spacing: .18em; color: var(--mu); }
 .foot__sub { margin-top: 6px; font-size: 13.5px; color: var(--mu); max-width: 320px; }
 .foot__nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; align-content: start; }
@@ -750,6 +753,7 @@ ul, ol { list-style: none; }
   .nav__links { display: none; }
   .nav__menu { display: inline-flex; }
   .nav__right { margin-left: auto; }
+  .brand__sub { display: none; }
   .bandc__inner { grid-template-columns: 1fr; gap: 32px; }
   .np { padding-left: 0; border-left: 0; }
   .panel--3 { grid-template-columns: 1fr 1fr; }
@@ -765,7 +769,7 @@ ul, ol { list-style: none; }
 
 /* ---------- mobile hero ---------- */
 @media (max-width: 719px) {
-  :root { --nav-h: 56px; }
+  :root { --nav-h: 68px; }
   .nav__inner { padding: 0 12px 0 16px; gap: 10px; }
   .brand__sub { letter-spacing: .08em; padding-left: 8px; }
   .nav__cta { min-height: 40px; padding: 0 14px; }
@@ -825,6 +829,7 @@ ul, ol { list-style: none; }
 }
 @media (max-width: 380px) {
   .brand__sub { display: none; }
+  .brand__logo { height: 44px; }
   .card { width: calc(100% - 48px); }
   .pill { font-size: 11.5px; }
   .h2 { font-size: 1.8125rem; }
@@ -947,4 +952,30 @@ ul, ol { list-style: none; }
   .anode.is-current { transform: none; }
   .web__tab:active, .chip:active, .seg__b:active, .rbtn:active, .pill:active,
   .circ:active, .tick:active, .opt:active .opt__box, .btn:active { transform: none; }
+}
+
+/* ---------- ambient Liquid Titanium 8 emblem (hero bottom-right corner) ---------- */
+.hero__emblem {
+  position: absolute; right: clamp(14px, 2.6vw, 40px); bottom: 8px; z-index: 3;
+  width: 42px; height: 64px; pointer-events: none; perspective: 520px;
+  opacity: .92; filter: drop-shadow(0 10px 22px rgba(79, 143, 232, .22));
+}
+.hero__emblem-float { width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; animation: emblemFloat 9s ease-in-out infinite; }
+.hero__emblem img { display: block; width: 100%; height: 100%; object-fit: contain; transform-style: preserve-3d; will-change: transform; animation: emblemRock 14s ease-in-out infinite; }
+.hero__emblem.is-offscreen .hero__emblem-float, .hero__emblem.is-offscreen img { animation-play-state: paused; }
+@keyframes emblemFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+@keyframes emblemRock {
+  0%, 100% { transform: rotateY(-16deg) rotateZ(-4deg); }
+  50% { transform: rotateY(16deg) rotateZ(4deg); }
+}
+@media (max-width: 900px) {
+  .hero__emblem { width: 29px; height: 44px; right: 16px; bottom: 6px; }
+  .bandc { padding-bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__emblem-float, .hero__emblem img { animation: none; }
+  .hero__emblem img { transform: rotateY(-8deg) rotateZ(-2deg); }
 }

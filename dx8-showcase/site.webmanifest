@@ -1,0 +1,14 @@
+{
+  "name": "DX8",
+  "short_name": "DX8",
+  "description": "AI systems, connected data and flagship websites for Australian teams.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#060911",
+  "theme_color": "#060911",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

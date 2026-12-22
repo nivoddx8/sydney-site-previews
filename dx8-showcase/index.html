@@ -6,8 +6,29 @@
   <title>DX8 Live Showcase · AI systems, ads, websites and data platforms · Sydney &amp; Central Coast</title>
   <meta name="description" content="See what DX8 builds, then try it. Live demos of AI system automation, AI ads and video, flagship websites and data platforms, built and tested in-house by DX8 in Sydney &amp; Central Coast." />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#08090a" />
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" sizes="any" />
+  <meta name="theme-color" content="#060911" />
+  <link rel="icon" href="./favicon.ico" sizes="48x48 32x32 16x16" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="./favicon-16.png" type="image/png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="preload" as="image" type="image/svg+xml" href="./assets/brand/dx8-url-option-2-horizontal-dark-bg.svg" fetchpriority="high" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DX8" />
+  <meta property="og:title" content="DX8 · AI systems, ads, websites and data platforms · Sydney &amp; Central Coast" />
+  <meta property="og:description" content="See what DX8 builds, then try it. Live demos of AI system automation, AI ads and video, flagship websites and data platforms, built and tested in-house by DX8 in Sydney &amp; Central Coast." />
+  <meta property="og:url" content="https://dx8.com.au/" />
+  <meta property="og:image" content="https://dx8.com.au/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="DX8 Liquid Titanium Mobius 8 mark with the DX8 wordmark and www.dx8.com.au on deep obsidian" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DX8 · AI systems, ads, websites and data platforms" />
+  <meta name="twitter:description" content="See what DX8 builds, then try it. Live demos built and tested in-house by DX8 in Sydney &amp; Central Coast." />
+  <meta name="twitter:image" content="https://dx8.com.au/og-cover.jpg" />
+  <meta name="twitter:image:alt" content="DX8 Liquid Titanium Mobius 8 mark with the DX8 wordmark and www.dx8.com.au on deep obsidian" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400..600&amp;display=swap" />
@@ -22,7 +43,7 @@
   <header class="nav" data-nav>
     <div class="nav__inner">
       <a class="brand" href="#top" aria-label="DX8">
-        <img class="brand__logo" src="./assets/dx8-logo.svg" alt="" width="87" height="28" />
+        <img class="brand__logo" src="./assets/brand/dx8-url-option-2-horizontal-dark-bg.svg" alt="" width="121" height="56" decoding="async" fetchpriority="high" />
         <span class="brand__sub mono">DATA ACCELERATE</span>
       </a>
       <nav class="nav__links" aria-label="Primary">
@@ -299,6 +320,10 @@
             </div>
           </aside>
         </div>
+      </div>
+      <!-- Ambient Liquid Titanium 8 emblem, decorative -->
+      <div class="hero__emblem" aria-hidden="true" data-emblem>
+        <div class="hero__emblem-float"><img src="./assets/brand/dx8-icon-liquid-titanium.svg" alt="" width="42" height="64" decoding="async" draggable="false" /></div>
       </div>
     </section>
 
@@ -613,7 +638,7 @@
   <footer class="foot">
     <div class="wrap foot__in">
       <div class="foot__brand">
-        <img class="foot__logo" src="./assets/dx8-logo.svg" alt="DX8" width="111" height="36" loading="lazy" />
+        <img class="foot__logo" src="./assets/brand/dx8-url-option-2-horizontal-dark-bg.svg" alt="DX8, www.dx8.com.au" width="156" height="72" loading="lazy" decoding="async" />
         <div>
           <p class="foot__name mono">DATA ACCELERATE</p>
           <p class="foot__sub">AI systems, connected data and flagship websites for Australian teams.</p>
@@ -631,5 +656,14 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var el = document.querySelector('[data-emblem]');
+      if (!el || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { el.classList.toggle('is-offscreen', !e.isIntersecting); });
+      }, { threshold: 0 }).observe(el);
+    })();
+  </script>
 </body>
 </html>

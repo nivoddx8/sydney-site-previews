@@ -963,12 +963,12 @@ ul, ol { list-style: none; }
 .brand__mark { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: opacity .25s ease; }
 .brand__mark-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .brand__mark-wrap.is-3d .brand__mark { opacity: 0; }
-.brand__word { display: block; flex: none; width: auto; height: 56px; }
+.brand__word { display: block; flex: none; width: auto; height: 48px; }
 .brand:hover .brand__lockup, .brand:focus-visible .brand__lockup { opacity: .88; filter: drop-shadow(0 0 10px rgba(79, 143, 232, .35)); }
 .brand:active .brand__lockup { opacity: .78; }
 @media (max-width: 380px) {
   .brand__lockup { gap: 5.5px; }
   .brand__mark-wrap { width: 26px; height: 41px; }
-  .brand__word { height: 44px; }
+  .brand__word { height: 37.75px; }
 }
 

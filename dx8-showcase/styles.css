@@ -959,16 +959,16 @@ ul, ol { list-style: none; }
 
 /* ---------- navbar Option 2 lockup: spinning Liquid Titanium 8 + static DX8 / www.dx8.com.au wordmark ---------- */
 .brand__lockup { display: flex; align-items: center; gap: 7px; flex: none; transition: opacity .2s var(--ease), filter .2s var(--ease); }
-.brand__mark-wrap { position: relative; display: block; flex: none; width: 33px; height: 52px; }
+.brand__mark-wrap { position: relative; display: block; flex: none; width: 28.875px; height: 45.5px; }
 .brand__mark { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: opacity .25s ease; }
 .brand__mark-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .brand__mark-wrap.is-3d .brand__mark { opacity: 0; }
-.brand__word { display: block; flex: none; width: auto; height: 48px; }
+.brand__word { display: block; flex: none; width: auto; height: 42px; }
 .brand:hover .brand__lockup, .brand:focus-visible .brand__lockup { opacity: .88; filter: drop-shadow(0 0 10px rgba(79, 143, 232, .35)); }
 .brand:active .brand__lockup { opacity: .78; }
 @media (max-width: 380px) {
   .brand__lockup { gap: 5.5px; }
-  .brand__mark-wrap { width: 26px; height: 41px; }
-  .brand__word { height: 37.75px; }
+  .brand__mark-wrap { width: 23.42px; height: 36.93px; }
+  .brand__word { height: 34px; }
 }
 

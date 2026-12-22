@@ -303,7 +303,7 @@ function createAds(root) {
   const styleBtns = $$('[data-style-btn]', root);
   const aspectBtns = $$('[data-aspect-btn]', root);
   const RATIO = { '9x16': 9 / 16, '1x1': 1, '16x9': 16 / 9 };
-  const SRC = './assets/crown-ad-preview-9x16.mp4';
+  const SRC = './assets/crown-bookkeeping-reel-v2.mp4';
   let loaded = false;
   let active = false;
   let userPaused = false;

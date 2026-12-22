@@ -13,7 +13,8 @@
   <link rel="icon" href="./favicon-16.png" type="image/png" sizes="16x16" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="./site.webmanifest" />
-  <link rel="preload" as="image" type="image/svg+xml" href="./assets/brand/dx8-url-option-2-horizontal-dark-bg.svg" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/svg+xml" href="./assets/brand/dx8-navbar-8-liquid-titanium.svg" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/svg+xml" href="./assets/brand/dx8-url-option-2-wordmark-dark-bg.svg" fetchpriority="high" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DX8" />
   <meta property="og:title" content="DX8 · AI systems, ads, websites and data platforms · Sydney &amp; Central Coast" />
@@ -43,7 +44,10 @@
   <header class="nav" data-nav>
     <div class="nav__inner">
       <a class="brand" href="#top" aria-label="DX8">
-        <img class="brand__logo" src="./assets/brand/dx8-url-option-2-horizontal-dark-bg.svg" alt="" width="121" height="56" decoding="async" fetchpriority="high" />
+        <span class="brand__lockup" aria-hidden="true">
+          <span class="brand__mark-wrap"><img class="brand__mark" src="./assets/brand/dx8-navbar-8-liquid-titanium.svg" alt="" width="33" height="52" decoding="async" fetchpriority="high" /></span>
+          <img class="brand__word" src="./assets/brand/dx8-url-option-2-wordmark-dark-bg.svg" alt="" width="79" height="56" decoding="async" fetchpriority="high" />
+        </span>
         <span class="brand__sub mono">DATA ACCELERATE</span>
       </a>
       <nav class="nav__links" aria-label="Primary">
@@ -320,10 +324,6 @@
             </div>
           </aside>
         </div>
-      </div>
-      <!-- Ambient Liquid Titanium 8 emblem, decorative -->
-      <div class="hero__emblem" aria-hidden="true" data-emblem>
-        <div class="hero__emblem-float"><img src="./assets/brand/dx8-icon-liquid-titanium.svg" alt="" width="42" height="64" decoding="async" draggable="false" /></div>
       </div>
     </section>
 
@@ -655,15 +655,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var el = document.querySelector('[data-emblem]');
-      if (!el || !('IntersectionObserver' in window)) return;
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { el.classList.toggle('is-offscreen', !e.isIntersecting); });
-      }, { threshold: 0 }).observe(el);
-    })();
-  </script>
 </body>
 </html>

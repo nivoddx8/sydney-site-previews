@@ -954,28 +954,22 @@ ul, ol { list-style: none; }
   .circ:active, .tick:active, .opt:active .opt__box, .btn:active { transform: none; }
 }
 
-/* ---------- ambient Liquid Titanium 8 emblem (hero bottom-right corner) ---------- */
-.hero__emblem {
-  position: absolute; right: clamp(14px, 2.6vw, 40px); bottom: 8px; z-index: 3;
-  width: 42px; height: 64px; pointer-events: none; perspective: 520px;
-  opacity: .92; filter: drop-shadow(0 10px 22px rgba(79, 143, 232, .22));
+/* ---------- navbar Option 2 lockup: spinning Liquid Titanium 8 + static DX8 / www.dx8.com.au wordmark ---------- */
+.brand__lockup { display: flex; align-items: center; gap: 7px; flex: none; transition: opacity .2s var(--ease), filter .2s var(--ease); }
+.brand__mark-wrap { display: block; flex: none; width: 33px; height: 52px; perspective: 420px; }
+.brand__mark { display: block; width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; animation: brand8Spin 9s linear infinite; }
+.brand__word { display: block; flex: none; width: auto; height: 56px; }
+@keyframes brand8Spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
 }
-.hero__emblem-float { width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; animation: emblemFloat 9s ease-in-out infinite; }
-.hero__emblem img { display: block; width: 100%; height: 100%; object-fit: contain; transform-style: preserve-3d; will-change: transform; animation: emblemRock 14s ease-in-out infinite; }
-.hero__emblem.is-offscreen .hero__emblem-float, .hero__emblem.is-offscreen img { animation-play-state: paused; }
-@keyframes emblemFloat {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -6px, 0); }
-}
-@keyframes emblemRock {
-  0%, 100% { transform: rotateY(-16deg) rotateZ(-4deg); }
-  50% { transform: rotateY(16deg) rotateZ(4deg); }
-}
-@media (max-width: 900px) {
-  .hero__emblem { width: 29px; height: 44px; right: 16px; bottom: 6px; }
-  .bandc { padding-bottom: 16px; }
+.brand:hover .brand__lockup, .brand:focus-visible .brand__lockup { opacity: .88; filter: drop-shadow(0 0 10px rgba(79, 143, 232, .35)); }
+.brand:active .brand__lockup { opacity: .78; }
+@media (max-width: 380px) {
+  .brand__lockup { gap: 5.5px; }
+  .brand__mark-wrap { width: 26px; height: 41px; }
+  .brand__word { height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero__emblem-float, .hero__emblem img { animation: none; }
-  .hero__emblem img { transform: rotateY(-8deg) rotateZ(-2deg); }
+  .brand__mark { animation: none; }
 }

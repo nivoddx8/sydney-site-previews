@@ -1,0 +1,4249 @@
+{
+  "brand": {
+    "name": "Sanmik Natural Food Private Limited",
+    "shortName": "Sanmik Natural Food",
+    "domain": "sanmikfood.com",
+    "email": "info@sanmikfood.com.au",
+    "phone": "+61 2 8859 0255",
+    "logo": "img/logo-white.webp",
+    "videos": {
+      "mp4": "img/hero-loop.mp4",
+      "webm": "img/hero-loop.webm",
+      "webm720": "img/hero-loop-720.webm"
+    }
+  },
+  "routes": [
+    {
+      "route": "#/",
+      "title": "Sanmik Food"
+    },
+    {
+      "route": "#/our-customers",
+      "title": "Our Customers"
+    },
+    {
+      "route": "#/our-customers/retail",
+      "title": "Retail"
+    },
+    {
+      "route": "#/our-customers/food-service",
+      "title": "Food Service"
+    },
+    {
+      "route": "#/our-customers/food-ingredients",
+      "title": "Food Ingredients"
+    },
+    {
+      "route": "#/product-categories",
+      "title": "Product Categories"
+    },
+    {
+      "route": "#/products/culinary-oils",
+      "title": "Organic Culinary Oils"
+    },
+    {
+      "route": "#/products/tropical-fruit",
+      "title": "Organic Tropical Fruit"
+    },
+    {
+      "route": "#/products/riceandgrains",
+      "title": "Organic Rice & Grains"
+    },
+    {
+      "route": "#/products/bakingcooking",
+      "title": "BAKING & COOKING"
+    },
+    {
+      "route": "#/products/sweeteners",
+      "title": "Organic Sweeteners"
+    },
+    {
+      "route": "#/products/sauces",
+      "title": "Organic Sauces"
+    },
+    {
+      "route": "#/products/marinades",
+      "title": "Organic Marinades"
+    },
+    {
+      "route": "#/products/nutsandseeds",
+      "title": "Organic Nuts & Seeds"
+    },
+    {
+      "route": "#/products/butterspreads",
+      "title": "Organic Butter & Spreads"
+    },
+    {
+      "route": "#/products/beveragesandtea",
+      "title": "Organic Beverages & Tea"
+    },
+    {
+      "route": "#/products/organic-superfood-smoothie-latte-blends",
+      "title": "Organic Superfood Smoothie & Latte Blends"
+    },
+    {
+      "route": "#/products/superfoods",
+      "title": "Organic Superfoods"
+    },
+    {
+      "route": "#/products/readytoserve",
+      "title": "Organic Ready to Serve"
+    },
+    {
+      "route": "#/products/herbs_spices",
+      "title": "Organic Herbs & Spices"
+    },
+    {
+      "route": "#/products/seasonings",
+      "title": "Organic Seasonings"
+    },
+    {
+      "route": "#/products/smallgoods",
+      "title": "Organic Small Goods"
+    },
+    {
+      "route": "#/products/breadcrumbs",
+      "title": "Organic Bread Crumbs"
+    },
+    {
+      "route": "#/products/battercoatings",
+      "title": "Organic Batter Coating"
+    },
+    {
+      "route": "#/products/organic-snacks",
+      "title": "Organic Snacks"
+    },
+    {
+      "route": "#/products/organic-desiccated-coconut-flakes",
+      "title": "Organic Desiccated Coconut Flakes"
+    },
+    {
+      "route": "#/about",
+      "title": "About Sanmik"
+    },
+    {
+      "route": "#/about/farm",
+      "title": "Farm"
+    },
+    {
+      "route": "#/about/processing",
+      "title": "Processing"
+    },
+    {
+      "route": "#/about/quality-control",
+      "title": "Quality Control"
+    },
+    {
+      "route": "#/about/certification",
+      "title": "Certifications"
+    },
+    {
+      "route": "#/about/distribution",
+      "title": "Distribution"
+    },
+    {
+      "route": "#/our-commitment",
+      "title": "Our Commitment"
+    },
+    {
+      "route": "#/contact",
+      "title": "Get in touch"
+    },
+    {
+      "route": "#/404",
+      "title": "Page not found"
+    }
+  ],
+  "home": {
+    "route": "#/",
+    "title": "Sanmik Food",
+    "h1": "Sanmik food is a world-class supplier and processor of premium quality food products",
+    "lead": "",
+    "bannerImage": "",
+    "blocks": [
+      {
+        "class": "hero",
+        "headings": [],
+        "paragraphs": [],
+        "images": [
+          {
+            "src": "img/hero-poster-960.webp",
+            "alt": "",
+            "srcset": "img/hero-poster-960.webp 960w, img/hero-poster-1600.webp 1600w, img/hero-poster-2560.webp 2560w"
+          }
+        ],
+        "lists": []
+      },
+      {
+        "class": "section",
+        "headings": [
+          {
+            "tag": "h3",
+            "text": "Customer Segments"
+          },
+          {
+            "tag": "h4",
+            "text": "Retail"
+          },
+          {
+            "tag": "h4",
+            "text": "Food Service"
+          },
+          {
+            "tag": "h4",
+            "text": "Food Ingredients"
+          }
+        ],
+        "paragraphs": [
+          "Facilitation of contract manufacturing and private label production",
+          "Products catering to the needs of modern cafés, restaurants and more",
+          "Fresh, high-quality bulk ingredients for manufacturing purposes"
+        ],
+        "images": [
+          {
+            "src": "img/seg-retail-640.webp",
+            "alt": "",
+            "srcset": "img/seg-retail-640.webp 640w, img/seg-retail-1280.webp 1280w"
+          },
+          {
+            "src": "img/seg-foodservice-640.webp",
+            "alt": "",
+            "srcset": "img/seg-foodservice-640.webp 640w, img/seg-foodservice-1280.webp 1280w"
+          },
+          {
+            "src": "img/seg-ingredients-640.webp",
+            "alt": "",
+            "srcset": "img/seg-ingredients-640.webp 640w, img/seg-ingredients-1280.webp 1280w"
+          }
+        ],
+        "lists": []
+      },
+      {
+        "class": "pm-section grain",
+        "headings": [
+          {
+            "tag": "h3",
+            "text": "Organic Herbs & Spices"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Seasonings"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Culinary Oils"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Tropical Fruit"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Nuts & Seeds"
+          }
+        ],
+        "paragraphs": [
+          "With a max of exotic and traditional flavours, Sanmik’s range of premium organic herbs and spices will add flavour to any meal or product.",
+          "Sanmik offers a wide range of organic international seasonings, perfect for retail and food service.",
+          "With a wide range of natural oils such as coconut, olive, canola and sunflower oils, all of Sanmik’s oils are organic certified.",
+          "Sanmik’s organic tropical fruit are renowned for their unique flavours. Available in either IQF or dried varieties.",
+          "Sanmik produces and processes a broad selection of premium seeds and nuts including organic cashews and chia seeds."
+        ],
+        "images": [
+          {
+            "src": "img/cut/herbs_spices-520.webp",
+            "alt": "",
+            "srcset": "img/cut/herbs_spices-520.webp 520w, img/cut/herbs_spices-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/seasonings-520.webp",
+            "alt": "",
+            "srcset": "img/cut/seasonings-520.webp 520w, img/cut/seasonings-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/culinary-oils-520.webp",
+            "alt": "",
+            "srcset": "img/cut/culinary-oils-520.webp 520w, img/cut/culinary-oils-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/tropical-fruit-520.webp",
+            "alt": "",
+            "srcset": "img/cut/tropical-fruit-520.webp 520w, img/cut/tropical-fruit-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/nutsandseeds-520.webp",
+            "alt": "",
+            "srcset": "img/cut/nutsandseeds-520.webp 520w, img/cut/nutsandseeds-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/herbs_spices-520.webp",
+            "alt": "",
+            "srcset": "img/cut/herbs_spices-520.webp 520w, img/cut/herbs_spices-1000.webp 1000w"
+          }
+        ],
+        "lists": []
+      },
+      {
+        "class": "section about-band",
+        "headings": [
+          {
+            "tag": "h2",
+            "text": "About Sanmik Food"
+          }
+        ],
+        "paragraphs": [
+          "Established in 2007, Sanmik is proudly Australian owned and possesses a wealth of experience in supplying a broad and diverse range of premium quality organic and natural food products to global customers within the food industry. Manufacturing and processing products such as dried fruit, coconut-based produce, herbs and spices, condiments, pantry-essentials and many more."
+        ],
+        "images": [],
+        "lists": []
+      },
+      {
+        "class": "rail section",
+        "headings": [
+          {
+            "tag": "h2",
+            "text": "Product Categories"
+          }
+        ],
+        "paragraphs": [],
+        "images": [
+          {
+            "src": "img/cut/culinary-oils-520.webp",
+            "alt": "",
+            "srcset": "img/cut/culinary-oils-520.webp 520w, img/cut/culinary-oils-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/tropical-fruit-520.webp",
+            "alt": "",
+            "srcset": "img/cut/tropical-fruit-520.webp 520w, img/cut/tropical-fruit-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/riceandgrains-520.webp",
+            "alt": "",
+            "srcset": "img/cut/riceandgrains-520.webp 520w, img/cut/riceandgrains-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/bakingcooking-520.webp",
+            "alt": "",
+            "srcset": "img/cut/bakingcooking-520.webp 520w, img/cut/bakingcooking-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/sweeteners-520.webp",
+            "alt": "",
+            "srcset": "img/cut/sweeteners-520.webp 520w, img/cut/sweeteners-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/sauces-520.webp",
+            "alt": "",
+            "srcset": "img/cut/sauces-520.webp 520w, img/cut/sauces-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/marinades-520.webp",
+            "alt": "",
+            "srcset": "img/cut/marinades-520.webp 520w, img/cut/marinades-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/nutsandseeds-520.webp",
+            "alt": "",
+            "srcset": "img/cut/nutsandseeds-520.webp 520w, img/cut/nutsandseeds-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/butterspreads-520.webp",
+            "alt": "",
+            "srcset": "img/cut/butterspreads-520.webp 520w, img/cut/butterspreads-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/beveragesandtea-520.webp",
+            "alt": "",
+            "srcset": "img/cut/beveragesandtea-520.webp 520w, img/cut/beveragesandtea-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/organic-superfood-smoothie-latte-blends-520.webp",
+            "alt": "Illustrative photo",
+            "srcset": "img/cut/organic-superfood-smoothie-latte-blends-520.webp 520w, img/cut/organic-superfood-smoothie-latte-blends-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/superfoods-520.webp",
+            "alt": "",
+            "srcset": "img/cut/superfoods-520.webp 520w, img/cut/superfoods-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/readytoserve-520.webp",
+            "alt": "",
+            "srcset": "img/cut/readytoserve-520.webp 520w, img/cut/readytoserve-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/herbs_spices-520.webp",
+            "alt": "",
+            "srcset": "img/cut/herbs_spices-520.webp 520w, img/cut/herbs_spices-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/seasonings-520.webp",
+            "alt": "",
+            "srcset": "img/cut/seasonings-520.webp 520w, img/cut/seasonings-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/smallgoods-520.webp",
+            "alt": "",
+            "srcset": "img/cut/smallgoods-520.webp 520w, img/cut/smallgoods-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/breadcrumbs-520.webp",
+            "alt": "",
+            "srcset": "img/cut/breadcrumbs-520.webp 520w, img/cut/breadcrumbs-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/battercoatings-520.webp",
+            "alt": "",
+            "srcset": "img/cut/battercoatings-520.webp 520w, img/cut/battercoatings-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/organic-snacks-520.webp",
+            "alt": "Illustrative photo",
+            "srcset": "img/cut/organic-snacks-520.webp 520w, img/cut/organic-snacks-1000.webp 1000w"
+          }
+        ],
+        "lists": []
+      },
+      {
+        "class": "section",
+        "headings": [
+          {
+            "tag": "h3",
+            "text": "Featured Categories"
+          },
+          {
+            "tag": "h4",
+            "text": "Beverages & Tea"
+          },
+          {
+            "tag": "h4",
+            "text": "Organic Superfoods"
+          },
+          {
+            "tag": "h4",
+            "text": "Butter & Spreads"
+          }
+        ],
+        "paragraphs": [],
+        "images": [
+          {
+            "src": "img/cut/beveragesandtea-520.webp",
+            "alt": "",
+            "srcset": "img/cut/beveragesandtea-520.webp 520w, img/cut/beveragesandtea-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/superfoods-520.webp",
+            "alt": "",
+            "srcset": "img/cut/superfoods-520.webp 520w, img/cut/superfoods-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/butterspreads-520.webp",
+            "alt": "",
+            "srcset": "img/cut/butterspreads-520.webp 520w, img/cut/butterspreads-1000.webp 1000w"
+          }
+        ],
+        "lists": []
+      },
+      {
+        "class": "cta-band grain",
+        "headings": [
+          {
+            "tag": "h2",
+            "text": "Get in touch"
+          }
+        ],
+        "paragraphs": [],
+        "images": [
+          {
+            "src": "img/bg-cta-960.webp",
+            "alt": "",
+            "srcset": "img/bg-cta-960.webp 960w, img/bg-cta-1600.webp 1600w, img/bg-cta-2560.webp 2560w"
+          }
+        ],
+        "lists": []
+      }
+    ]
+  },
+  "about": {
+    "route": "#/about",
+    "title": "About Sanmik",
+    "h1": "ABOUT SANMIK",
+    "lead": "",
+    "bannerImage": "img/ph-farm-960.webp",
+    "blocks": [
+      {
+        "class": "section",
+        "headings": [
+          {
+            "tag": "h3",
+            "text": "100% AUSTRALIAN OWNED"
+          },
+          {
+            "tag": "h3",
+            "text": "HIGH PRODUCTION STANDARDS"
+          }
+        ],
+        "paragraphs": [
+          "Established in 2007, Sanmik is proudly Australian owned and possesses a wealth of experience in supplying a broad and diverse range of premium quality organic and natural food products to global customers within the food industry. Manufacturing and processing products such as dried fruit, coconut-based produce, herbs, spices and much more.",
+          "Manufacturing and processing products such as dried fruit, coconut-based produce, herbs and spices, condiments, pantry-essentials and many more, Sanmik adhere to strict production standards that are in accordance with global and local certifications, in addition to being aligned with the company’s strong ethical, cultural and environmental principles."
+        ],
+        "images": [
+          {
+            "src": "img/about-3-900.webp",
+            "alt": "",
+            "srcset": "img/about-3-900.webp 900w"
+          },
+          {
+            "src": "img/about-4-900.webp",
+            "alt": "",
+            "srcset": "img/about-4-900.webp 900w"
+          }
+        ],
+        "lists": []
+      },
+      {
+        "class": "section",
+        "headings": [
+          {
+            "tag": "h2",
+            "text": "SANMIK’S UNIQUE POSITION"
+          }
+        ],
+        "paragraphs": [
+          "Sanmik’s unique competitive advantage stems from its ability to sustainably farm, process, control and distribute all of its products, ensuring that every stage is managed to the highest possible standards in order to produce the highest quality products at the best possible cost for global consumers."
+        ],
+        "images": [
+          {
+            "src": "img/about-4-900.webp",
+            "alt": "",
+            "srcset": "img/about-4-900.webp 900w"
+          }
+        ],
+        "lists": []
+      },
+      {
+        "class": "split grain",
+        "headings": [
+          {
+            "tag": "h2",
+            "text": "Farm"
+          },
+          {
+            "tag": "h3",
+            "text": "Sanmik owns and operates its own organic certified, GMO-free farms in Sri Lanka, the Philippines and Myanmar."
+          },
+          {
+            "tag": "h2",
+            "text": "Processing"
+          },
+          {
+            "tag": "h3",
+            "text": "Sanmik’s wholly-owned, state-of-the-art plant processes the majority of Sanmik’s produce."
+          },
+          {
+            "tag": "h2",
+            "text": "Quality Control"
+          },
+          {
+            "tag": "h3",
+            "text": "Strict quality control methods are implemented at every step of the farming, processing and packaging process to ensure a consistent quality output."
+          },
+          {
+            "tag": "h2",
+            "text": "Certifications"
+          },
+          {
+            "tag": "h3",
+            "text": "In addition to being strictly non-genetically modified and containing no artificial colours, flavours or preservatives, all of Sanmik’s products meet strict US quality standards."
+          },
+          {
+            "tag": "h2",
+            "text": "Distribution"
+          },
+          {
+            "tag": "h3",
+            "text": "Sanmik’s head office is based in Sydney, Australia from where the Australian, New Zealand and Pacific Island markets are serviced."
+          }
+        ],
+        "paragraphs": [],
+        "images": [
+          {
+            "src": "img/ph-farm-960.webp",
+            "alt": "",
+            "srcset": "img/ph-farm-960.webp 960w, img/ph-farm-1800.webp 1800w"
+          },
+          {
+            "src": "img/ph-processing-960.webp",
+            "alt": "",
+            "srcset": "img/ph-processing-960.webp 960w, img/ph-processing-1800.webp 1800w"
+          },
+          {
+            "src": "img/ph-qc-960.webp",
+            "alt": "",
+            "srcset": "img/ph-qc-960.webp 960w, img/ph-qc-1800.webp 1800w"
+          },
+          {
+            "src": "img/ph-cert-960.webp",
+            "alt": "",
+            "srcset": "img/ph-cert-960.webp 960w, img/ph-cert-1800.webp 1800w"
+          },
+          {
+            "src": "img/ph-dist-960.webp",
+            "alt": "",
+            "srcset": "img/ph-dist-960.webp 960w, img/ph-dist-1800.webp 1800w"
+          },
+          {
+            "src": "img/ph-farm-960.webp",
+            "alt": "",
+            "srcset": "img/ph-farm-960.webp 960w, img/ph-farm-1800.webp 1800w"
+          },
+          {
+            "src": "img/ph-processing-960.webp",
+            "alt": "",
+            "srcset": "img/ph-processing-960.webp 960w, img/ph-processing-1800.webp 1800w"
+          },
+          {
+            "src": "img/ph-qc-960.webp",
+            "alt": "",
+            "srcset": "img/ph-qc-960.webp 960w, img/ph-qc-1800.webp 1800w"
+          },
+          {
+            "src": "img/ph-cert-960.webp",
+            "alt": "",
+            "srcset": "img/ph-cert-960.webp 960w, img/ph-cert-1800.webp 1800w"
+          },
+          {
+            "src": "img/ph-dist-960.webp",
+            "alt": "",
+            "srcset": "img/ph-dist-960.webp 960w, img/ph-dist-1800.webp 1800w"
+          }
+        ],
+        "lists": []
+      }
+    ]
+  },
+  "aboutSubpages": {
+    "farm": {
+      "route": "#/about/farm",
+      "title": "Farm",
+      "h1": "Farm",
+      "lead": "Sanmik owns and operates its own organic certified, GMO-free farms in Sri Lanka, the Philippines and Myanmar. The company’s coconut plantation accounting for a large percentage of the agricultural output. All of Sanmik’s farms adhere to stringent agricultural standards to ensure that all produce is of the highest quality and fit for both global and local markets. PROCESSING → About Sanmik",
+      "bannerImage": "img/ph-farm-960.webp",
+      "blocks": [
+        {
+          "class": "section",
+          "headings": [
+            {
+              "tag": "h2",
+              "text": "Sanmik owns and operates its own organic certified, GMO-free farms in Sri Lanka, the Philippines and Myanmar."
+            }
+          ],
+          "paragraphs": [
+            "The company’s coconut plantation accounting for a large percentage of the agricultural output. All of Sanmik’s farms adhere to stringent agricultural standards to ensure that all produce is of the highest quality and fit for both global and local markets."
+          ],
+          "images": [
+            {
+              "src": "img/ph-farm-960.webp",
+              "alt": "",
+              "srcset": "img/ph-farm-960.webp 960w, img/ph-farm-1800.webp 1800w"
+            }
+          ],
+          "lists": []
+        }
+      ]
+    },
+    "processing": {
+      "route": "#/about/processing",
+      "title": "Processing",
+      "h1": "Processing",
+      "lead": "Sanmik’s wholly-owned, state-of-the-art plant processes the majority of Sanmik’s produce. Using the latest manufacturing technology, the plant’s strict production methodology ensures that a consistent standard and output is maintained across all stages of the process. Ensuring all production methods deliver the highest levels of quality and flavour is always the highest priority, as demonstrated by Sanmik’s use of cold-press extraction for manufacturing their highly revered coconut oils. FARM → QUALITY CONTROL → About Sanmik",
+      "bannerImage": "img/ph-processing-960.webp",
+      "blocks": [
+        {
+          "class": "section",
+          "headings": [
+            {
+              "tag": "h2",
+              "text": "Sanmik’s wholly-owned, state-of-the-art plant processes the majority of Sanmik’s produce."
+            }
+          ],
+          "paragraphs": [
+            "Using the latest manufacturing technology, the plant’s strict production methodology ensures that a consistent standard and output is maintained across all stages of the process. Ensuring all production methods deliver the highest levels of quality and flavour is always the highest priority, as demonstrated by Sanmik’s use of cold-press extraction for manufacturing their highly revered coconut oils."
+          ],
+          "images": [
+            {
+              "src": "img/ph-processing-960.webp",
+              "alt": "",
+              "srcset": "img/ph-processing-960.webp 960w, img/ph-processing-1800.webp 1800w"
+            }
+          ],
+          "lists": []
+        }
+      ]
+    },
+    "quality-control": {
+      "route": "#/about/quality-control",
+      "title": "Quality Control",
+      "h1": "Quality Control",
+      "lead": "Strict quality control methods are implemented at every step of the farming, processing and packaging process to ensure a consistent quality output. The products meet international quality standards such as BRC, HACCP and ISO22000-2005 with processes in place to run micro-biological tests if and when required by customers. All products are packed in export-ready vessels and cartons, suited to the individual products and aligned with local and global consumer expectations. PROCESSING → CERTIFICATION → About Sanmik",
+      "bannerImage": "img/ph-qc-960.webp",
+      "blocks": [
+        {
+          "class": "section",
+          "headings": [
+            {
+              "tag": "h2",
+              "text": "Strict quality control methods are implemented at every step of the farming, processing and packaging process to ensure a consistent quality output."
+            }
+          ],
+          "paragraphs": [
+            "The products meet international quality standards such as BRC, HACCP and ISO22000-2005 with processes in place to run micro-biological tests if and when required by customers. All products are packed in export-ready vessels and cartons, suited to the individual products and aligned with local and global consumer expectations."
+          ],
+          "images": [
+            {
+              "src": "img/ph-qc-960.webp",
+              "alt": "",
+              "srcset": "img/ph-qc-960.webp 960w, img/ph-qc-1800.webp 1800w"
+            }
+          ],
+          "lists": []
+        }
+      ]
+    },
+    "certification": {
+      "route": "#/about/certification",
+      "title": "Certifications",
+      "h1": "Certifications",
+      "lead": "In addition to being strictly non-genetically modified and containing no artificial colours, flavours or preservatives, all of Sanmik’s products meet strict US quality standards. The vast majority of products are inspected and certified by Control Union Certifications, including USDA Organic, ACO Organic (Australia) and LK BIO-605 Organic certification for the European Union. The majority of Sanmik’s products are also kosher certified. QUALITY CONTROL → DISTRIBUTION → About Sanmik",
+      "bannerImage": "img/ph-cert-960.webp",
+      "blocks": [
+        {
+          "class": "section",
+          "headings": [
+            {
+              "tag": "h2",
+              "text": "In addition to being strictly non-genetically modified and containing no artificial colours, flavours or preservatives, all of Sanmik’s products meet strict US quality standards."
+            }
+          ],
+          "paragraphs": [
+            "The vast majority of products are inspected and certified by Control Union Certifications, including USDA Organic, ACO Organic (Australia) and LK BIO-605 Organic certification for the European Union. The majority of Sanmik’s products are also kosher certified."
+          ],
+          "images": [
+            {
+              "src": "img/ph-cert-960.webp",
+              "alt": "",
+              "srcset": "img/ph-cert-960.webp 960w, img/ph-cert-1800.webp 1800w"
+            }
+          ],
+          "lists": []
+        }
+      ]
+    },
+    "distribution": {
+      "route": "#/about/distribution",
+      "title": "Distribution",
+      "h1": "Distribution",
+      "lead": "Sanmik’s head office is based in Sydney, Australia from where the Australian, New Zealand and Pacific Island markets are serviced. In order to service additional key global markets, Sanmik has established regional offices in Sri Lanka, the Philippines, China, Vietnam, Indonesia, Myanmar and South Korea. This global network of offices allows for the company to meet local demand around speed to market, local product and market knowledge as well as allowing for product development initiatives in response to local demands. Certification → About Sanmik",
+      "bannerImage": "img/ph-dist-960.webp",
+      "blocks": [
+        {
+          "class": "section",
+          "headings": [
+            {
+              "tag": "h2",
+              "text": "Sanmik’s head office is based in Sydney, Australia from where the Australian, New Zealand and Pacific Island markets are serviced."
+            }
+          ],
+          "paragraphs": [
+            "In order to service additional key global markets, Sanmik has established regional offices in Sri Lanka, the Philippines, China, Vietnam, Indonesia, Myanmar and South Korea. This global network of offices allows for the company to meet local demand around speed to market, local product and market knowledge as well as allowing for product development initiatives in response to local demands."
+          ],
+          "images": [
+            {
+              "src": "img/ph-dist-960.webp",
+              "alt": "",
+              "srcset": "img/ph-dist-960.webp 960w, img/ph-dist-1800.webp 1800w"
+            }
+          ],
+          "lists": []
+        }
+      ]
+    }
+  },
+  "customers": {
+    "route": "#/our-customers",
+    "title": "Our Customers",
+    "h1": "Our Customers",
+    "lead": "From its head office in Sydney, Australia and many other global locations, Sanmik works with three key vertical customer segments to supply products that meet and exceed standards and expectations",
+    "bannerImage": "img/retail-hero-960.webp",
+    "blocks": [
+      {
+        "class": "section",
+        "headings": [
+          {
+            "tag": "h2",
+            "text": "Our Customers"
+          },
+          {
+            "tag": "h3",
+            "text": "Retail"
+          },
+          {
+            "tag": "h3",
+            "text": "Food Service"
+          },
+          {
+            "tag": "h3",
+            "text": "Food Ingredients"
+          }
+        ],
+        "paragraphs": [
+          "From its head office in Sydney, Australia and many other global locations, Sanmik works with three key vertical customer segments to supply products that meet and exceed standards and expectations",
+          "Facilitation of contract manufacturing and private label production",
+          "Products catering to the needs of modern cafés, restaurants and more",
+          "Fresh, high-quality bulk ingredients for manufacturing purposes"
+        ],
+        "images": [
+          {
+            "src": "img/seg-retail-640.webp",
+            "alt": "",
+            "srcset": "img/seg-retail-640.webp 640w, img/seg-retail-1280.webp 1280w"
+          },
+          {
+            "src": "img/seg-foodservice-640.webp",
+            "alt": "",
+            "srcset": "img/seg-foodservice-640.webp 640w, img/seg-foodservice-1280.webp 1280w"
+          },
+          {
+            "src": "img/seg-ingredients-640.webp",
+            "alt": "",
+            "srcset": "img/seg-ingredients-640.webp 640w, img/seg-ingredients-1280.webp 1280w"
+          }
+        ],
+        "lists": []
+      }
+    ]
+  },
+  "customerSubpages": {
+    "retail": {
+      "route": "#/our-customers/retail",
+      "title": "Retail",
+      "h1": "Retail",
+      "lead": "Underpinned by its agricultural expertise, capabilities, farms, processing plants and quality control methodology, Sanmik facilitates contract manufacturing and private label production services for many of its global partners. Sanmik not only provides its global partners with access to their entire rage of products but they also assist them with product development in order to meet local demands for specialised production.",
+      "bannerImage": "img/retail-hero-960.webp",
+      "blocks": [
+        {
+          "class": "section",
+          "headings": [
+            {
+              "tag": "h2",
+              "text": "Retail Food Categories"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Culinary Oils →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Tropical Fruit →"
+            },
+            {
+              "tag": "h3",
+              "text": "Baking & Cooking →"
+            },
+            {
+              "tag": "h3",
+              "text": "Butter & Spreads →"
+            },
+            {
+              "tag": "h3",
+              "text": "Rice & Grains →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Nuts & Seeds →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Marinades →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Sweeteners →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Sauces →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Beverages & Tea →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Superfoods →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Ready to Serve →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Bread Crumbs →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Small Goods →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Batter Coatings →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Herbs & Spices →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Seasonings →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Superfood Smoothie & Latte Blends →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Snacks →"
+            }
+          ],
+          "paragraphs": [
+            "Underpinned by its agricultural expertise, capabilities, farms, processing plants and quality control methodology, Sanmik facilitates contract manufacturing and private label production services for many of its global partners. Sanmik not only provides its global partners with access to their entire rage of products but they also assist them with product development in order to meet local demands for specialised production.",
+            "Illustrative photo",
+            "Illustrative photo"
+          ],
+          "images": [
+            {
+              "src": "img/cut/culinary-oils-520.webp",
+              "alt": "",
+              "srcset": "img/cut/culinary-oils-520.webp 520w, img/cut/culinary-oils-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/tropical-fruit-520.webp",
+              "alt": "",
+              "srcset": "img/cut/tropical-fruit-520.webp 520w, img/cut/tropical-fruit-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/bakingcooking-520.webp",
+              "alt": "",
+              "srcset": "img/cut/bakingcooking-520.webp 520w, img/cut/bakingcooking-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/butterspreads-520.webp",
+              "alt": "",
+              "srcset": "img/cut/butterspreads-520.webp 520w, img/cut/butterspreads-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/riceandgrains-520.webp",
+              "alt": "",
+              "srcset": "img/cut/riceandgrains-520.webp 520w, img/cut/riceandgrains-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/nutsandseeds-520.webp",
+              "alt": "",
+              "srcset": "img/cut/nutsandseeds-520.webp 520w, img/cut/nutsandseeds-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/marinades-520.webp",
+              "alt": "",
+              "srcset": "img/cut/marinades-520.webp 520w, img/cut/marinades-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/sweeteners-520.webp",
+              "alt": "",
+              "srcset": "img/cut/sweeteners-520.webp 520w, img/cut/sweeteners-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/sauces-520.webp",
+              "alt": "",
+              "srcset": "img/cut/sauces-520.webp 520w, img/cut/sauces-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/beveragesandtea-520.webp",
+              "alt": "",
+              "srcset": "img/cut/beveragesandtea-520.webp 520w, img/cut/beveragesandtea-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/superfoods-520.webp",
+              "alt": "",
+              "srcset": "img/cut/superfoods-520.webp 520w, img/cut/superfoods-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/readytoserve-520.webp",
+              "alt": "",
+              "srcset": "img/cut/readytoserve-520.webp 520w, img/cut/readytoserve-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/breadcrumbs-520.webp",
+              "alt": "",
+              "srcset": "img/cut/breadcrumbs-520.webp 520w, img/cut/breadcrumbs-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/smallgoods-520.webp",
+              "alt": "",
+              "srcset": "img/cut/smallgoods-520.webp 520w, img/cut/smallgoods-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/battercoatings-520.webp",
+              "alt": "",
+              "srcset": "img/cut/battercoatings-520.webp 520w, img/cut/battercoatings-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/herbs_spices-520.webp",
+              "alt": "",
+              "srcset": "img/cut/herbs_spices-520.webp 520w, img/cut/herbs_spices-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/seasonings-520.webp",
+              "alt": "",
+              "srcset": "img/cut/seasonings-520.webp 520w, img/cut/seasonings-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/organic-superfood-smoothie-latte-blends-520.webp",
+              "alt": "Illustrative photo",
+              "srcset": "img/cut/organic-superfood-smoothie-latte-blends-520.webp 520w, img/cut/organic-superfood-smoothie-latte-blends-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/organic-snacks-520.webp",
+              "alt": "Illustrative photo",
+              "srcset": "img/cut/organic-snacks-520.webp 520w, img/cut/organic-snacks-1000.webp 1000w"
+            }
+          ],
+          "lists": []
+        }
+      ]
+    },
+    "food-service": {
+      "route": "#/our-customers/food-service",
+      "title": "Food Service",
+      "h1": "Food Service",
+      "lead": "With a comprehensive range of coconut products, dried fruit, seasonings, marinades, pantry-essentials, bread crumbs and more, Sanmik’s food service division supplies a range of products that cater to the needs of modern cafés, restaurants, catering businesses, institutions, canteens and other establishments where food is prepared for general consumption.",
+      "bannerImage": "img/seg-foodservice-640.webp",
+      "blocks": [
+        {
+          "class": "section",
+          "headings": [
+            {
+              "tag": "h2",
+              "text": "Food Service Categories"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Culinary Oils →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Tropical Fruit →"
+            },
+            {
+              "tag": "h3",
+              "text": "Baking & Cooking →"
+            },
+            {
+              "tag": "h3",
+              "text": "Butter & Spreads →"
+            },
+            {
+              "tag": "h3",
+              "text": "Rice & Grains →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Nuts & Seeds →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Marinades →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Sweeteners →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Sauces →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Beverages & Tea →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Superfoods →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Ready to Serve →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Bread Crumbs →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Small Goods →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Batter Coatings →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Herbs & Spices →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Seasonings →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Superfood Smoothie & Latte Blends →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Snacks →"
+            }
+          ],
+          "paragraphs": [
+            "With a comprehensive range of coconut products, dried fruit, seasonings, marinades, pantry-essentials, bread crumbs and more, Sanmik’s food service division supplies a range of products that cater to the needs of modern cafés, restaurants, catering businesses, institutions, canteens and other establishments where food is prepared for general consumption.",
+            "Illustrative photo",
+            "Illustrative photo"
+          ],
+          "images": [
+            {
+              "src": "img/cut/culinary-oils-520.webp",
+              "alt": "",
+              "srcset": "img/cut/culinary-oils-520.webp 520w, img/cut/culinary-oils-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/tropical-fruit-520.webp",
+              "alt": "",
+              "srcset": "img/cut/tropical-fruit-520.webp 520w, img/cut/tropical-fruit-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/bakingcooking-520.webp",
+              "alt": "",
+              "srcset": "img/cut/bakingcooking-520.webp 520w, img/cut/bakingcooking-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/butterspreads-520.webp",
+              "alt": "",
+              "srcset": "img/cut/butterspreads-520.webp 520w, img/cut/butterspreads-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/riceandgrains-520.webp",
+              "alt": "",
+              "srcset": "img/cut/riceandgrains-520.webp 520w, img/cut/riceandgrains-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/nutsandseeds-520.webp",
+              "alt": "",
+              "srcset": "img/cut/nutsandseeds-520.webp 520w, img/cut/nutsandseeds-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/marinades-520.webp",
+              "alt": "",
+              "srcset": "img/cut/marinades-520.webp 520w, img/cut/marinades-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/sweeteners-520.webp",
+              "alt": "",
+              "srcset": "img/cut/sweeteners-520.webp 520w, img/cut/sweeteners-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/sauces-520.webp",
+              "alt": "",
+              "srcset": "img/cut/sauces-520.webp 520w, img/cut/sauces-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/beveragesandtea-520.webp",
+              "alt": "",
+              "srcset": "img/cut/beveragesandtea-520.webp 520w, img/cut/beveragesandtea-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/superfoods-520.webp",
+              "alt": "",
+              "srcset": "img/cut/superfoods-520.webp 520w, img/cut/superfoods-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/readytoserve-520.webp",
+              "alt": "",
+              "srcset": "img/cut/readytoserve-520.webp 520w, img/cut/readytoserve-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/breadcrumbs-520.webp",
+              "alt": "",
+              "srcset": "img/cut/breadcrumbs-520.webp 520w, img/cut/breadcrumbs-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/smallgoods-520.webp",
+              "alt": "",
+              "srcset": "img/cut/smallgoods-520.webp 520w, img/cut/smallgoods-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/battercoatings-520.webp",
+              "alt": "",
+              "srcset": "img/cut/battercoatings-520.webp 520w, img/cut/battercoatings-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/herbs_spices-520.webp",
+              "alt": "",
+              "srcset": "img/cut/herbs_spices-520.webp 520w, img/cut/herbs_spices-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/seasonings-520.webp",
+              "alt": "",
+              "srcset": "img/cut/seasonings-520.webp 520w, img/cut/seasonings-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/organic-superfood-smoothie-latte-blends-520.webp",
+              "alt": "Illustrative photo",
+              "srcset": "img/cut/organic-superfood-smoothie-latte-blends-520.webp 520w, img/cut/organic-superfood-smoothie-latte-blends-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/organic-snacks-520.webp",
+              "alt": "Illustrative photo",
+              "srcset": "img/cut/organic-snacks-520.webp 520w, img/cut/organic-snacks-1000.webp 1000w"
+            }
+          ],
+          "lists": []
+        }
+      ]
+    },
+    "food-ingredients": {
+      "route": "#/our-customers/food-ingredients",
+      "title": "Food Ingredients",
+      "h1": "Food Ingredients",
+      "lead": "As a manufacturer itself, Sanmik understands the importance of fresh, high-quality ingredients and their bulk ingredients are supplied to manufacturers with that in mind. Sanmik’s stringent quality control measures ensure that all ingredients are inspected and ready for further manufacturing.",
+      "bannerImage": "img/ing-bg-960.webp",
+      "blocks": [
+        {
+          "class": "section",
+          "headings": [
+            {
+              "tag": "h2",
+              "text": "Food Ingredients Categories"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Culinary Oils →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Tropical Fruit →"
+            },
+            {
+              "tag": "h3",
+              "text": "Baking & Cooking →"
+            },
+            {
+              "tag": "h3",
+              "text": "Butter & Spreads →"
+            },
+            {
+              "tag": "h3",
+              "text": "Rice & Grains →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Nuts & Seeds →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Marinades →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Sweeteners →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Sauces →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Beverages & Tea →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Superfoods →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Ready to Serve →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Bread Crumbs →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Small Goods →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Batter Coatings →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Herbs & Spices →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Seasonings →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Superfood Smoothie & Latte Blends →"
+            },
+            {
+              "tag": "h3",
+              "text": "Organic Snacks →"
+            }
+          ],
+          "paragraphs": [
+            "As a manufacturer itself, Sanmik understands the importance of fresh, high-quality ingredients and their bulk ingredients are supplied to manufacturers with that in mind. Sanmik’s stringent quality control measures ensure that all ingredients are inspected and ready for further manufacturing.",
+            "Illustrative photo",
+            "Illustrative photo"
+          ],
+          "images": [
+            {
+              "src": "img/cut/culinary-oils-520.webp",
+              "alt": "",
+              "srcset": "img/cut/culinary-oils-520.webp 520w, img/cut/culinary-oils-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/tropical-fruit-520.webp",
+              "alt": "",
+              "srcset": "img/cut/tropical-fruit-520.webp 520w, img/cut/tropical-fruit-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/bakingcooking-520.webp",
+              "alt": "",
+              "srcset": "img/cut/bakingcooking-520.webp 520w, img/cut/bakingcooking-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/butterspreads-520.webp",
+              "alt": "",
+              "srcset": "img/cut/butterspreads-520.webp 520w, img/cut/butterspreads-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/riceandgrains-520.webp",
+              "alt": "",
+              "srcset": "img/cut/riceandgrains-520.webp 520w, img/cut/riceandgrains-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/nutsandseeds-520.webp",
+              "alt": "",
+              "srcset": "img/cut/nutsandseeds-520.webp 520w, img/cut/nutsandseeds-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/marinades-520.webp",
+              "alt": "",
+              "srcset": "img/cut/marinades-520.webp 520w, img/cut/marinades-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/sweeteners-520.webp",
+              "alt": "",
+              "srcset": "img/cut/sweeteners-520.webp 520w, img/cut/sweeteners-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/sauces-520.webp",
+              "alt": "",
+              "srcset": "img/cut/sauces-520.webp 520w, img/cut/sauces-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/beveragesandtea-520.webp",
+              "alt": "",
+              "srcset": "img/cut/beveragesandtea-520.webp 520w, img/cut/beveragesandtea-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/superfoods-520.webp",
+              "alt": "",
+              "srcset": "img/cut/superfoods-520.webp 520w, img/cut/superfoods-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/readytoserve-520.webp",
+              "alt": "",
+              "srcset": "img/cut/readytoserve-520.webp 520w, img/cut/readytoserve-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/breadcrumbs-520.webp",
+              "alt": "",
+              "srcset": "img/cut/breadcrumbs-520.webp 520w, img/cut/breadcrumbs-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/smallgoods-520.webp",
+              "alt": "",
+              "srcset": "img/cut/smallgoods-520.webp 520w, img/cut/smallgoods-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/battercoatings-520.webp",
+              "alt": "",
+              "srcset": "img/cut/battercoatings-520.webp 520w, img/cut/battercoatings-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/herbs_spices-520.webp",
+              "alt": "",
+              "srcset": "img/cut/herbs_spices-520.webp 520w, img/cut/herbs_spices-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/seasonings-520.webp",
+              "alt": "",
+              "srcset": "img/cut/seasonings-520.webp 520w, img/cut/seasonings-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/organic-superfood-smoothie-latte-blends-520.webp",
+              "alt": "Illustrative photo",
+              "srcset": "img/cut/organic-superfood-smoothie-latte-blends-520.webp 520w, img/cut/organic-superfood-smoothie-latte-blends-1000.webp 1000w"
+            },
+            {
+              "src": "img/cut/organic-snacks-520.webp",
+              "alt": "Illustrative photo",
+              "srcset": "img/cut/organic-snacks-520.webp 520w, img/cut/organic-snacks-1000.webp 1000w"
+            }
+          ],
+          "lists": []
+        }
+      ]
+    }
+  },
+  "commitment": {
+    "route": "#/our-commitment",
+    "title": "Our Commitment",
+    "h1": "Our Commitment",
+    "lead": "",
+    "bannerImage": "img/ph-farm-960.webp",
+    "blocks": [
+      {
+        "class": "section",
+        "headings": [],
+        "paragraphs": [
+          "At Sanmik, we believe every act, great and small, has the power to create a positive change in the world. Sustainability and social responsibility are at the heart of everything we do. It’s not just a mission statement; they’re woven into the very essence of who we are.",
+          "We’re proud to support the United Nations Sustainable Development Goals (opens in a new tab), United Nations Global Compact (opens in a new tab), Modern Slavery Act (opens in a new tab), and Regenerative Organic Agriculture (opens in a new tab) . These pillars are the cornerstones of our business; we integrate them into every aspect of our operations to create a thriving planet for all.",
+          "Our products are more than what meets the eye and your taste buds. They embody our commitment to regenerative farming, sustainable manufacturing, empowering small farms and social welfare initiatives for the communities on the beautiful island of Sri Lanka.",
+          "We go beyond organic, aligning with these core principles, so we may only leave meaningful footprints with every product we create.",
+          "This journey isn’t ours alone. We invite you to be a part of it! Together, with you, we move forward creating a lasting impact for a greener world.",
+          "Join Us. Let’s Make a Difference, Together!"
+        ],
+        "images": [],
+        "lists": []
+      },
+      {
+        "class": "section",
+        "headings": [
+          {
+            "tag": "h3",
+            "text": "UN SUSTAINABLE DEVELOPMENT GOALS"
+          },
+          {
+            "tag": "h3",
+            "text": "UN GLOBAL COMPACT"
+          },
+          {
+            "tag": "h3",
+            "text": "MODERN SLAVERY ACT"
+          },
+          {
+            "tag": "h3",
+            "text": "REGENERATIVE ORGANIC AGRICULTURE"
+          }
+        ],
+        "paragraphs": [
+          "UNSDGs largely inspire our sustainability framework. Facing challenges together means we all must act collectively. By setting our goals with the SDGs in mind, we aspire to contribute meaningfully to the shared mission of the global community.",
+          "We respect human rights and fair work across our value chain. Complying with SMETA, we make sure all our employees enjoy a safe, non-discriminating environment built of honesty and fairness. Through open communication of our policies and leading with compassion, we foster a community, one where everyone feels valued and respected.",
+          "We maintain a zero-tolerance policy for forced labour, slavery, and human trafficking. We understand the risks associated with modern slavery and actively partner with suppliers to identify and address them. In all things, we respect human rights and prioritise ethical conduct.",
+          "Our commitment to organic agriculture has always been rooted in a deep respect for Mother Nature. Now, we’re blossoming further, embracing regenerative practices that nourish the soil and foster biodiversity. Our entire supply chain is proudly cruelty-free; we steadfastly reject any form of animal labour. We not only nurture the environment but also empower dedicated farmers we partner with."
+        ],
+        "images": [
+          {
+            "src": "img/our-commitment-2-900.webp",
+            "alt": "",
+            "srcset": "img/our-commitment-2-900.webp 900w"
+          },
+          {
+            "src": "img/our-commitment-3-900.webp",
+            "alt": "",
+            "srcset": "img/our-commitment-3-900.webp 900w"
+          },
+          {
+            "src": "img/our-commitment-4-900.webp",
+            "alt": "",
+            "srcset": "img/our-commitment-4-900.webp 900w"
+          },
+          {
+            "src": "img/our-commitment-5-900.webp",
+            "alt": "",
+            "srcset": "img/our-commitment-5-900.webp 900w"
+          }
+        ],
+        "lists": []
+      },
+      {
+        "class": "section dark grain",
+        "headings": [
+          {
+            "tag": "h2",
+            "text": "Every Bite, A Bridge of Thank You!"
+          }
+        ],
+        "paragraphs": [
+          "With us, you’re not just making a delicious choice; every purchase you make is an appreciation for our planet and communities.",
+          "We connect you to the farmers who poured their heart and soul into growing ingredients. Imagine sun-kissed hands nurturing each seed, laughter echoing under the sun, and the immense pride that fills every harvest. Every mouthful you savour is not just the goodness of Nature, but a heartfelt “thank you” whispered by our farmers.",
+          "With every bite, we plant a seed of hope; it’s also a seed of gratitude for our planet and a seed of empowerment for our communities, weaving a brighter tomorrow for all. Join us!"
+        ],
+        "images": [
+          {
+            "src": "img/our-commitment-6-900.webp",
+            "alt": "Thank you for helping shape our lives",
+            "srcset": "img/our-commitment-6-900.webp 900w"
+          }
+        ],
+        "lists": []
+      }
+    ]
+  },
+  "contact": {
+    "route": "#/contact",
+    "title": "Get in touch",
+    "h1": "Get in touch",
+    "lead": "",
+    "bannerImage": "img/ing-bg-960.webp",
+    "blocks": [
+      {
+        "class": "section",
+        "headings": [
+          {
+            "tag": "h2",
+            "text": "Head Office"
+          },
+          {
+            "tag": "h2",
+            "text": "Other Offices"
+          },
+          {
+            "tag": "h2",
+            "text": "Main Processing Plant"
+          },
+          {
+            "tag": "h2",
+            "text": "Sri Lanka"
+          },
+          {
+            "tag": "h2",
+            "text": "China"
+          },
+          {
+            "tag": "h2",
+            "text": "Philippines"
+          },
+          {
+            "tag": "h2",
+            "text": "Japan"
+          },
+          {
+            "tag": "h2",
+            "text": "Send a message"
+          }
+        ],
+        "paragraphs": [
+          "30 Brighton Drive, Bella Vista, NSW 2153, Australia P: +61 2 8859 0255 F: +61 2 8859 0399 W: www.sanmikfood.com.au E: info@sanmikfood.com.au",
+          "Sanmik Natural Food UK Ltd Landmark House, Station road, Cheadle Hulme, Cheshire, SK8 7BS United Kingdom P: +44 78 3452 9452 E: info@sanmikfood.com",
+          "SANMIK NATURAL FOOD NEW ZEALAND LIMITED 184 Bucklands Beach Road, Bucklands Beach, Auckland, 2012, NZ E: aht@sanmikfood.co.nz",
+          "1D Nalapaha, Divulapitiya, Sri Lanka",
+          "Sanmik Food Pvt Ltd Sanmik Plantation Pvt Ltd Sanmik Tropical Food Pvt Ltd Sanmik Bingiriya Pvt Ltd Sanmik Printing & Packaging Pvt Ltd",
+          "E: info@sanmikfood.com",
+          "Sanmik Natural Food Co., LTD",
+          "Sanmik Natural Food Philippines Inc",
+          "E: info@sanmikfood.com",
+          "SANMIK FOOD JAPAN CO., LTD.",
+          "Highness Shinkawasaki 402, 7-7 Yagami, Saiwai-ku, Kawasaki-shi, Kanagawa Prefecture",
+          "E: info@sanmikfood.co.jp",
+          "This opens your email app with your message addressed to info@sanmikfood.com.au, ready to send."
+        ],
+        "images": [],
+        "lists": []
+      }
+    ],
+    "officesRaw": [
+      "Head Office | 30 Brighton Drive, Bella Vista, | NSW 2153, Australia | P: | +61 2 8859 0255 | F: | +61 2 8859 0399 | W: | www.sanmikfood.com.au | E: | info@sanmikfood.com.au",
+      "Other Offices | Sanmik Natural Food UK Ltd | Landmark House, | Station road, Cheadle Hulme, | Cheshire, SK8 7BS | United Kingdom | P: | +44 78 3452 9452 | E: | info@sanmikfood.com | SANMIK NATURAL FOOD NEW ZEALAND LIMITED | 184 Bucklands Beach Road, | Bucklands Beach, Auckland, 2012, NZ | E: | aht@sanmikfood.co.nz",
+      "Main Processing Plant | 1D Nalapaha, Divulapitiya, Sri Lanka",
+      "Sri Lanka | Sanmik Food Pvt Ltd | Sanmik Plantation Pvt Ltd | Sanmik Tropical Food Pvt Ltd | Sanmik Bingiriya Pvt Ltd | Sanmik Printing & Packaging Pvt Ltd | E: | info@sanmikfood.com",
+      "China | Sanmik Natural Food Co., LTD",
+      "Philippines | Sanmik Natural Food Philippines Inc | E: | info@sanmikfood.com",
+      "Japan | SANMIK FOOD JAPAN CO., LTD. | Highness Shinkawasaki 402, 7-7 Yagami, Saiwai-ku, Kawasaki-shi, Kanagawa Prefecture | E: | info@sanmikfood.co.jp"
+    ]
+  },
+  "productCategoriesPage": {
+    "route": "#/product-categories",
+    "title": "Product Categories",
+    "h1": "Product Categories",
+    "lead": "With a comprehensive range of coconut products, dried fruit, seasonings, marinades, pantry-essentials, bread crumbs and more, Sanmik’s food service division supplies a range of products that cater to the needs of modern cafés, restaurants, catering businesses, institutions, canteens and other establishments where food is prepared for general consumption.",
+    "bannerImage": "img/bg-products-960.webp",
+    "blocks": [
+      {
+        "class": "section",
+        "headings": [
+          {
+            "tag": "h2",
+            "text": "Food Service Categories"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Culinary Oils →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Tropical Fruit →"
+          },
+          {
+            "tag": "h3",
+            "text": "Baking & Cooking →"
+          },
+          {
+            "tag": "h3",
+            "text": "Butter & Spreads →"
+          },
+          {
+            "tag": "h3",
+            "text": "Rice & Grains →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Nuts & Seeds →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Marinades →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Sweeteners →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Sauces →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Beverages & Tea →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Superfoods →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Ready to Serve →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Bread Crumbs →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Small Goods →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Batter Coatings →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Herbs & Spices →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Seasonings →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Superfood Smoothie & Latte Blends →"
+          },
+          {
+            "tag": "h3",
+            "text": "Organic Snacks →"
+          }
+        ],
+        "paragraphs": [
+          "With a comprehensive range of coconut products, dried fruit, seasonings, marinades, pantry-essentials, bread crumbs and more, Sanmik’s food service division supplies a range of products that cater to the needs of modern cafés, restaurants, catering businesses, institutions, canteens and other establishments where food is prepared for general consumption.",
+          "Illustrative photo",
+          "Illustrative photo"
+        ],
+        "images": [
+          {
+            "src": "img/cut/culinary-oils-520.webp",
+            "alt": "",
+            "srcset": "img/cut/culinary-oils-520.webp 520w, img/cut/culinary-oils-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/tropical-fruit-520.webp",
+            "alt": "",
+            "srcset": "img/cut/tropical-fruit-520.webp 520w, img/cut/tropical-fruit-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/bakingcooking-520.webp",
+            "alt": "",
+            "srcset": "img/cut/bakingcooking-520.webp 520w, img/cut/bakingcooking-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/butterspreads-520.webp",
+            "alt": "",
+            "srcset": "img/cut/butterspreads-520.webp 520w, img/cut/butterspreads-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/riceandgrains-520.webp",
+            "alt": "",
+            "srcset": "img/cut/riceandgrains-520.webp 520w, img/cut/riceandgrains-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/nutsandseeds-520.webp",
+            "alt": "",
+            "srcset": "img/cut/nutsandseeds-520.webp 520w, img/cut/nutsandseeds-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/marinades-520.webp",
+            "alt": "",
+            "srcset": "img/cut/marinades-520.webp 520w, img/cut/marinades-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/sweeteners-520.webp",
+            "alt": "",
+            "srcset": "img/cut/sweeteners-520.webp 520w, img/cut/sweeteners-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/sauces-520.webp",
+            "alt": "",
+            "srcset": "img/cut/sauces-520.webp 520w, img/cut/sauces-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/beveragesandtea-520.webp",
+            "alt": "",
+            "srcset": "img/cut/beveragesandtea-520.webp 520w, img/cut/beveragesandtea-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/superfoods-520.webp",
+            "alt": "",
+            "srcset": "img/cut/superfoods-520.webp 520w, img/cut/superfoods-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/readytoserve-520.webp",
+            "alt": "",
+            "srcset": "img/cut/readytoserve-520.webp 520w, img/cut/readytoserve-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/breadcrumbs-520.webp",
+            "alt": "",
+            "srcset": "img/cut/breadcrumbs-520.webp 520w, img/cut/breadcrumbs-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/smallgoods-520.webp",
+            "alt": "",
+            "srcset": "img/cut/smallgoods-520.webp 520w, img/cut/smallgoods-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/battercoatings-520.webp",
+            "alt": "",
+            "srcset": "img/cut/battercoatings-520.webp 520w, img/cut/battercoatings-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/herbs_spices-520.webp",
+            "alt": "",
+            "srcset": "img/cut/herbs_spices-520.webp 520w, img/cut/herbs_spices-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/seasonings-520.webp",
+            "alt": "",
+            "srcset": "img/cut/seasonings-520.webp 520w, img/cut/seasonings-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/organic-superfood-smoothie-latte-blends-520.webp",
+            "alt": "Illustrative photo",
+            "srcset": "img/cut/organic-superfood-smoothie-latte-blends-520.webp 520w, img/cut/organic-superfood-smoothie-latte-blends-1000.webp 1000w"
+          },
+          {
+            "src": "img/cut/organic-snacks-520.webp",
+            "alt": "Illustrative photo",
+            "srcset": "img/cut/organic-snacks-520.webp 520w, img/cut/organic-snacks-1000.webp 1000w"
+          }
+        ],
+        "lists": []
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "culinary-oils",
+      "route": "#/products/culinary-oils",
+      "title": "Organic Culinary Oils",
+      "h1": "Organic Culinary Oils",
+      "intro": "With a wide range of natural oils such as coconut, olive, canola and sunflower oils, all of Sanmik’s oils are organic certified.",
+      "image520": "img/cut/culinary-oils-520.webp",
+      "image1000": "img/cut/culinary-oils-1000.webp",
+      "productCount": 7,
+      "products": [
+        {
+          "name": "Organic Virgin Coconut Oil",
+          "fmcg": [
+            "300g Jar",
+            "500mL Jar",
+            "700mL Jar",
+            "1L Jar"
+          ],
+          "bulk": [
+            "5L Pail",
+            "10L Pail",
+            "20L Pail 950L IBC"
+          ]
+        },
+        {
+          "name": "Organic Purified & Deodorised Coconut Oil",
+          "fmcg": [
+            "300g Jar",
+            "500mL Jar",
+            "700mL Jar",
+            "1L Jar"
+          ],
+          "bulk": [
+            "5L Pail",
+            "10L Pail",
+            "20L Pail",
+            "950L IBC"
+          ]
+        },
+        {
+          "name": "Organic MCT Coconut Oil",
+          "fmcg": [
+            "250mL Bottle",
+            "500mL Bottle"
+          ],
+          "bulk": [
+            "5L Pail",
+            "10L Pail",
+            "20L Pail",
+            "950L IBC"
+          ]
+        },
+        {
+          "name": "Organic Premium Liquid Coconut Oil",
+          "fmcg": [
+            "250mL Bottle",
+            "500mL Bottle"
+          ],
+          "bulk": [
+            "5L Pail",
+            "10L Pail",
+            "20L Pail",
+            "950L IBC"
+          ]
+        },
+        {
+          "name": "Organic Extra Virgin Olive Oil",
+          "fmcg": [
+            "250mL Bottle",
+            "500mL Bottle"
+          ],
+          "bulk": [
+            "5L Pail",
+            "10L Pail",
+            "20L Pail",
+            "950L IBC"
+          ]
+        },
+        {
+          "name": "Organic Sunflower Oil",
+          "fmcg": [
+            "250mL Bottle",
+            "500mL Bottle"
+          ],
+          "bulk": [
+            "5L Pail",
+            "10L Pail",
+            "20L Pail",
+            "950L IBC"
+          ]
+        },
+        {
+          "name": "Organic Canola Oil",
+          "fmcg": [
+            "250mL Bottle",
+            "500mL Bottle"
+          ],
+          "bulk": [
+            "5L Pail",
+            "10L Pail",
+            "20L Pail",
+            "950L IBC"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tropical-fruit",
+      "route": "#/products/tropical-fruit",
+      "title": "Organic Tropical Fruit",
+      "h1": "Organic Tropical Fruit",
+      "intro": "Sanmik’s organic tropical fruit are renowned for their unique flavours. Available in either IQF or dried varieties.",
+      "image520": "img/cut/tropical-fruit-520.webp",
+      "image1000": "img/cut/tropical-fruit-1000.webp",
+      "productCount": 18,
+      "products": [
+        {
+          "name": "Organic Dehydrated Pineapple Rings",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Dehydrated Pineapple Titbits",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Dehydrated Mango Strips",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Dehydrated Mango Halves",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Dehydrated Native Banana Whole",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Dehydrated Native Banana Coins",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Dehydrated Papaya Pieces",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Pineapple Chunks in Pineapple Juice",
+          "fmcg": [
+            "350g Jar"
+          ],
+          "bulk": [
+            "3kg Can"
+          ]
+        },
+        {
+          "name": "Organic Jack Fruit in Brine",
+          "fmcg": [
+            "400g Can"
+          ],
+          "bulk": [
+            "3kg Can"
+          ]
+        },
+        {
+          "name": "Organic Lime Powder",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Dehydrated Lime",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1kg Pouch"
+          ]
+        },
+        {
+          "name": "IQF Organic Coconut Meat Cubes",
+          "fmcg": [
+            "-"
+          ],
+          "bulk": [
+            "10kg Box"
+          ]
+        },
+        {
+          "name": "IQF Organic Mango Cubes",
+          "fmcg": [
+            "-"
+          ],
+          "bulk": [
+            "10kg Box"
+          ]
+        },
+        {
+          "name": "IQF Organic Pineapple Cubes",
+          "fmcg": [
+            "-"
+          ],
+          "bulk": [
+            "10kg Box"
+          ]
+        },
+        {
+          "name": "IQF Organic Banana Cubes",
+          "fmcg": [
+            "-"
+          ],
+          "bulk": [
+            "10kg Box"
+          ]
+        },
+        {
+          "name": "IQF Organic Papaya Cubes",
+          "fmcg": [
+            "-"
+          ],
+          "bulk": [
+            "10kg Box"
+          ]
+        },
+        {
+          "name": "IQF Organic White Dragon Fruit Cubes",
+          "fmcg": [
+            "-"
+          ],
+          "bulk": [
+            "10kg Box"
+          ]
+        },
+        {
+          "name": "IQF Organic Red Dragon Fruit Cubes",
+          "fmcg": [
+            "-"
+          ],
+          "bulk": [
+            "10kg Box"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "riceandgrains",
+      "route": "#/products/riceandgrains",
+      "title": "Organic Rice & Grains",
+      "h1": "Organic Rice & Grains",
+      "intro": "Sanmik offers a diverse selection of flavoursome, organic rice, including Basmati, Jasmine and Long-grain varieties.",
+      "image520": "img/cut/riceandgrains-520.webp",
+      "image1000": "img/cut/riceandgrains-1000.webp",
+      "productCount": 9,
+      "products": [
+        {
+          "name": "Organic Super Kernel White Basmati Rice",
+          "fmcg": [
+            "1Kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Super Kernel Brown Basmati Rice",
+          "fmcg": [
+            "1Kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Medium Grain White Rice",
+          "fmcg": [
+            "1Kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Medium Grain Brown Rice",
+          "fmcg": [
+            "1Kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Small Grain White Rice",
+          "fmcg": [
+            "1Kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Long Grain White Rice",
+          "fmcg": [
+            "1Kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Long Grain Brown Rice",
+          "fmcg": [
+            "1Kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Jasmine Rice",
+          "fmcg": [
+            "1Kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Traditional Rice",
+          "fmcg": [
+            "1Kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bakingcooking",
+      "route": "#/products/bakingcooking",
+      "title": "BAKING & COOKING",
+      "h1": "BAKING & COOKING",
+      "intro": "Perfect for both baking and cooking, Sanmik’s range of products are suitable for all applications.",
+      "image520": "img/cut/bakingcooking-520.webp",
+      "image1000": "img/cut/bakingcooking-1000.webp",
+      "productCount": 40,
+      "products": [
+        {
+          "name": "Organic Desiccated Coconut Chips",
+          "fmcg": [
+            "100g-1kg Pouches"
+          ],
+          "bulk": [
+            "10kg Box"
+          ]
+        },
+        {
+          "name": "Organic Desiccated Toasted Coconut Chips",
+          "fmcg": [
+            "100g-1kg Pouches"
+          ],
+          "bulk": [
+            "10kg Box"
+          ]
+        },
+        {
+          "name": "Organic Desiccated Coconut Fine",
+          "fmcg": [
+            "100g-1kg Pouches"
+          ],
+          "bulk": [
+            "12.5Kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Desiccated Coconut Shredded",
+          "fmcg": [
+            "100g-1kg Pouches"
+          ],
+          "bulk": [
+            "11.34kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Desiccated Coconut Flakes",
+          "fmcg": [
+            "100g-1kg Pouches"
+          ],
+          "bulk": [
+            "10kg Box"
+          ]
+        },
+        {
+          "name": "Organic Coconut Cream",
+          "fmcg": [
+            "400mL Can",
+            "250mL Tetra",
+            "1L Tetra"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Milk",
+          "fmcg": [
+            "400mL Can",
+            "250mL Tetra",
+            "1L Tetra"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Cream 18% UHT",
+          "fmcg": [
+            "-"
+          ],
+          "bulk": [
+            "3L Bag in a Box",
+            "20L Bag in a Box",
+            "200L Bag in a Drum"
+          ]
+        },
+        {
+          "name": "Organic Coconut Cream 24% UHT",
+          "fmcg": [
+            "-"
+          ],
+          "bulk": [
+            "3L Bag in a Box",
+            "20L Bag in a Box",
+            "200L Bag in a Drum"
+          ]
+        },
+        {
+          "name": "Organic Coconut Cream 30% UHT",
+          "fmcg": [
+            "-"
+          ],
+          "bulk": [
+            "3L Bag in a Box",
+            "20L Bag in a Box",
+            "200L Bag in a Drum"
+          ]
+        },
+        {
+          "name": "Organic Coconut Milk Powder",
+          "fmcg": [
+            "100g-1kg Pouches"
+          ],
+          "bulk": [
+            "20kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Coconut Flour",
+          "fmcg": [
+            "100g-1kg Pouches"
+          ],
+          "bulk": [
+            "20kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Tapioca Powder / Starch",
+          "fmcg": [
+            "100g-1kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Raw Cacao Nibs",
+          "fmcg": [
+            "100g-1kg Pouches"
+          ],
+          "bulk": [
+            "10kg Box"
+          ]
+        },
+        {
+          "name": "Organic Raw Cacao Powder (Cadmium Free)",
+          "fmcg": [
+            "100g-1kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Cacao Butter",
+          "fmcg": [
+            "100g-1kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Dairy Free - Organic Coconut Whipping Cream",
+          "fmcg": [
+            "400g Can"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Dairy Free - Organic Coconut Whipping Cream - Chocolate",
+          "fmcg": [
+            "400g Can"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Dairy Free - Organic Coconut Whipping Cream - Vanilla",
+          "fmcg": [
+            "400g Can"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Banana Flour",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Un-Blanched Almond Flour",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Cassava Flour",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Quinoa Flour",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Pumpkin Flour",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Banana Flour Bread Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Banana Flour Cup Muffin Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Banana Flour Chocolate Cup Muffin Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Banana Flour Cake Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Banana Flour Pan Cake Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Almond Flour Bread Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Almond Flour Cup Muffin Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Almond Flour Chocolate Cup Muffin Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Banana Almond Cake Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Almond Flour Pan Cake Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Flour Bread Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Flour Cup Muffin Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Flour Chocolate Cup Muffin Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Flour Cake Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Flour Pan Cake Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Non Grain Baking Flour Mix",
+          "fmcg": [
+            "300g-1kg Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sweeteners",
+      "route": "#/products/sweeteners",
+      "title": "Organic Sweeteners",
+      "h1": "Organic Sweeteners",
+      "intro": "The perfect alternative to refined cane sugar, Sanmik’s range of premium organic sweeteners are perfect for retail, food service and manufacturing.",
+      "image520": "img/cut/sweeteners-520.webp",
+      "image1000": "img/cut/sweeteners-1000.webp",
+      "productCount": 7,
+      "products": [
+        {
+          "name": "Organic Coconut Sugar",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "20kg Box"
+          ]
+        },
+        {
+          "name": "Organic Premium Coconut Sugar",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "20kg Box"
+          ]
+        },
+        {
+          "name": "Organic Rapadura Sugar",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "20kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Muscovado Sugar",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Coconut Syrup",
+          "fmcg": [
+            "250mL Bottle"
+          ],
+          "bulk": [
+            "25kg Pail"
+          ]
+        },
+        {
+          "name": "Organic Coconut Nectar",
+          "fmcg": [
+            "250mL Bottle"
+          ],
+          "bulk": [
+            "25kg Pail"
+          ]
+        },
+        {
+          "name": "Organic Rice Malt Syrup",
+          "fmcg": [
+            "375g Jar",
+            "1kg Jar"
+          ],
+          "bulk": [
+            "25kg Pail"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sauces",
+      "route": "#/products/sauces",
+      "title": "Organic Sauces",
+      "h1": "Organic Sauces",
+      "intro": "Sanmik produces a range of premium organic sauces and vinegars made from only the finest natural ingredients.",
+      "image520": "img/cut/sauces-520.webp",
+      "image1000": "img/cut/sauces-1000.webp",
+      "productCount": 11,
+      "products": [
+        {
+          "name": "Organic Coconut Amino Seasoning",
+          "fmcg": [
+            "250mL Bottle"
+          ],
+          "bulk": [
+            "1L",
+            "5L Pail",
+            "20L Pail"
+          ]
+        },
+        {
+          "name": "Organic Coconut Amino - Chilli & Pepper",
+          "fmcg": [
+            "250mL Bottle"
+          ],
+          "bulk": [
+            "1L",
+            "5L Pail",
+            "20L Pail"
+          ]
+        },
+        {
+          "name": "Organic Coconut Amino - Ginger, Garlic & Turmeric",
+          "fmcg": [
+            "250mL Bottle"
+          ],
+          "bulk": [
+            "1L",
+            "5L Pail",
+            "20L Pail"
+          ]
+        },
+        {
+          "name": "Organic Coconut Amino - Sweet & Salty",
+          "fmcg": [
+            "250mL Bottle"
+          ],
+          "bulk": [
+            "1L",
+            "5L Pail",
+            "20L Pail"
+          ]
+        },
+        {
+          "name": "Organic Coconut Amino - Smoky BBQ",
+          "fmcg": [
+            "250mL Bottle"
+          ],
+          "bulk": [
+            "1L",
+            "5L Pail",
+            "20L Pail"
+          ]
+        },
+        {
+          "name": "Organic Coconut Amino - Sweet & Sour",
+          "fmcg": [
+            "250mL Bottle"
+          ],
+          "bulk": [
+            "1L",
+            "5L Pail",
+            "20L Pail"
+          ]
+        },
+        {
+          "name": "Organic Coconut Sap Vinegar",
+          "fmcg": [
+            "250mL Bottle"
+          ],
+          "bulk": [
+            "1L",
+            "5L Pail",
+            "20L Pail"
+          ]
+        },
+        {
+          "name": "Organic Coconut Balsamic Vinegar",
+          "fmcg": [
+            "250mL Bottle"
+          ],
+          "bulk": [
+            "1L",
+            "5L Pail",
+            "20L Pail"
+          ]
+        },
+        {
+          "name": "Organic Apple Cider Vinegar",
+          "fmcg": [
+            "500mL Bottle"
+          ],
+          "bulk": [
+            "1L",
+            "5L Pail",
+            "20L Pail"
+          ]
+        },
+        {
+          "name": "Organic Tamari Sauce",
+          "fmcg": [
+            "250mL Bottle"
+          ],
+          "bulk": [
+            "1L",
+            "5L Pail",
+            "20L Pail"
+          ]
+        },
+        {
+          "name": "Organic Coconut BBQ Sauce",
+          "fmcg": [
+            "230mL Bottle"
+          ],
+          "bulk": [
+            "As per customer requirements"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marinades",
+      "route": "#/products/marinades",
+      "title": "Organic Marinades",
+      "h1": "Organic Marinades",
+      "intro": "With a range of international flavours, Sanmik’s series of premium organic marinades will add flavour to any meal or product.",
+      "image520": "img/cut/marinades-520.webp",
+      "image1000": "img/cut/marinades-1000.webp",
+      "productCount": 5,
+      "products": [
+        {
+          "name": "Organic Moroccan Marinade",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Buffalo Marinade",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Hot & Spicy Marinade",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Teriyaki Marinade",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Satay Marinade",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nutsandseeds",
+      "route": "#/products/nutsandseeds",
+      "title": "Organic Nuts & Seeds",
+      "h1": "Organic Nuts & Seeds",
+      "intro": "Sanmik produces and processes a broad selection of premium seeds and nuts including organic cashews and chia seeds.",
+      "image520": "img/cut/nutsandseeds-520.webp",
+      "image1000": "img/cut/nutsandseeds-1000.webp",
+      "productCount": 6,
+      "products": [
+        {
+          "name": "Organic Chia Seeds",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Sesame Seeds",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Pumpkin Seeds",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Cashews",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "22.68kg Box"
+          ]
+        },
+        {
+          "name": "Organic Tri Colour Quinoa Seeds",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic White Quinoa Seeds",
+          "fmcg": [
+            "100g-500g Pouches"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "butterspreads",
+      "route": "#/products/butterspreads",
+      "title": "Organic Butter & Spreads",
+      "h1": "Organic Butter & Spreads",
+      "intro": "Perfect for use in cooking or as an alternative to dairy butter, Sanmik’s range of organic butters and spreads is superior in quality and flavour.",
+      "image520": "img/cut/butterspreads-520.webp",
+      "image1000": "img/cut/butterspreads-1000.webp",
+      "productCount": 5,
+      "products": [
+        {
+          "name": "Organic Coconut Butter",
+          "fmcg": [
+            "200g Jar",
+            "300g Jar"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Spread",
+          "fmcg": [
+            "200g Jar",
+            "300g Jar",
+            "200g Tub"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Cacao Butter",
+          "fmcg": [
+            "100g-1kg Pouches"
+          ],
+          "bulk": [
+            "25kg Bag"
+          ]
+        },
+        {
+          "name": "Organic Jackfruit Spread",
+          "fmcg": [
+            "200g"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Dairy Free Cheese Spread",
+          "fmcg": [
+            "200g"
+          ],
+          "bulk": [
+            "-"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "beveragesandtea",
+      "route": "#/products/beveragesandtea",
+      "title": "Organic Beverages & Tea",
+      "h1": "Organic Beverages & Tea",
+      "intro": "Sanmik offers a variety of organic natural beverages including premium dried teas and coconut water.",
+      "image520": "img/cut/beveragesandtea-520.webp",
+      "image1000": "img/cut/beveragesandtea-1000.webp",
+      "productCount": 5,
+      "products": [
+        {
+          "name": "Organic Young Coconut Water",
+          "fmcg": [
+            "330mL Tetra",
+            "1L Tetra"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic King Coconut Water",
+          "fmcg": [
+            "330mL Tetra",
+            "1L Tetra"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Black Tea",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Green Tea",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Flavoured Tea",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "organic-superfood-smoothie-latte-blends",
+      "route": "#/products/organic-superfood-smoothie-latte-blends",
+      "title": "Organic Superfood Smoothie & Latte Blends",
+      "h1": "Organic Superfood Smoothie & Latte Blends",
+      "intro": "An amazing range of superfood blends packed with goodness. Use our superfood blends as a dairy free morning fix or filling smoothie.",
+      "image520": "img/cut/organic-superfood-smoothie-latte-blends-520.webp",
+      "image1000": "img/cut/organic-superfood-smoothie-latte-blends-1000.webp",
+      "productCount": 13,
+      "products": [
+        {
+          "name": "Organic Coconut Protein Banana Smoothie",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Protein Mango Smoothie",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Protein Pineapple Smoothie",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Protein Watermelon Smoothie",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Garcinia Superfood Blend",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Gotu Kola Superfood Blend - (Centella Asiatica)",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Moringa Superfood Blend",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Turmeric Superfood Blend",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Chocolate Latte Blend",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Turmeric Latte Blend",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Moringa Latte Blend",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Spice Chai Latte Blend",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Garcinia Latte Blend",
+          "fmcg": [
+            "110g",
+            "200g",
+            "240g Canisters or Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "superfoods",
+      "route": "#/products/superfoods",
+      "title": "Organic Superfoods",
+      "h1": "Organic Superfoods",
+      "intro": "A fantastic selection of organic superfoods, including MCT oil, MCT oil powders and apple cider vinegar",
+      "image520": "img/cut/superfoods-520.webp",
+      "image1000": "img/cut/superfoods-1000.webp",
+      "productCount": 2,
+      "products": [
+        {
+          "name": "Organic Coconut MCT Oil",
+          "fmcg": [
+            "250ml Bottle",
+            "500ml Bottle"
+          ],
+          "bulk": [
+            "1L",
+            "5L Pail",
+            "20L Pail"
+          ]
+        },
+        {
+          "name": "Organic Apple Cider Vinegar",
+          "fmcg": [
+            "500mL Bottle"
+          ],
+          "bulk": [
+            "5L Pail"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "readytoserve",
+      "route": "#/products/readytoserve",
+      "title": "Organic Ready to Serve",
+      "h1": "Organic Ready to Serve",
+      "intro": "A diverse range of ready to serve products, perfect for retail and food service.",
+      "image520": "img/cut/readytoserve-520.webp",
+      "image1000": "img/cut/readytoserve-1000.webp",
+      "productCount": 14,
+      "products": [
+        {
+          "name": "Organic Vegan Meat - White",
+          "fmcg": [
+            "400g Can"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Vegan Meat - Red",
+          "fmcg": [
+            "400g Can"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Yellow Jackfruit Meat (Vegan)",
+          "fmcg": [
+            "400g Can - 300g Pouch"
+          ],
+          "bulk": [
+            "3Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic BBQ Jackfruit Meat (Vegan)",
+          "fmcg": [
+            "400g Can - 300g Pouch"
+          ],
+          "bulk": [
+            "3Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Sweet & Smoky Jackfruit Meat",
+          "fmcg": [
+            "400g Can - 300g Pouch"
+          ],
+          "bulk": [
+            "3Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Chilli & Lime Jackfruit Meat",
+          "fmcg": [
+            "400g Can - 300g Pouch"
+          ],
+          "bulk": [
+            "3Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Cheese & Onion Jackfruit Meat",
+          "fmcg": [
+            "400g Can - 300g Pouch"
+          ],
+          "bulk": [
+            "3Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Soy & Garlic Jackfruit Meat",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "3Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Hosin Jackfruit",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "3Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Teriyaki Jackfruit",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "3Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Meal Replacement Fruit Bar",
+          "fmcg": [
+            "45g Bar"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Flavoured Nutrition Bar",
+          "fmcg": [
+            "45g Bar"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Chocolate Coated Tropical Fruit Bar",
+          "fmcg": [
+            "45g Bar"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Yoghurt Coated Tropical Fruit Bar",
+          "fmcg": [
+            "45g Bar"
+          ],
+          "bulk": [
+            "-"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "herbs_spices",
+      "route": "#/products/herbs_spices",
+      "title": "Organic Herbs & Spices",
+      "h1": "Organic Herbs & Spices",
+      "intro": "With a max of exotic and traditional flavours, Sanmik’s range of premium organic herbs and spices will add flavour to any meal or product.",
+      "image520": "img/cut/herbs_spices-520.webp",
+      "image1000": "img/cut/herbs_spices-1000.webp",
+      "productCount": 25,
+      "products": [
+        {
+          "name": "Organic Black Pepper Whole",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Black Pepper Ground",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic White Pepper Whole",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic White Pepper Ground",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Clove Whole",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Clove Ground",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Nutmeg Whole",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Nutmeg Ground",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Mace Whole",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Mace Ground",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Red Chilli Flakes",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Red Chilli Ground",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Coriander Seeds",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Coriander Ground",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Ginger Ground",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Turmeric Ground",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic True Cinnamon Sticks",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic True Cinnamon Ground",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Cardamom Whole",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Cardamom Ground",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg pouch"
+          ]
+        },
+        {
+          "name": "Organic Gotukola",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Vanilla Beans",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Lemon Grass",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Curry Leaves",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        },
+        {
+          "name": "Organic Moringa",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1Kg Pouch"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "seasonings",
+      "route": "#/products/seasonings",
+      "title": "Organic Seasonings",
+      "h1": "Organic Seasonings",
+      "intro": "Sanmik offers a wide range of organic international seasonings, perfect for retail and food service.",
+      "image520": "img/cut/seasonings-520.webp",
+      "image1000": "img/cut/seasonings-1000.webp",
+      "productCount": 20,
+      "products": [
+        {
+          "name": "Natural Pink Salt",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "20kg Bag"
+          ]
+        },
+        {
+          "name": "Organic American BBQ Smoke Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Veggie Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Salt & Vinegar Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Italian Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Peri-Peri Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Coconut Chilli Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Mexican Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Cajun Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Butter Chicken Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Chorizo Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Thai Chilli Lime Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Herb Garlic Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Indian Dhal Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic BBQ Nuts Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Spicy Chilli Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Greek Souvlaki Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Tikka Masala Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Nacho Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Sweet Chilli Seasoning",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "smallgoods",
+      "route": "#/products/smallgoods",
+      "title": "Organic Small Goods",
+      "h1": "Organic Small Goods",
+      "intro": "Sanmik produces a selection of organic small goods such as ham and bacon cures and frankfurt premixes.",
+      "image520": "img/cut/smallgoods-520.webp",
+      "image1000": "img/cut/smallgoods-1000.webp",
+      "productCount": 8,
+      "products": [
+        {
+          "name": "Organic Bacon Cure",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Ham Cure",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Sausage Premix GF",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Hot Dog Frankfurt Premix",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic English Breakfast Sausage",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Chicken Roll Premix",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Turkey Roll Premix",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Shawarma & Kebab Premix",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "breadcrumbs",
+      "route": "#/products/breadcrumbs",
+      "title": "Organic Bread Crumbs",
+      "h1": "Organic Bread Crumbs",
+      "intro": "Add international flavours to your meal with Sanmik’s range of premium organic bread crumbs.",
+      "image520": "img/cut/breadcrumbs-520.webp",
+      "image1000": "img/cut/breadcrumbs-1000.webp",
+      "productCount": 4,
+      "products": [
+        {
+          "name": "Organic Coconut Crumb",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Mexican Crumb",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Japanese Panko Natural Crumb",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Japanese Panko Golden Crumb",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "battercoatings",
+      "route": "#/products/battercoatings",
+      "title": "Organic Batter Coating",
+      "h1": "Organic Batter Coating",
+      "intro": "Sanmik offers a variety of high-quality organic batters perfect for manufacturing and food service.",
+      "image520": "img/cut/battercoatings-520.webp",
+      "image1000": "img/cut/battercoatings-1000.webp",
+      "productCount": 5,
+      "products": [
+        {
+          "name": "Organic Adhesion Batter",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Tempura Batter",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Lemon Batter",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Spicy Batter",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        },
+        {
+          "name": "Organic Beer Batter",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "1kg",
+            "5kg",
+            "20kg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "organic-snacks",
+      "route": "#/products/organic-snacks",
+      "title": "Organic Snacks",
+      "h1": "Organic Snacks",
+      "intro": "Snack away with the range of organic snacks availabe with Sanmik. We offer range of Coconut Based Snacks to be packed as per your requirement.",
+      "image520": "img/cut/organic-snacks-520.webp",
+      "image1000": "img/cut/organic-snacks-1000.webp",
+      "productCount": 11,
+      "products": [
+        {
+          "name": "Organic Coconut Rolls",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Rolls with Ginger",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Rolls with Ginger & Cinnamon",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Clusters",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Clusters with Sunflower Seeds",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Clusters with Ginger & Cinnamon",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Clusters with Pumpkin Seeds",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Coconut Clusters with Chia Seeds",
+          "fmcg": [
+            "As per customer requirements"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Toasted Coconut Chips - Sea Salt & Vinegar",
+          "fmcg": [
+            "20g",
+            "40g",
+            "100g Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Toasted Coconut Chips - Sugar",
+          "fmcg": [
+            "20g",
+            "40g",
+            "100g Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        },
+        {
+          "name": "Organic Toasted Coconut Chips - Chilli, Salt & Vinegar",
+          "fmcg": [
+            "20g",
+            "40g",
+            "100g Pouches"
+          ],
+          "bulk": [
+            "-"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "organic-desiccated-coconut-flakes",
+      "route": "#/products/organic-desiccated-coconut-flakes",
+      "title": "Organic Desiccated Coconut Flakes",
+      "h1": "Organic Desiccated Coconut Flakes",
+      "intro": "Made from sustainably grown, organically certified coconut farms in Sri Lanka.",
+      "image520": "img/cut/organic-desiccated-coconut-flakes-520.webp",
+      "image1000": "img/cut/organic-desiccated-coconut-flakes-1000.webp",
+      "productCount": 0,
+      "products": []
+    }
+  ],
+  "notFound": {
+    "route": "#/404",
+    "title": "Page not found",
+    "h1": "Page not found",
+    "lead": "That link doesn’t go anywhere on this site.",
+    "bannerImage": "",
+    "blocks": [
+      {
+        "class": "wrap nf",
+        "headings": [],
+        "paragraphs": [
+          "That link doesn’t go anywhere on this site."
+        ],
+        "images": [],
+        "lists": []
+      }
+    ]
+  },
+  "imgFiles": [
+    "img/about-3-900.webp",
+    "img/about-4-900.webp",
+    "img/bg-cta-1600.webp",
+    "img/bg-cta-2560.webp",
+    "img/bg-cta-960.webp",
+    "img/bg-products-1600.webp",
+    "img/bg-products-2560.webp",
+    "img/bg-products-960.webp",
+    "img/cut/bakingcooking-1000.webp",
+    "img/cut/bakingcooking-520.webp",
+    "img/cut/battercoatings-1000.webp",
+    "img/cut/battercoatings-520.webp",
+    "img/cut/beveragesandtea-1000.webp",
+    "img/cut/beveragesandtea-520.webp",
+    "img/cut/breadcrumbs-1000.webp",
+    "img/cut/breadcrumbs-520.webp",
+    "img/cut/butterspreads-1000.webp",
+    "img/cut/butterspreads-520.webp",
+    "img/cut/culinary-oils-1000.webp",
+    "img/cut/culinary-oils-520.webp",
+    "img/cut/herbs_spices-1000.webp",
+    "img/cut/herbs_spices-520.webp",
+    "img/cut/marinades-1000.webp",
+    "img/cut/marinades-520.webp",
+    "img/cut/nutsandseeds-1000.webp",
+    "img/cut/nutsandseeds-520.webp",
+    "img/cut/organic-desiccated-coconut-flakes-1000.webp",
+    "img/cut/organic-desiccated-coconut-flakes-520.webp",
+    "img/cut/organic-snacks-1000.webp",
+    "img/cut/organic-snacks-520.webp",
+    "img/cut/organic-superfood-smoothie-latte-blends-1000.webp",
+    "img/cut/organic-superfood-smoothie-latte-blends-520.webp",
+    "img/cut/readytoserve-1000.webp",
+    "img/cut/readytoserve-520.webp",
+    "img/cut/riceandgrains-1000.webp",
+    "img/cut/riceandgrains-520.webp",
+    "img/cut/sauces-1000.webp",
+    "img/cut/sauces-520.webp",
+    "img/cut/seasonings-1000.webp",
+    "img/cut/seasonings-520.webp",
+    "img/cut/smallgoods-1000.webp",
+    "img/cut/smallgoods-520.webp",
+    "img/cut/superfoods-1000.webp",
+    "img/cut/superfoods-520.webp",
+    "img/cut/sweeteners-1000.webp",
+    "img/cut/sweeteners-520.webp",
+    "img/cut/tropical-fruit-1000.webp",
+    "img/cut/tropical-fruit-520.webp",
+    "img/hero-loop-720.mp4",
+    "img/hero-loop-720.webm",
+    "img/hero-loop.mp4",
+    "img/hero-loop.webm",
+    "img/hero-poster-1600.webp",
+    "img/hero-poster-2560.webp",
+    "img/hero-poster-960.webp",
+    "img/hero-poster-m-1280.webp",
+    "img/hero-poster-m-640.webp",
+    "img/ing-bg-1600.webp",
+    "img/ing-bg-2400.webp",
+    "img/ing-bg-960.webp",
+    "img/logo-white.webp",
+    "img/our-commitment-2-900.webp",
+    "img/our-commitment-3-900.webp",
+    "img/our-commitment-4-900.webp",
+    "img/our-commitment-5-900.webp",
+    "img/our-commitment-6-900.webp",
+    "img/ph-cert-1800.webp",
+    "img/ph-cert-960.webp",
+    "img/ph-dist-1800.webp",
+    "img/ph-dist-960.webp",
+    "img/ph-farm-1800.webp",
+    "img/ph-farm-960.webp",
+    "img/ph-processing-1800.webp",
+    "img/ph-processing-960.webp",
+    "img/ph-qc-1800.webp",
+    "img/ph-qc-960.webp",
+    "img/retail-hero-1600.webp",
+    "img/retail-hero-2560.webp",
+    "img/retail-hero-960.webp",
+    "img/seg-foodservice-1280.webp",
+    "img/seg-foodservice-640.webp",
+    "img/seg-ingredients-1280.webp",
+    "img/seg-ingredients-640.webp",
+    "img/seg-retail-1280.webp",
+    "img/seg-retail-640.webp"
+  ]
+}

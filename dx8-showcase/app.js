@@ -982,3 +982,122 @@ initMenu();
 initChapters();
 const yr = $('[data-year]');
 if (yr) yr.textContent = String(new Date().getFullYear());
+
+/* ---------- subtle scroll motion (reveals, micro-parallax, progress hairline, divider draw-in) ----------
+   Rollback: remove this block and the matching CSS block at the end of styles.css. */
+function initScrollMotion() {
+  const root = document.documentElement;
+  if (reducedMQ.matches || !('IntersectionObserver' in window)) return;
+  const nav = document.querySelector('.nav');
+  if (nav && !nav.querySelector('.nav__prog')) {
+    const bar = document.createElement('div');
+    bar.className = 'nav__prog';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<i></i>';
+    nav.appendChild(bar);
+  }
+  const prog = nav && nav.querySelector('.nav__prog i');
+
+  // reveal groups: [container selector, child selector]; siblings stagger 70ms
+  const groups = [
+    ['.chapter > .wrap, .closing > .wrap, .faq > div', ':scope > .eyebrow, :scope > .h2, :scope > .closing__h, :scope > .chapter__lede, :scope > .ctas'],
+    ['.panel', ':scope > .cell, :scope > fieldset'],
+    ['.blurbs, .process, .prices, .company, .team, .faq__list', ':scope > *'],
+    ['.foot__in', ':scope > *'],
+  ];
+  const reveals = [];
+  groups.forEach(([csel, ksel]) => {
+    document.querySelectorAll(csel).forEach((c) => {
+      if (c.closest('.hero')) return;
+      [...c.querySelectorAll(ksel)].forEach((el, i) => {
+        el.classList.add('sm-r');
+        el.style.setProperty('--sm-d', Math.min(i, 5) * 70 + 'ms');
+        reveals.push(el);
+      });
+    });
+  });
+  const dividers = [...document.querySelectorAll('.chapter, .closing, .foot')];
+  dividers.forEach((d) => d.classList.add('sm-div'));
+
+  // anything already on screen at load (or restored scroll position) shows immediately
+  const vh0 = window.innerHeight;
+  reveals.forEach((el) => { if (el.getBoundingClientRect().top < vh0 * 0.96) { el.classList.add('sm-in', 'sm-done'); el.style.removeProperty('--sm-d'); } });
+  dividers.forEach((d) => { if (d.getBoundingClientRect().top < vh0) d.classList.add('sm-drawn'); });
+  root.classList.add('sm-on');
+
+  const show = (el) => {
+    el.classList.add('sm-in');
+    const clear = () => { el.classList.add('sm-done'); el.style.removeProperty('--sm-d'); el.removeEventListener('transitionend', clear); };
+    el.addEventListener('transitionend', clear);
+    setTimeout(clear, 1400);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting && e.boundingClientRect.bottom > 0) return;
+      if (e.target.classList.contains('sm-div')) e.target.classList.add('sm-drawn');
+      else if (!e.target.classList.contains('sm-in')) show(e.target);
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+  reveals.forEach((el) => { if (!el.classList.contains('sm-in')) io.observe(el); });
+  dividers.forEach((d) => { if (!d.classList.contains('sm-drawn')) io.observe(d); });
+
+  // fail-safe: anything scrolled past, focused into, or left hidden gets shown
+  const sweep = () => {
+    const vh = window.innerHeight;
+    reveals.forEach((el) => {
+      if (el.classList.contains('sm-in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.94 || r.bottom < 0) { show(el); io.unobserve(el); }
+    });
+    dividers.forEach((d) => { if (!d.classList.contains('sm-drawn') && d.getBoundingClientRect().top < vh) d.classList.add('sm-drawn'); });
+  };
+  document.addEventListener('focusin', (e) => {
+    const el = e.target.closest && e.target.closest('.sm-r');
+    if (el && !el.classList.contains('sm-in')) show(el);
+  });
+  window.addEventListener('beforeprint', () => reveals.forEach(show));
+
+  // scroll-linked: progress hairline + micro-parallax
+  const panels = [...document.querySelectorAll('main .panel, main .process, main .prices')].filter((el) => !el.closest('.hero'));
+  panels.forEach((el) => el.classList.add('sm-p'));
+  const photos = [...document.querySelectorAll('.person__img img')];
+  const amp = () => (window.innerWidth < 720 ? 8 : 14);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    const max = root.scrollHeight - vh;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (prog) prog.style.setProperty('--sm-prog', p.toFixed(4));
+    const a = amp();
+    panels.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      const t = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+      const y = -Math.max(-1, Math.min(1, t)) * a;
+      el.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+    });
+    photos.forEach((img) => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      const t = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+      img.style.setProperty('--sm-py', (Math.max(-1, Math.min(1, t)) * a * 0.7).toFixed(2) + 'px');
+    });
+    sweep();
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', onScroll);
+  update();
+
+  reducedMQ.addEventListener?.('change', () => {
+    if (!reducedMQ.matches) return;
+    reveals.forEach((el) => el.classList.add('sm-in', 'sm-done'));
+    panels.forEach((el) => { el.style.transform = ''; });
+    photos.forEach((img) => img.style.removeProperty('--sm-py'));
+  });
+  window.__dx8scroll = { reveals: () => reveals.length, hidden: () => reveals.filter((el) => !el.classList.contains('sm-in')).length };
+}
+initScrollMotion();

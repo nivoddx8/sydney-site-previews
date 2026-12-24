@@ -1024,3 +1024,12 @@ html.sm-on .nav__prog { opacity: 1; }
   html.sm-on .sm-r { opacity: 1 !important; transform: none !important; }
   html.sm-on .chapter, html.sm-on .closing, html.sm-on .foot { border-top-color: var(--hl); }
 }
+
+/* ---------- new DX8 logo (Option 4 White & Sapphire with URL, pure vector), Dec 24 ----------
+   Replaces the spinning Liquid Titanium 8 + old wordmark in the navbar and the old footer wordmark. */
+.brand__logo-new { display: block; flex: none; width: auto; height: 40px; }
+@media (max-width: 719px) { .brand__logo-new { height: 36px; } }
+@media (max-width: 380px) { .brand__logo-new { height: 32px; } }
+.foot__logo { height: 72px; }
+@media (max-width: 719px) { .foot__logo { height: 60px; } }
+@media (max-width: 340px) { .foot__logo { height: 56px; } }

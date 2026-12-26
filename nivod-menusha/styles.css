@@ -1491,3 +1491,100 @@ button {
   .vinyl-spinner { animation: none !important; }
   * { scroll-behavior: auto !important; }
 }
+
+/* Wix bio, milestone photos, archive loops */
+.bio-panel {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 44px;
+  padding: 28px;
+  border-radius: 22px;
+  border: 1px solid var(--hairline);
+  background: linear-gradient(150deg, rgba(19, 30, 56, 0.55), rgba(11, 14, 23, 0.92));
+}
+.bio-portrait {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--hairline-amber);
+  background: var(--midnight);
+}
+.bio-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 42%;
+}
+.bio-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+.bio-title em { font-style: italic; font-weight: 400; color: var(--amber-bright); }
+.bio-copy p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ivory-soft);
+}
+.story-media img[src*="milestone-"] {
+  object-fit: cover;
+  object-position: center top;
+}
+.story-media:has(img[src*="milestone-"]) {
+  aspect-ratio: 4 / 3;
+  background: #05060a;
+}
+
+.loop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.loop-card {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: #07080D;
+  position: relative;
+}
+.loop-card video {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  object-position: center 40%;
+  background: #07080D;
+}
+.loop-card figcaption {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(7, 8, 13, 0.72);
+  border: 1px solid rgba(229, 154, 60, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber-bright);
+}
+.contact-email {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--ivory-soft);
+}
+.contact-email a, .site-footer a[href^="mailto:"] {
+  color: var(--amber-bright);
+  font-weight: 600;
+}
+@media (max-width: 860px) {
+  .bio-panel { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
+}
+@media (max-width: 600px) {
+  .loop-grid { grid-template-columns: 1fr; }
+}

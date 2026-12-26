@@ -581,7 +581,7 @@
         bookingStatus.removeAttribute("hidden");
         return;
       }
-      bookingStatus.textContent = "Thank you, " + name + ". Your " + type + " inquiry has been logged for Nivod Menusha's Sydney management team. For urgent dates, reach out directly at nivod@yahoo.com.";
+      bookingStatus.textContent = "Thank you, " + name + ". Your " + type + " inquiry has been logged for Nivod Menusha's Sydney management team. For urgent dates, reach out directly at info@nivodmenusha.com.";
       bookingStatus.removeAttribute("hidden");
       bookingForm.reset();
     });

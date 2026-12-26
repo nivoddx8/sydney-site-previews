@@ -3,30 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Nivod Menusha | Musician &amp; Singer</title>
-  <meta name="description" content="Official artist portfolio of Nivod Menusha, Sydney-based Sri Lankan vocalist and composer. Listen to original releases including Rahasin, watch selected performances, and book live shows or custom compositions.">
-  <meta property="og:title" content="Nivod Menusha | Musician &amp; Singer">
-  <meta property="og:description" content="Sydney-based Sri Lankan vocalist and composer. Original releases, selected live performances, press kit, and bookings.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/artist-avatar.webp">
-  <meta name="theme-color" content="#08090C">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2308090C'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23D9A05B' font-family='Georgia,serif' font-size='28' letter-spacing='1'%3ENM%3C/text%3E%3C/svg%3E">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="description" content="Nivod Menusha, Sydney-based vocalist and recording artist. Original Sinhala singles, live films, story, and bookings.">
+  <meta name="theme-color" content="#07080B">
+  <title>Nivod Menusha | Vocalist &amp; Recording Artist</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23D8B57C'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/video/rahasin-hero-poster.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
+    "@type": "MusicGroup",
     "name": "Nivod Menusha",
-    "jobTitle": "Vocalist and Composer",
+    "description": "Sydney-based Sri Lankan vocalist, composer, and recording artist.",
     "email": "mailto:info@nivodmenusha.com",
-    "homeLocation": {
-      "@type": "Place",
-      "name": "Sydney, Australia"
-    },
+    "genre": ["Sinhala Contemporary", "Vocal Ballad", "Acoustic Pop"],
     "sameAs": [
       "https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK",
       "https://music.apple.com/au/artist/nivod-menusha/1892846524",
@@ -40,253 +36,419 @@
   }
   </script>
 </head>
-<body>
+<body class="ambient-obsidian">
 
-  <!-- Navigation -->
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="#top" class="brand-wordmark" aria-label="Nivod Menusha home">NIVOD MENUSHA</a>
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="#music">Music</a>
-        <a href="#videos">Videos</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+  <!-- Ultra-Sparse 3-Element Top Bar -->
+  <header class="topbar" id="topbar">
+    <a href="#hero" class="brand-mark" aria-label="Nivod Menusha Home">NIVOD</a>
+
+    <nav class="topbar-nav" aria-label="Primary navigation">
+      <a href="#music" class="nav-link">Music</a>
+      <a href="#films" class="nav-link">Films</a>
+      <a href="#story" class="nav-link">Story</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <a href="#music" class="pill-cta" id="topListenBtn">Listen</a>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
         <span></span>
         <span></span>
       </button>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Minimal Mobile Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
-    <nav class="drawer-nav" aria-label="Mobile navigation">
-      <a href="#music" class="drawer-link">Music</a>
-      <a href="#videos" class="drawer-link">Videos</a>
-      <a href="#about" class="drawer-link">About</a>
-      <a href="#contact" class="drawer-link">Contact</a>
+    <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
+      <a href="#music" class="mobile-nav-link"><span>02</span>Music</a>
+      <a href="#films" class="mobile-nav-link"><span>03</span>Films</a>
+      <a href="#story" class="mobile-nav-link"><span>04</span>Story</a>
+      <a href="#contact" class="mobile-nav-link"><span>05</span>Contact</a>
     </nav>
+    <p class="mobile-drawer-meta">Sydney · info@nivodmenusha.com</p>
   </div>
 
-  <main id="top">
+  <!-- Persistent Narrative Light Spine (Desktop Left Edge) -->
+  <aside class="light-spine" id="lightSpine" aria-hidden="true">
+    <div class="spine-index" id="spineCounter">01 / 05</div>
+    <div class="spine-track">
+      <div class="spine-fill" id="spineFill"></div>
+      <div class="spine-dot" id="spineDot"></div>
+    </div>
+    <div class="spine-chapter" id="spineLabel">Cinema</div>
+  </aside>
 
-    <!-- 1. Full-Bleed Cinema Hero -->
-    <section class="hero" aria-label="Featured release">
+  <main id="main">
+    <!-- CHAPTER 01: 100vh Full-Bleed Cinema Hero -->
+    <section class="chapter hero" id="hero" data-chapter="01" data-chapter-label="Cinema">
       <div class="hero-media" aria-hidden="true">
-        <video
-          id="heroVideo"
-          class="hero-video"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          poster="assets/video/rahasin-hero-poster.webp"
+        <img
+          src="assets/video/rahasin-hero-poster.webp"
+          alt="Nivod Menusha in Rahasin film frame"
+          class="hero-poster"
+          id="heroPoster"
+          width="1280"
+          height="720"
+          fetchpriority="high"
+          decoding="async"
         >
-          <source src="assets/video/rahasin-hero.mp4" type="video/mp4">
-        </video>
-        <div class="hero-vignette"></div>
+        <video
+          class="hero-video"
+          id="heroVideo"
+          data-src="assets/video/rahasin-hero.mp4"
+          preload="none"
+          muted
+          playsinline
+          loop
+          aria-hidden="true"
+        ></video>
+        <div class="hero-scrim"></div>
+        <div class="hero-grain"></div>
       </div>
 
-      <div class="container hero-content">
+      <!-- Mid-plane subtle architectural ghost wordmark for Z-depth -->
+      <div class="hero-ghost" aria-hidden="true">RAHASIN</div>
+
+      <div class="hero-inner">
         <div class="hero-lockup">
-          <h1 class="hero-title">Nivod Menusha</h1>
-          <p class="hero-subtitle">Musician &amp; Singer</p>
-          <div class="hero-actions">
-            <button type="button" class="btn-primary" id="heroListenBtn">
-              <svg id="heroPlayIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="6 4 20 12 6 20 6 4"></polygon>
-              </svg>
-              <span id="heroListenLabel">Listen to Rahasin</span>
-            </button>
-            <button type="button" class="btn-ghost" id="heroWatchBtn">
-              <span>Watch Film</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
+          <p class="chapter-kicker hero-kicker">01 / 05 · SYDNEY</p>
+          <h1 class="hero-title" id="heroTitle">
+            <span class="line-mask"><span class="line-inner hero-line-1">NIVOD</span></span>
+            <span class="line-mask"><span class="line-inner hero-line-2"><em>Menusha</em></span></span>
+          </h1>
+          <p class="hero-subtitle">Sydney-based vocalist and recording artist</p>
+        </div>
+
+        <div class="hero-bottom">
+          <a href="#music" class="scroll-cue" aria-label="Scroll to Listening Room">
+            <span class="scroll-cue-line"></span>
+            <span class="scroll-cue-text">Explore Catalog</span>
+          </a>
+
+          <!-- Edge-Anchored Frosted Glass Micro-Widget -->
+          <div class="hero-widget" id="heroWidget" role="region" aria-label="Featured release Rahasin">
+            <img
+              src="assets/covers/01-rahasin.webp"
+              alt="Rahasin cover art"
+              class="hero-widget-cover"
+              width="64"
+              height="64"
+              decoding="async"
+            >
+            <div class="hero-widget-info">
+              <span class="hero-widget-label">Featured Single</span>
+              <span class="hero-widget-title">Rahasin · 2026</span>
+              <div class="hero-widget-wave" id="heroWave" aria-hidden="true">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-progress-track"><span class="wave-progress-fill" id="heroWidgetProgress"></span></span>
+              </div>
+            </div>
+            <button type="button" class="hero-widget-play" id="heroPlayBtn" aria-label="Play Rahasin preview">
+              <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Music: 2-Column Listening Room -->
-    <section class="section" id="music">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-label">01 &middot; MUSIC</p>
-          <h2 class="section-title">Selected Discography</h2>
+    <!-- CHAPTER 02: Synchronized Color-Morphing Listening Room -->
+    <section class="chapter music-chapter" id="music" data-chapter="02" data-chapter-label="Listening Room">
+      <div class="music-ambient-glow" id="musicAmbientGlow" aria-hidden="true"></div>
+
+      <div class="container music-container">
+        <header class="chapter-header reveal-up">
+          <p class="chapter-kicker">02 / 05 · LISTENING ROOM</p>
+          <h2 class="chapter-title">Selected <em>Singles</em></h2>
         </header>
 
-        <div class="listening-room">
-          <!-- Left Sticky Stage -->
+        <div class="listening-grid">
+          <!-- Sticky Left Stage: 3D Perspective Cover + Clipped Title/Stroked Subtitle -->
           <div class="stage-column">
-            <div class="stage-sticky reveal">
-              <div class="cover-frame">
-                <img
-                  id="stageCover"
-                  src="assets/covers/01-rahasin.webp"
-                  alt="Rahasin album cover"
-                  width="720"
-                  height="720"
-                  loading="eager"
-                  decoding="async"
-                >
-              </div>
-
-              <div class="stage-controls">
-                <button type="button" class="play-circle" id="stagePlayBtn" aria-label="Play or pause preview">
-                  <svg id="stagePlayIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                  </svg>
-                </button>
-                <div class="scrubber-wrap">
-                  <div class="scrubber-track">
-                    <div class="scrubber-fill" id="stageScrubFill"></div>
-                    <input
-                      type="range"
-                      id="stageScrubber"
-                      class="scrubber-input"
-                      min="0"
-                      max="100"
-                      step="0.1"
-                      value="0"
-                      aria-label="Audio preview progress"
-                    >
-                  </div>
-                  <div class="scrubber-times">
-                    <span id="stageTimeCurrent">0:00</span>
-                    <span id="stageTimeTotal">0:30</span>
-                  </div>
+            <div class="stage-card">
+              <div class="cover-tilt-wrap" id="coverTiltWrap">
+                <div class="cover-frame" id="coverFrame">
+                  <img
+                    src="assets/covers/01-rahasin.webp"
+                    alt="Rahasin album cover"
+                    class="stage-cover-img"
+                    id="stageCover"
+                    width="640"
+                    height="640"
+                    decoding="async"
+                  >
+                  <div class="cover-sheen" id="coverSheen" aria-hidden="true"></div>
                 </div>
               </div>
 
               <div class="stage-meta">
-                <h3 class="stage-track-title" id="stageTitle">Rahasin</h3>
-                <p class="stage-credit" id="stageCredit">2026 &middot; Indu Music Studio Sydney &middot; Produced by RITHMAL</p>
-                <div class="stage-links" id="stageLinks">
-                  <a href="https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK" target="_blank" rel="noopener noreferrer">Spotify</a>
-                  <a href="https://music.apple.com/au/album/rahasin/1893231518?i=1893231519" target="_blank" rel="noopener noreferrer">Apple Music</a>
-                  <a href="https://www.youtube.com/watch?v=KB5rYmqE53E" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <div class="stage-title-mask">
+                  <h3 class="stage-title" id="stageTitle">Rahasin</h3>
+                </div>
+                <div class="stage-stroke-mask">
+                  <p class="stage-stroke" id="stageStroke">2026 · Indu Music Studio Sydney</p>
+                </div>
+                <p class="stage-credit" id="stageCredit">2026 · Indu Music Studio Sydney · Produced by RITHMAL</p>
+              </div>
+
+              <div class="stage-controls">
+                <button type="button" class="stage-play-btn" id="stagePlayBtn" aria-label="Play active track">
+                  <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                  <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                  <span id="stagePlayLabel">Play Preview</span>
+                </button>
+
+                <div class="stage-scrubber-wrap">
+                  <span class="time-readout" id="stageCurrentTime">0:00</span>
+                  <button type="button" class="scrubber-hit" id="stageScrubber" aria-label="Seek audio preview">
+                    <span class="scrubber-track">
+                      <span class="scrubber-fill" id="stageProgressFill"></span>
+                    </span>
+                  </button>
+                  <span class="time-readout" id="stageDuration">0:30</span>
                 </div>
               </div>
+
+              <div class="stage-platforms">
+                <a href="https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK" target="_blank" rel="noopener noreferrer" class="platform-link" id="stageSpotify">Spotify</a>
+                <a href="https://music.apple.com/au/album/rahasin/1893231518?i=1893231519" target="_blank" rel="noopener noreferrer" class="platform-link" id="stageApple">Apple Music</a>
+                <a href="https://www.youtube.com/watch?v=KB5rYmqE53E" target="_blank" rel="noopener noreferrer" class="platform-link" id="stageYoutube">YouTube</a>
+              </div>
             </div>
           </div>
 
-          <!-- Right Tracklist -->
-          <div class="tracklist-column reveal">
+          <!-- Right Column: Hairline-Divided 01-08 Tracklist -->
+          <div class="tracklist-column">
             <div class="tracklist-head">
-              <span>Original Releases</span>
-              <span>30s Previews</span>
+              <span>Catalog</span>
+              <span>30s Studio Previews</span>
             </div>
-            <ol class="tracklist" id="tracklist" aria-label="Original songs"></ol>
+            <ol class="tracklist" id="tracklist" aria-label="Original singles catalog">
+              <!-- Populated cleanly in HTML for instant crawlability & zero layout shift -->
+              <li class="track-row is-active" data-index="0">
+                <button type="button" class="track-btn">
+                  <span class="track-num">01</span>
+                  <span class="track-main">
+                    <span class="track-name">Rahasin</span>
+                    <span class="track-sub">Indu Music Studio Sydney</span>
+                  </span>
+                  <span class="track-year">2026</span>
+                  <span class="track-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+              </li>
+              <li class="track-row" data-index="1">
+                <button type="button" class="track-btn">
+                  <span class="track-num">02</span>
+                  <span class="track-main">
+                    <span class="track-name">Sansara Ganudenuwa</span>
+                    <span class="track-sub">Keys by Senanga Dissanayake (Wayo)</span>
+                  </span>
+                  <span class="track-year">2022</span>
+                  <span class="track-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+              </li>
+              <li class="track-row" data-index="2">
+                <button type="button" class="track-btn">
+                  <span class="track-num">03</span>
+                  <span class="track-main">
+                    <span class="track-name">Mage Ahasema Paya</span>
+                    <span class="track-sub">ft. Falan Andrea</span>
+                  </span>
+                  <span class="track-year">2018</span>
+                  <span class="track-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+              </li>
+              <li class="track-row" data-index="3">
+                <button type="button" class="track-btn">
+                  <span class="track-num">04</span>
+                  <span class="track-main">
+                    <span class="track-name">Nil Ahasa Ananthai</span>
+                    <span class="track-sub">ft. Nelu Adikari</span>
+                  </span>
+                  <span class="track-year">2013</span>
+                  <span class="track-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+              </li>
+              <li class="track-row" data-index="4">
+                <button type="button" class="track-btn">
+                  <span class="track-num">05</span>
+                  <span class="track-main">
+                    <span class="track-name">Maha Asani Wehi</span>
+                    <span class="track-sub">Original Studio Single</span>
+                  </span>
+                  <span class="track-year">2013</span>
+                  <span class="track-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+              </li>
+              <li class="track-row" data-index="5">
+                <button type="button" class="track-btn">
+                  <span class="track-num">06</span>
+                  <span class="track-main">
+                    <span class="track-name">Mudu Haduwa</span>
+                    <span class="track-sub">ft. Tilani Panduka</span>
+                  </span>
+                  <span class="track-year">2013</span>
+                  <span class="track-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+              </li>
+              <li class="track-row" data-index="6">
+                <button type="button" class="track-btn">
+                  <span class="track-num">07</span>
+                  <span class="track-main">
+                    <span class="track-name">Harima Sundarai</span>
+                    <span class="track-sub">ft. Lasantha Roshan &amp; Ensemble</span>
+                  </span>
+                  <span class="track-year">2013</span>
+                  <span class="track-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+              </li>
+              <li class="track-row" data-index="7">
+                <button type="button" class="track-btn">
+                  <span class="track-num">08</span>
+                  <span class="track-main">
+                    <span class="track-name">Api Nagam Yanava</span>
+                    <span class="track-sub">Festive Ensemble Single</span>
+                  </span>
+                  <span class="track-year">2013</span>
+                  <span class="track-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+              </li>
+            </ol>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Selected Videos: Curated 2x2 Cinema Grid -->
-    <section class="section section-border" id="videos">
+    <!-- CHAPTER 03: Aperture / Scale Reveal into Selected Films -->
+    <section class="chapter films-chapter" id="films" data-chapter="03" data-chapter-label="Selected Films">
       <div class="container">
-        <header class="section-header reveal">
-          <p class="section-label">02 &middot; VIDEOS</p>
-          <h2 class="section-title">Selected Films &amp; Live Performances</h2>
+        <header class="chapter-header films-header reveal-up">
+          <p class="chapter-kicker">03 / 05 · SCREENINGS</p>
+          <h2 class="chapter-title films-headline">
+            <span>LIVE</span>
+            <span class="headline-pill-media" aria-hidden="true">
+              <img src="assets/video/rahasin-hero-poster.webp" alt="" class="pill-poster" id="pillPoster" width="240" height="135" decoding="async">
+              <video class="pill-video" id="pillVideo" data-src="assets/video/rahasin-hero.mp4" preload="none" muted playsinline loop></video>
+            </span>
+            <em>&amp; Films</em>
+          </h2>
         </header>
 
-        <div class="video-grid" id="videoGrid">
-          <article class="video-card reveal">
-            <button type="button" class="video-trigger" data-yt="KB5rYmqE53E" data-title="Rahasin (Official Music Video)">
-              <div class="video-thumb">
-                <img src="assets/img/vault-rahasin.webp" alt="Rahasin Official Music Video" width="960" height="540" loading="eager" decoding="async">
-                <span class="video-play-mark" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                </span>
-              </div>
-              <div class="video-caption">
-                <h3>Rahasin</h3>
-                <p>Official Music Video &middot; 2026</p>
-              </div>
-            </button>
-          </article>
+        <div class="films-aperture" id="filmsAperture">
+          <div class="films-grid">
+            <article class="film-card">
+              <button type="button" class="film-trigger" data-yt="KB5rYmqE53E" data-title="Rahasin (Official Music Video)">
+                <div class="film-frame">
+                  <img src="assets/img/vault-rahasin.webp" alt="Rahasin Official Music Video still" width="960" height="540" loading="lazy" decoding="async">
+                  <span class="film-play-pill" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    <span>Watch</span>
+                  </span>
+                </div>
+                <div class="film-caption">
+                  <div class="film-caption-left">
+                    <h3>Rahasin</h3>
+                    <p>Official Music Video</p>
+                  </div>
+                  <span class="film-year">2026</span>
+                </div>
+              </button>
+            </article>
 
-          <article class="video-card reveal">
-            <button type="button" class="video-trigger" data-yt="w7o6GO8lY5U" data-title="Male Ruwata Live with T.M. Jayarathne">
-              <div class="video-thumb">
-                <img src="assets/img/vault-tm-jayarathne.webp" alt="Male Ruwata live with T.M. Jayarathne" width="960" height="540" loading="eager" decoding="async">
-                <span class="video-play-mark" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                </span>
-              </div>
-              <div class="video-caption">
-                <h3>Male Ruwata</h3>
-                <p>Live with T.M. Jayarathne &middot; Sydney</p>
-              </div>
-            </button>
-          </article>
+            <article class="film-card">
+              <button type="button" class="film-trigger" data-yt="w7o6GO8lY5U" data-title="Male Ruwata Live with T.M. Jayarathne">
+                <div class="film-frame">
+                  <img src="assets/img/vault-tm-jayarathne.webp" alt="Male Ruwata live with T.M. Jayarathne in Sydney" width="960" height="540" loading="lazy" decoding="async">
+                  <span class="film-play-pill" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    <span>Watch</span>
+                  </span>
+                </div>
+                <div class="film-caption">
+                  <div class="film-caption-left">
+                    <h3>Male Ruwata</h3>
+                    <p>Live with T.M. Jayarathne · Sydney</p>
+                  </div>
+                  <span class="film-year">Live</span>
+                </div>
+              </button>
+            </article>
 
-          <article class="video-card reveal">
-            <button type="button" class="video-trigger" data-yt="IKG-8HVWmcw" data-title="SAFAL Festival Awards Live in Sydney">
-              <div class="video-thumb">
-                <img src="assets/img/vault-safal-2025.webp" alt="SAFAL Festival Awards Live in Sydney 2025" width="960" height="540" loading="eager" decoding="async">
-                <span class="video-play-mark" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                </span>
-              </div>
-              <div class="video-caption">
-                <h3>SAFAL Festival Awards</h3>
-                <p>Live in Sydney &middot; 2025</p>
-              </div>
-            </button>
-          </article>
+            <article class="film-card">
+              <button type="button" class="film-trigger" data-yt="IKG-8HVWmcw" data-title="SAFAL Festival Awards Live in Sydney">
+                <div class="film-frame">
+                  <img src="assets/img/vault-safal-2025.webp" alt="SAFAL Festival Awards Live in Sydney 2025" width="960" height="540" loading="lazy" decoding="async">
+                  <span class="film-play-pill" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    <span>Watch</span>
+                  </span>
+                </div>
+                <div class="film-caption">
+                  <div class="film-caption-left">
+                    <h3>SAFAL Festival Awards</h3>
+                    <p>Live Performance · Sydney</p>
+                  </div>
+                  <span class="film-year">2025</span>
+                </div>
+              </button>
+            </article>
 
-          <article class="video-card reveal">
-            <button type="button" class="video-trigger" data-yt="gRQ2UXuQ4r0" data-title="Mage Ahasema Paya ft. Falan Andrea">
-              <div class="video-thumb">
-                <img src="assets/img/vault-mage-ahasema.webp" alt="Mage Ahasema Paya featuring Falan Andrea" width="960" height="540" loading="eager" decoding="async">
-                <span class="video-play-mark" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                </span>
-              </div>
-              <div class="video-caption">
-                <h3>Mage Ahasema Paya</h3>
-                <p>Official Video &middot; ft. Falan Andrea</p>
-              </div>
-            </button>
-          </article>
+            <article class="film-card">
+              <button type="button" class="film-trigger" data-yt="gRQ2UXuQ4r0" data-title="Mage Ahasema Paya ft. Falan Andrea">
+                <div class="film-frame">
+                  <img src="assets/img/vault-mage-ahasema.webp" alt="Mage Ahasema Paya featuring Falan Andrea" width="960" height="540" loading="lazy" decoding="async">
+                  <span class="film-play-pill" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    <span>Watch</span>
+                  </span>
+                </div>
+                <div class="film-caption">
+                  <div class="film-caption-left">
+                    <h3>Mage Ahasema Paya</h3>
+                    <p>ft. Falan Andrea · Music Video</p>
+                  </div>
+                  <span class="film-year">2018</span>
+                </div>
+              </button>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. About: Spacious Editorial Split -->
-    <section class="section section-border" id="about">
+    <!-- CHAPTER 04: Time-of-Day Ambient Shift into Editorial Story -->
+    <section class="chapter story-chapter" id="story" data-chapter="04" data-chapter-label="Story">
+      <div class="story-warm-veil" aria-hidden="true"></div>
       <div class="container">
-        <header class="section-header reveal">
-          <p class="section-label">03 &middot; ABOUT</p>
-          <h2 class="section-title">From Kurunegala to Sydney</h2>
-        </header>
+        <div class="story-grid">
+          <div class="story-portrait-col">
+            <div class="portrait-frame" id="portraitFrame">
+              <img
+                src="assets/img/artist-avatar.webp"
+                alt="Portrait of Nivod Menusha"
+                class="portrait-img"
+                id="portraitImg"
+                width="900"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </div>
 
-        <div class="about-grid">
-          <figure class="about-portrait reveal">
-            <img
-              src="assets/img/artist-avatar.webp"
-              alt="Portrait of vocalist and composer Nivod Menusha"
-              width="900"
-              height="900"
-              loading="eager"
-              decoding="async"
-            >
-          </figure>
+          <div class="story-copy-col reveal-up">
+            <p class="chapter-kicker">04 / 05 · STORY</p>
+            <h2 class="chapter-title story-title">Kurunegala to <em>Sydney</em></h2>
 
-          <div class="about-copy reveal">
-            <p class="lead-paragraph">
-              Nivod Menusha is a Sydney-based Sri Lankan vocalist and composer whose work pairs contemporary Sinhala ballad traditions with warm modern studio production. His musical path began at Maliyadeva College in Kurunegala, where he was named Best Vocalist in 2004, before earning selection to the University of Visual &amp; Performing Arts and winning the solo singing title at APIIT Tantalize in 2011.
-            </p>
-            <p class="body-paragraph">
-              While completing his BEng (Hons) in Software Engineering through APIIT Sri Lanka and Staffordshire University, he went on to perform on Sri Lankan television and record original duets and singles with respected vocalists, composers, and arrangers. Now based in Sydney, he performs on major community concert stages and continues releasing original music, led by his 2026 single <em>Rahasin</em>.
-            </p>
+            <div class="story-bio">
+              <p>Nivod Menusha is a Sydney-based Sri Lankan vocalist and composer whose recordings pair contemporary Sinhala ballad traditions with warm modern studio production. His musical path began at Maliyadeva College in Kurunegala, where he was named Best Vocalist in 2004, before earning selection to the University of Visual and Performing Arts and winning the solo singing title at APIIT Tantalize in 2011.</p>
+              <p>While completing his BEng (Hons) in Software Engineering through APIIT Sri Lanka and Staffordshire University, he performed on Sri Lankan television and recorded original duets and singles with respected vocalists, composers, and arrangers. Now based in Sydney, he performs on major concert stages and continues releasing original work, led by his 2026 single <em>Rahasin</em>.</p>
+            </div>
 
             <dl class="milestones" aria-label="Career milestones">
               <div class="milestone-row">
@@ -295,11 +457,11 @@
               </div>
               <div class="milestone-row">
                 <dt>2011</dt>
-                <dd>Winner, APIIT Tantalize Solo Singing &middot; Selected to University of Visual &amp; Performing Arts</dd>
+                <dd>APIIT Tantalize Solo Winner &amp; BEng (Hons) Software Engineering</dd>
               </div>
               <div class="milestone-row">
                 <dt>2013</dt>
-                <dd>Debut Original Singles, <em>Nil Ahasa Ananthai</em> &amp; <em>Mudu Haduwa</em></dd>
+                <dd>Debut Original Singles &amp; Sirasa Super Star Final Rounds</dd>
               </div>
               <div class="milestone-row">
                 <dt>2026</dt>
@@ -311,122 +473,102 @@
       </div>
     </section>
 
-    <!-- 5. Contact & Press -->
-    <section class="section section-border section-contact" id="contact">
+    <!-- CHAPTER 05: Minimal Contact & Press Closing Frame -->
+    <section class="chapter contact-chapter" id="contact" data-chapter="05" data-chapter-label="Contact">
       <div class="container">
         <div class="contact-grid">
-          <div class="contact-info reveal">
-            <p class="section-label">04 &middot; CONTACT</p>
-            <h2 class="section-title">Bookings &amp; Custom Compositions</h2>
-            <p class="contact-invite">
-              Available for live concerts, acoustic evenings, studio collaborations, and original compositions in Sydney and internationally.
-            </p>
+          <div class="contact-info reveal-up">
+            <p class="chapter-kicker">05 / 05 · CONTACT &amp; PRESS</p>
+            <h2 class="chapter-title contact-title">Bookings &amp; Custom <em>Compositions</em></h2>
+            <p class="contact-lead">Available for live concert appearances across Australia, studio vocal collaborations, and bespoke musical compositions.</p>
+
             <div class="contact-direct">
-              <a href="mailto:info@nivodmenusha.com" class="direct-email">info@nivodmenusha.com</a>
-            </div>
-            <div class="contact-press">
-              <a href="nivod-menusha-epk.pdf" class="btn-outline" target="_blank" rel="noopener noreferrer" download>
+              <a href="mailto:info@nivodmenusha.com" class="contact-email">info@nivodmenusha.com</a>
+              <a href="nivod-menusha-epk.pdf" download class="epk-btn">
                 <span>Download Press Kit (PDF)</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"></path>
                 </svg>
               </a>
             </div>
           </div>
 
-          <form class="contact-form reveal" id="bookingForm" novalidate>
+          <form class="contact-form reveal-up" id="contactForm" novalidate>
             <div class="form-row">
-              <label for="bookingName">Name</label>
-              <input type="text" id="bookingName" name="name" placeholder="Your name" autocomplete="name" required>
+              <label for="fName">Name</label>
+              <input type="text" id="fName" name="name" required autocomplete="name" placeholder="Your name">
             </div>
             <div class="form-row">
-              <label for="bookingEmail">Email</label>
-              <input type="email" id="bookingEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+              <label for="fEmail">Email</label>
+              <input type="email" id="fEmail" name="email" required autocomplete="email" placeholder="you@example.com">
             </div>
             <div class="form-row">
-              <label for="bookingType">Inquiry Type</label>
-              <select id="bookingType" name="inquiryType">
+              <label for="fType">Inquiry Type</label>
+              <select id="fType" name="type">
                 <option value="Live Performance">Live Performance</option>
                 <option value="Custom Composition">Custom Composition</option>
                 <option value="Collaboration">Collaboration</option>
               </select>
             </div>
             <div class="form-row">
-              <label for="bookingMessage">Message</label>
-              <textarea id="bookingMessage" name="message" rows="4" placeholder="Event date, venue, or project details" required></textarea>
+              <label for="fMessage">Message</label>
+              <textarea id="fMessage" name="message" rows="3" required placeholder="Share your event date, venue, or project details"></textarea>
             </div>
             <div class="form-actions">
-              <button type="submit" class="btn-primary">Send Inquiry</button>
-              <p class="form-status" id="bookingStatus" role="status" aria-live="polite"></p>
+              <button type="submit" class="submit-btn">Send Inquiry</button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
             </div>
           </form>
         </div>
+
+        <footer class="site-footer">
+          <div class="footer-links" aria-label="Streaming and social profiles">
+            <a href="https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK" target="_blank" rel="noopener noreferrer">Spotify</a>
+            <a href="https://music.apple.com/au/artist/nivod-menusha/1892846524" target="_blank" rel="noopener noreferrer">Apple Music</a>
+            <a href="https://www.youtube.com/@NivodMenusha" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="https://www.instagram.com/nivodmenusha/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/nivodmenusha" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://x.com/nivod" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="https://www.tiktok.com/@nivod" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://soundcloud.com/nivod" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+          </div>
+          <div class="footer-meta">
+            <span>&copy; 2026 Nivod Menusha</span>
+            <a href="https://dx8.com.au" target="_blank" rel="noopener noreferrer" class="dx8-credit">Preview by DX8</a>
+          </div>
+        </footer>
       </div>
     </section>
-
   </main>
 
-  <!-- Quiet Single-Line Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <nav class="social-links" aria-label="Streaming and social profiles">
-        <a href="https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK" target="_blank" rel="noopener noreferrer">Spotify</a>
-        <a href="https://music.apple.com/au/artist/nivod-menusha/1892846524" target="_blank" rel="noopener noreferrer">Apple Music</a>
-        <a href="https://www.youtube.com/@NivodMenusha" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://www.instagram.com/nivodmenusha/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://www.facebook.com/nivodmenusha" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="https://x.com/nivod" target="_blank" rel="noopener noreferrer">X</a>
-        <a href="https://www.tiktok.com/@nivod" target="_blank" rel="noopener noreferrer">TikTok</a>
-        <a href="https://soundcloud.com/nivod" target="_blank" rel="noopener noreferrer">SoundCloud</a>
-      </nav>
-      <div class="footer-legal">
-        <span>&copy; 2026 Nivod Menusha</span>
-        <span class="sep" aria-hidden="true">&middot;</span>
-        <a href="https://dx8.com.au" target="_blank" rel="noopener noreferrer">Preview by DX8</a>
-      </div>
+  <!-- Minimal Frosted Bottom Now-Playing Dock (Hidden until playback starts) -->
+  <div class="now-playing-dock" id="nowPlayingDock" aria-hidden="true" role="region" aria-label="Now playing">
+    <img src="assets/covers/01-rahasin.webp" alt="" class="dock-cover" id="dockCover" width="40" height="40">
+    <div class="dock-info">
+      <span class="dock-title" id="dockTitle">Rahasin</span>
+      <span class="dock-sub" id="dockSub">2026 · Preview</span>
     </div>
-  </footer>
+    <button type="button" class="dock-play-btn" id="dockPlayBtn" aria-label="Play or pause">
+      <svg class="icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+      <svg class="icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+    </button>
+    <div class="dock-bar" aria-hidden="true"><span class="dock-bar-fill" id="dockProgressFill"></span></div>
+    <button type="button" class="dock-close-btn" id="dockCloseBtn" aria-label="Stop playback and hide player">&times;</button>
+  </div>
 
-  <!-- Minimal Floating Now-Playing Bar (hidden until play) -->
-  <aside class="now-playing" id="nowPlayingBar" aria-label="Now playing" aria-hidden="true">
-    <div class="np-progress-track">
-      <div class="np-progress-fill" id="npProgressFill"></div>
-    </div>
-    <div class="container np-inner">
-      <div class="np-info">
-        <span class="np-dot" id="npDot" aria-hidden="true"></span>
-        <span class="np-title" id="npTitle">Rahasin</span>
-        <span class="np-time" id="npTime">0:00 / 0:30</span>
+  <!-- Darkroom Cinema Video Modal -->
+  <div class="cinema-modal" id="cinemaModal" role="dialog" aria-modal="true" aria-labelledby="cinemaModalTitle" aria-hidden="true">
+    <div class="cinema-backdrop" id="cinemaBackdrop"></div>
+    <div class="cinema-dialog">
+      <div class="cinema-dialog-bar">
+        <p class="cinema-dialog-title" id="cinemaModalTitle">Screening</p>
+        <button type="button" class="cinema-close-btn" id="cinemaCloseBtn" aria-label="Close video player">Close &times;</button>
       </div>
-      <div class="np-controls">
-        <button type="button" class="np-btn" id="npPrevBtn" aria-label="Previous track">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><rect x="5" y="4" width="2" height="16"></rect></svg>
-        </button>
-        <button type="button" class="np-btn np-btn-play" id="npPlayBtn" aria-label="Play or pause">
-          <svg id="npPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-        </button>
-        <button type="button" class="np-btn" id="npNextBtn" aria-label="Next track">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><rect x="17" y="4" width="2" height="16"></rect></svg>
-        </button>
-        <button type="button" class="np-btn np-btn-close" id="npCloseBtn" aria-label="Close audio bar">&times;</button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Darkroom Video Modal -->
-  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" aria-hidden="true">
-    <div class="video-modal-backdrop" id="videoModalBackdrop"></div>
-    <div class="video-modal-dialog">
-      <div class="video-modal-head">
-        <h3 id="videoModalTitle">Rahasin</h3>
-        <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video">&times;</button>
-      </div>
-      <div class="video-modal-frame" id="videoModalFrame"></div>
+      <div class="cinema-stage" id="cinemaStage"></div>
     </div>
   </div>
 
+  <!-- Single Shared Audio Element -->
   <audio id="audioEngine" preload="none"></audio>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>

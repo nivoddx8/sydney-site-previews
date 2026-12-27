@@ -4,40 +4,48 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
-const canvas = document.getElementById("stage3d");
-
-const state = {
-  webglReady: false,
-  scrollProgress: 0,
-  sceneIndex: 0,
-  bass: 0,
-  mid: 0,
-  vocal: 0,
-  pointerX: 0,
-  pointerY: 0,
-  accentColor: new THREE.Color(0xdfb15b),
-  accentTarget: new THREE.Color(0xdfb15b),
-  accentMix: 0,
-  accentMixTarget: 0
-};
-
-window.__STAGE3D__ = {
-  get webglReady() { return state.webglReady; },
-  setScrollProgress(p) { state.scrollProgress = Math.max(0, Math.min(1, p)); },
-  setSceneIndex(idx) { state.sceneIndex = idx; },
-  setAudioLevels(bass, mid, vocal) {
-    state.bass = bass;
-    state.mid = mid;
-    state.vocal = vocal;
-  },
-  setAccentColor(hex, mix = 0.28) {
-    state.accentTarget.set(hex);
-    state.accentMixTarget = mix;
-  }
-};
-
-function initStage() {
+(function initStage3D() {
+  const canvas = document.getElementById("stage3d");
   if (!canvas) return;
+
+  const state = {
+    webglReady: false,
+    scrollTarget: 0,
+    scroll: 0,
+    chapter: 0,
+    pointerX: 0,
+    pointerY: 0,
+    smoothPX: 0,
+    smoothPY: 0,
+    bass: 0,
+    mid: 0,
+    treble: 0,
+    energy: 0,
+    accentTarget: new THREE.Color(0xe6b85c),
+    accent: new THREE.Color(0xe6b85c)
+  };
+
+  window.__STAGE3D__ = {
+    get webglReady() { return state.webglReady; },
+    setScrollProgress(p) {
+      state.scrollTarget = Math.max(0, Math.min(1, Number(p) || 0));
+    },
+    setChapter(idx) {
+      state.chapter = Math.max(0, Math.min(5, Number(idx) || 0));
+    },
+    setAudioEnergy(a) {
+      if (!a) return;
+      state.bass = Number(a.bass) || 0;
+      state.mid = Number(a.mid) || 0;
+      state.treble = Number(a.treble) || 0;
+      state.energy = Number(a.energy) || 0;
+    },
+    setAccentColor(hex) {
+      try {
+        state.accentTarget.set(hex);
+      } catch (_e) {}
+    }
+  };
 
   let renderer;
   try {
@@ -47,311 +55,640 @@ function initStage() {
       alpha: false,
       powerPreference: "high-performance"
     });
-  } catch (err) {
-    console.warn("WebGL2 unavailable:", err);
+  } catch (_err) {
     return;
   }
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  renderer.setPixelRatio(dpr);
-  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  const isMobile = window.innerWidth < 768;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.02;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.setClearColor(0x060608, 1);
+  renderer.setClearColor(0x050507, 1);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x060608, 0.022);
+  scene.fog = new THREE.FogExp2(0x050507, 0.024);
 
-  const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 140);
-  camera.position.set(0, 2.35, 14.8);
-  camera.lookAt(0, 2.4, 0);
+  const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 160);
+  camera.position.set(0, 2.3, 14.5);
 
-  // Curved obsidian studio cyclorama with warm amber back-glow
-  const cycUniforms = {
-    uGlowColor: { value: new THREE.Color(0x4a2a0b) },
-    uGlowStrength: { value: 0.42 },
-    uScroll: { value: 0 }
-  };
-
-  const cycGeo = new THREE.CylinderGeometry(28, 28, 34, 96, 1, true, Math.PI * 0.52, Math.PI * 0.96);
-  const cycMat = new THREE.ShaderMaterial({
-    side: THREE.BackSide,
-    uniforms: cycUniforms,
-    vertexShader: [
-      "varying vec2 vUv;",
-      "void main() {",
-      "  vUv = uv;",
-      "  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);",
-      "}"
-    ].join("\n"),
-    fragmentShader: [
-      "uniform vec3 uGlowColor;",
-      "uniform float uGlowStrength;",
-      "uniform float uScroll;",
-      "varying vec2 vUv;",
-      "void main() {",
-      "  float v = smoothstep(0.0, 0.72, vUv.y);",
-      "  vec3 base = mix(vec3(0.008, 0.008, 0.011), vec3(0.022, 0.020, 0.024), v);",
-      "  float gx = 0.5 + sin(uScroll * 3.14159) * 0.08;",
-      "  float spot = exp(-pow((vUv.x - gx) * 3.1, 2.0)) * exp(-pow((vUv.y - 0.42) * 2.5, 2.0));",
-      "  vec3 col = base + uGlowColor * spot * uGlowStrength;",
-      "  gl_FragColor = vec4(col, 1.0);",
-      "}"
-    ].join("\n")
-  });
-  const cyc = new THREE.Mesh(cycGeo, cycMat);
-  cyc.position.set(0, 11, 0);
-  scene.add(cyc);
-
-  // Subtle dark studio floor plane
-  const floorGeo = new THREE.PlaneGeometry(140, 140);
-  const floorMat = new THREE.ShaderMaterial({
-    vertexShader: [
-      "varying vec3 vWorld;",
-      "void main() {",
-      "  vec4 wp = modelMatrix * vec4(position, 1.0);",
-      "  vWorld = wp.xyz;",
-      "  gl_Position = projectionMatrix * viewMatrix * wp;",
-      "}"
-    ].join("\n"),
-    fragmentShader: [
-      "varying vec3 vWorld;",
-      "void main() {",
-      "  float d = length(vWorld.xz);",
-      "  float pool = exp(-d * 0.085);",
-      "  vec3 col = mix(vec3(0.007, 0.007, 0.009), vec3(0.036, 0.024, 0.011), pool * 0.75);",
-      "  gl_FragColor = vec4(col, 1.0);",
-      "}"
-    ].join("\n")
-  });
-  const floor = new THREE.Mesh(floorGeo, floorMat);
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -0.02;
-  scene.add(floor);
-
-  // Sculpted 3D Liquid-Gold Vocal Waveform Ribbon Geometry
-  function buildRibbonGeometry(scaleY = 1.0, widthScale = 1.0, zOffset = 0, phaseOffset = 0, segments = 640, widthSeg = 26) {
-    const pts = [];
-    const N = 30;
-    for (let i = 0; i <= N; i++) {
-      const t = i / N;
-      const x = -21 + t * 42;
-      const env = 0.52 + 0.48 * Math.sin(t * Math.PI);
-      const y = 3.25 + scaleY * env * (
-        1.55 * Math.sin(t * Math.PI * 3.0 + 0.35 + phaseOffset) +
-        0.52 * Math.sin(t * Math.PI * 7.2 + 1.15 - phaseOffset) +
-        0.22 * Math.sin(t * Math.PI * 13.0 + phaseOffset)
-      );
-      const z = -6.8 + zOffset + 3.0 * Math.sin(t * Math.PI * 1.55 + 0.3) + 1.8 * t;
-      pts.push(new THREE.Vector3(x, y, z));
-    }
-    const curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.5);
-    const frames = curve.computeFrenetFrames(segments, false);
-    const pos = [];
-    const uv = [];
-    const idx = [];
-
-    for (let i = 0; i <= segments; i++) {
-      const t = i / segments;
-      const p = curve.getPointAt(t);
-      const n = frames.normals[i];
-      const bb = frames.binormals[i];
-      const width = widthScale * (0.16 + 0.94 * Math.pow(Math.sin(t * Math.PI), 0.72) * (0.82 + 0.18 * Math.sin(t * 28.0)));
-      const twist = t * Math.PI * 2.35 + 0.55 + phaseOffset;
-      const up = new THREE.Vector3().copy(n).multiplyScalar(Math.cos(twist)).addScaledVector(bb, Math.sin(twist)).normalize();
-      const side = new THREE.Vector3().copy(frames.tangents[i]).cross(up).normalize();
-
-      for (let j = 0; j <= widthSeg; j++) {
-        const s = j / widthSeg - 0.5;
-        const camber = (0.25 - s * s) * 0.34 * widthScale;
-        const v = new THREE.Vector3().copy(p).addScaledVector(up, s * width * 2.0).addScaledVector(side, camber);
-        pos.push(v.x, v.y, v.z);
-        uv.push(t, j / widthSeg);
-      }
-    }
-
-    for (let i = 0; i < segments; i++) {
-      for (let j = 0; j < widthSeg; j++) {
-        const a = i * (widthSeg + 1) + j;
-        const b = a + widthSeg + 1;
-        idx.push(a, b, a + 1, b, b + 1, a + 1);
-      }
-    }
-
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-    geo.setIndex(idx);
-    geo.computeVertexNormals();
-    return geo;
-  }
-
-  // True Linear-Space Molten Liquid-Gold Shader (no double gamma!)
-  function createGoldRibbonMaterial(fadeValue = 1.0, isReflection = false) {
-    return new THREE.ShaderMaterial({
-      side: THREE.DoubleSide,
-      transparent: isReflection,
-      depthWrite: !isReflection,
-      uniforms: {
-        uTime: { value: 0 },
-        uFade: { value: fadeValue },
-        uCam: { value: camera.position.clone() },
-        uBass: { value: 0 },
-        uVocal: { value: 0 },
-        uScrollAmp: { value: 1.0 },
-        uAccent: { value: new THREE.Color(0xdfb15b) },
-        uAccentMix: { value: 0.0 }
-      },
-      vertexShader: [
-        "uniform float uTime;",
-        "uniform float uBass;",
-        "uniform float uVocal;",
-        "uniform float uScrollAmp;",
-        "varying vec2 vRUv;",
-        "varying vec3 vN;",
-        "varying vec3 vW;",
-        "void main() {",
-        "  vRUv = uv;",
-        "  vec3 p = position;",
-        "  float audioLift = 1.0 + uBass * 2.4 + uVocal * 1.9;",
-        "  float wave1 = sin(uv.x * 28.0 - uTime * 1.45) * 0.095;",
-        "  float wave2 = sin(uv.x * 68.0 + uTime * 2.1) * 0.032 * (1.0 + uVocal * 2.5);",
-        "  float breath = sin(uv.x * 9.0 + uTime * 0.6) * 0.14 * uScrollAmp;",
-        "  p.y += breath * sin(uv.x * 3.14159);",
-        "  p += normal * (wave1 + wave2) * audioLift * sin(uv.y * 3.14159);",
-        "  vec4 wp = modelMatrix * vec4(p, 1.0);",
-        "  vW = wp.xyz;",
-        "  vN = normalize(mat3(modelMatrix) * normal);",
-        "  gl_Position = projectionMatrix * viewMatrix * wp;",
-        "}"
-      ].join("\n"),
-      fragmentShader: [
-        "uniform float uTime;",
-        "uniform float uFade;",
-        "uniform vec3 uCam;",
-        "uniform float uVocal;",
-        "uniform vec3 uAccent;",
-        "uniform float uAccentMix;",
-        "varying vec2 vRUv;",
-        "varying vec3 vN;",
-        "varying vec3 vW;",
-        "void main() {",
-        "  vec3 N = normalize(vN);",
-        "  if (!gl_FrontFacing) N = -N;",
-        "  vec3 V = normalize(uCam - vW);",
-        "  vec3 L1 = normalize(vec3(-0.55, 0.82, 0.58));",
-        "  vec3 L2 = normalize(vec3(0.76, 0.36, 0.52));",
-        "  vec3 L3 = normalize(vec3(0.05, -0.55, 0.85));",
-        "  vec3 H1 = normalize(L1 + V);",
-        "  vec3 H2 = normalize(L2 + V);",
-        "  vec3 H3 = normalize(L3 + V);",
-        "  float ndv = max(dot(N, V), 0.0);",
-        "  float diff = 0.12 + 0.58 * max(dot(N, L1), 0.0) + 0.28 * max(dot(N, L2), 0.0);",
-        "  float s1 = pow(max(dot(N, H1), 0.0), 72.0);",
-        "  float s2 = pow(max(dot(N, H2), 0.0), 30.0);",
-        "  float s3 = pow(max(dot(N, H3), 0.0), 150.0);",
-        "  float fres = pow(1.0 - ndv, 2.8);",
-        "  float u = vRUv.x;",
-        "  float v = vRUv.y;",
-        "  float flow = 0.5 + 0.5 * sin(u * 22.0 - uTime * 0.8 + sin(v * 6.2831) * 1.4);",
-        "  float rimline = smoothstep(0.055, 0.0, min(v, 1.0 - v));",
-        "  vec3 obsidianBronze = vec3(0.045, 0.018, 0.003);",
-        "  vec3 richGold = vec3(0.68, 0.36, 0.045);",
-        "  vec3 moltenGold = vec3(1.12, 0.72, 0.15);",
-        "  vec3 champagne = vec3(1.65, 1.32, 0.72);",
-        "  vec3 base = mix(obsidianBronze, richGold, clamp(diff * (0.72 + 0.38 * flow), 0.0, 1.0));",
-        "  base = mix(base, moltenGold, smoothstep(0.55, 1.0, diff) * 0.45);",
-        "  base = mix(base, uAccent * 0.85, uAccentMix * 0.42);",
-        "  vec3 col = base;",
-        "  col += champagne * s1 * (1.25 + uVocal * 0.7);",
-        "  col += moltenGold * s2 * 0.42;",
-        "  col += vec3(1.5, 1.35, 1.05) * s3 * 0.85;",
-        "  col += moltenGold * fres * 0.48;",
-        "  col += champagne * rimline * 0.65;",
-        "  float flute = pow(0.5 + 0.5 * sin(v * 34.0 + sin(u * 8.0) * 1.5), 7.0);",
-        "  col += moltenGold * flute * 0.24 * ndv;",
-        "  float ends = smoothstep(0.0, 0.08, u) * smoothstep(1.0, 0.92, u);",
-        "  col *= mix(0.18, 1.0, ends);",
-        "  gl_FragColor = vec4(col, uFade);",
-        "}"
-      ].join("\n")
-    });
-  }
-
-  const ribbonGroup = new THREE.Group();
-  scene.add(ribbonGroup);
-
-  const mainGeo = buildRibbonGeometry(1.0, 1.0, 0, 0, 640, 26);
-  const mainMat = createGoldRibbonMaterial(1.0, false);
-  const mainRibbon = new THREE.Mesh(mainGeo, mainMat);
-  ribbonGroup.add(mainRibbon);
-
-  // Delicate secondary harmonic overtone strand
-  const overtoneGeo = buildRibbonGeometry(0.76, 0.28, -2.4, 1.2, 420, 12);
-  const overtoneMat = createGoldRibbonMaterial(0.88, false);
-  const overtoneRibbon = new THREE.Mesh(overtoneGeo, overtoneMat);
-  overtoneRibbon.position.y = 0.55;
-  ribbonGroup.add(overtoneRibbon);
-
-  // Mirrored obsidian floor reflection of main ribbon
-  const reflMat = createGoldRibbonMaterial(0.24, true);
-  reflMat.depthTest = true;
-  const reflRibbon = new THREE.Mesh(mainGeo, reflMat);
-  reflRibbon.scale.y = -1;
-  reflRibbon.position.y = -0.05;
-  ribbonGroup.add(reflRibbon);
-
-  // Atmospheric warm-gold studio dust motes
-  const particleCount = 240;
-  const pPos = new Float32Array(particleCount * 3);
-  for (let i = 0; i < particleCount; i++) {
-    pPos[i * 3] = (Math.random() - 0.5) * 34;
-    pPos[i * 3 + 1] = Math.random() * 9 + 0.3;
-    pPos[i * 3 + 2] = (Math.random() - 0.5) * 18 - 3;
-  }
-  const pGeo = new THREE.BufferGeometry();
-  pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
-  const pMat = new THREE.PointsMaterial({
-    color: 0xeec46d,
-    size: 0.055,
-    transparent: true,
-    opacity: 0.38,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
-  const particles = new THREE.Points(pGeo, pMat);
-  scene.add(particles);
-
-  // Postprocessing: RenderPass + controlled UnrealBloomPass + OutputPass
   const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
+  const renderPass = new RenderPass(scene, camera);
+  composer.addPass(renderPass);
+
   const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
-    0.34,
+    0.30,
     0.55,
-    0.72
+    0.74
   );
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
 
-  // Chapter camera keyframes (0..5 across scroll progress)
-  const camKeyframes = [
-    { pos: new THREE.Vector3(0.0, 2.35, 14.8), look: new THREE.Vector3(0.0, 2.45, 0.0), ry: 0.0, elev: 0.0 },
-    { pos: new THREE.Vector3(-2.6, 2.7, 11.8), look: new THREE.Vector3(-0.4, 2.6, -1.0), ry: 0.14, elev: 0.25 },
-    { pos: new THREE.Vector3(3.1, 2.55, 12.2), look: new THREE.Vector3(0.4, 2.5, -1.2), ry: -0.16, elev: 0.12 },
-    { pos: new THREE.Vector3(0.0, 4.3, 16.4), look: new THREE.Vector3(0.0, 1.5, -2.0), ry: 0.0, elev: -1.1 },
-    { pos: new THREE.Vector3(-2.9, 2.4, 13.8), look: new THREE.Vector3(0.0, 2.3, -1.0), ry: 0.1, elev: -0.35 },
-    { pos: new THREE.Vector3(0.0, 2.85, 15.4), look: new THREE.Vector3(0.0, 2.1, -0.5), ry: 0.0, elev: -0.45 }
+  // ------------------------------------------------------------------
+  // 1. CURVED OBSIDIAN STUDIO CYCLORAMA
+  // ------------------------------------------------------------------
+  const cycUniforms = {
+    uGlowColor: { value: new THREE.Color(0x6b3d0f) },
+    uGlowStrength: { value: 0.28 },
+    uScroll: { value: 0 },
+    uEnergy: { value: 0 }
+  };
+
+  const cycGeo = new THREE.CylinderGeometry(32, 32, 38, 96, 1, true, Math.PI * 0.45, Math.PI * 1.1);
+  const cycMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: cycUniforms,
+    vertexShader: /* glsl */ `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uGlowColor;
+      uniform float uGlowStrength;
+      uniform float uScroll;
+      uniform float uEnergy;
+      varying vec2 vUv;
+      void main() {
+        float v = smoothstep(0.0, 0.78, vUv.y);
+        vec3 base = mix(vec3(0.006, 0.006, 0.009), vec3(0.018, 0.016, 0.022), v);
+        float gx = 0.5 + sin(uScroll * 4.5) * 0.12;
+        float gy = 0.44 + cos(uScroll * 3.0) * 0.05;
+        float spot = exp(-pow((vUv.x - gx) * 3.0, 2.0)) * exp(-pow((vUv.y - gy) * 2.4, 2.0));
+        float halo = exp(-pow((vUv.y - 0.24) * 4.8, 2.0)) * 0.26;
+        vec3 col = base + uGlowColor * (spot * (uGlowStrength + uEnergy * 0.24) + halo * 0.35);
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `
+  });
+  const cyc = new THREE.Mesh(cycGeo, cycMat);
+  cyc.position.set(0, 12, 0);
+  scene.add(cyc);
+
+  // ------------------------------------------------------------------
+  // 2. MIRRORED OBSIDIAN STUDIO FLOOR
+  // ------------------------------------------------------------------
+  const FLOOR_Y = -2.45;
+  const floorUniforms = {
+    uTime: { value: 0 },
+    uGlowColor: { value: new THREE.Color(0xc98a2e) },
+    uGlowStrength: { value: 0.24 },
+    uEnergy: { value: 0 }
+  };
+
+  const floorGeo = new THREE.PlaneGeometry(140, 140);
+  const floorMat = new THREE.ShaderMaterial({
+    uniforms: floorUniforms,
+    vertexShader: /* glsl */ `
+      varying vec3 vWorld;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorld = wp.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uTime;
+      uniform vec3 uGlowColor;
+      uniform float uGlowStrength;
+      uniform float uEnergy;
+      varying vec3 vWorld;
+      void main() {
+        float dist = length(vWorld.xz * vec2(0.065, 0.095));
+        float pool = exp(-dist * dist * 1.45);
+        float sheen = 0.94 + 0.06 * sin(vWorld.x * 1.4 + uTime * 0.5) * cos(vWorld.z * 0.8);
+        vec3 obsidian = vec3(0.011, 0.010, 0.014);
+        vec3 col = obsidian + uGlowColor * pool * (uGlowStrength + uEnergy * 0.25) * sheen;
+        float fogFade = smoothstep(38.0, 6.0, length(vWorld.xz));
+        col = mix(vec3(0.006, 0.006, 0.009), col, fogFade);
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `
+  });
+  const floor = new THREE.Mesh(floorGeo, floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = FLOOR_Y;
+  scene.add(floor);
+
+  // ------------------------------------------------------------------
+  // 3. SCULPTED MOLTEN-GOLD PRIMARY RIBBON + TWIN HARMONIC RIBBONS
+  //    + SYNCHRONIZED FLOOR REFLECTION RIBBONS
+  // ------------------------------------------------------------------
+  const sharedRibbonUniforms = {
+    uTime: { value: 0 },
+    uScroll: { value: 0 },
+    uPointer: { value: new THREE.Vector2(0, 0) },
+    uBass: { value: 0 },
+    uMid: { value: 0 },
+    uTreble: { value: 0 },
+    uTension: { value: 1.0 },
+    uSpread: { value: 1.0 },
+    uAccent: { value: new THREE.Color(0xe6b85c) }
+  };
+
+  const ribbonVertexChunk = /* glsl */ `
+    vec3 evalRibbon(vec2 uv, float t, float phase, float yOffset, float zOffset, float widthScale, float ampScale, float tension, float spread, vec2 ptr, float bass, float mid) {
+      float x = (uv.x - 0.5) * 28.0;
+      float v = (uv.y - 0.5) * 2.0;
+
+      float k1 = 0.28 * tension;
+      float wave1 = sin(x * k1 + t * 0.78 + phase) * 1.38 * ampScale;
+      float wave2 = cos(x * 0.52 - t * 0.56 + phase * 1.7) * 0.56 * ampScale;
+      float wave3 = sin(x * 0.94 + t * 1.35 + phase * 0.5) * (0.14 + bass * 0.52) * ampScale;
+
+      float centerFalloff = exp(-pow(x * 0.085, 2.0));
+      float pointerLift = ptr.y * 0.9 * centerFalloff + sin(x * 0.22 + ptr.x * 1.8) * 0.24 * abs(ptr.x);
+
+      float yCenter = 1.65 + yOffset * spread + wave1 + wave2 + wave3 + pointerLift;
+      float zCenter = zOffset + cos(x * 0.26 + t * 0.52 + phase) * 1.95 * spread + sin(x * 0.14 - t * 0.35) * 0.85;
+
+      float twist = x * (0.17 + 0.05 * tension) + t * 0.42 + phase + sin(x * 0.32 + t * 0.6) * 0.55;
+      float halfWidth = (0.78 + 0.34 * sin(uv.x * 3.14159) + mid * 0.22) * widthScale;
+
+      float dy = v * halfWidth * cos(twist);
+      float dz = v * halfWidth * sin(twist);
+
+      return vec3(x, yCenter + dy, zCenter + dz);
+    }
+  `;
+
+  function createRibbonMaterial(opts) {
+    return new THREE.ShaderMaterial({
+      side: THREE.DoubleSide,
+      transparent: opts.transparent || false,
+      depthWrite: opts.depthWrite !== undefined ? opts.depthWrite : true,
+      blending: opts.blending || THREE.NormalBlending,
+      uniforms: {
+        uTime: sharedRibbonUniforms.uTime,
+        uScroll: sharedRibbonUniforms.uScroll,
+        uPointer: sharedRibbonUniforms.uPointer,
+        uBass: sharedRibbonUniforms.uBass,
+        uMid: sharedRibbonUniforms.uMid,
+        uTreble: sharedRibbonUniforms.uTreble,
+        uTension: sharedRibbonUniforms.uTension,
+        uSpread: sharedRibbonUniforms.uSpread,
+        uAccent: sharedRibbonUniforms.uAccent,
+        uPhase: { value: opts.phase },
+        uYOffset: { value: opts.yOffset },
+        uZOffset: { value: opts.zOffset },
+        uWidthScale: { value: opts.widthScale },
+        uAmpScale: { value: opts.ampScale },
+        uTintA: { value: new THREE.Color(opts.tintA) },
+        uTintB: { value: new THREE.Color(opts.tintB) },
+        uOpacity: { value: opts.opacity },
+        uIsReflection: { value: opts.isReflection ? 1.0 : 0.0 },
+        uFloorY: { value: FLOOR_Y }
+      },
+      vertexShader: /* glsl */ `
+        uniform float uTime;
+        uniform vec2 uPointer;
+        uniform float uBass;
+        uniform float uMid;
+        uniform float uTension;
+        uniform float uSpread;
+        uniform float uPhase;
+        uniform float uYOffset;
+        uniform float uZOffset;
+        uniform float uWidthScale;
+        uniform float uAmpScale;
+        uniform float uIsReflection;
+        uniform float uFloorY;
+
+        varying vec2 vUv;
+        varying vec3 vWorldPos;
+        varying vec3 vNormalDir;
+        varying float vHeightAboveFloor;
+
+        ${ribbonVertexChunk}
+
+        void main() {
+          vUv = uv;
+          float eps = 0.004;
+          vec3 p = evalRibbon(uv, uTime, uPhase, uYOffset, uZOffset, uWidthScale, uAmpScale, uTension, uSpread, uPointer, uBass, uMid);
+          vec3 pu = evalRibbon(uv + vec2(eps, 0.0), uTime, uPhase, uYOffset, uZOffset, uWidthScale, uAmpScale, uTension, uSpread, uPointer, uBass, uMid);
+          vec3 pv = evalRibbon(uv + vec2(0.0, eps), uTime, uPhase, uYOffset, uZOffset, uWidthScale, uAmpScale, uTension, uSpread, uPointer, uBass, uMid);
+
+          vec3 n = normalize(cross(pu - p, pv - p));
+          vHeightAboveFloor = max(0.0, p.y - uFloorY);
+
+          if (uIsReflection > 0.5) {
+            p.y = uFloorY - (p.y - uFloorY) * 0.72;
+            n.y = -n.y;
+          }
+
+          vec4 wp = modelMatrix * vec4(p, 1.0);
+          vWorldPos = wp.xyz;
+          vNormalDir = normalize(mat3(modelMatrix) * n);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform float uTime;
+        uniform float uTreble;
+        uniform float uBass;
+        uniform vec3 uAccent;
+        uniform vec3 uTintA;
+        uniform vec3 uTintB;
+        uniform float uOpacity;
+        uniform float uIsReflection;
+
+        varying vec2 vUv;
+        varying vec3 vWorldPos;
+        varying vec3 vNormalDir;
+        varying float vHeightAboveFloor;
+
+        void main() {
+          vec3 N = normalize(vNormalDir);
+          if (!gl_FrontFacing) N = -N;
+          vec3 V = normalize(cameraPosition - vWorldPos);
+
+          vec3 L1 = normalize(vec3(0.45, 0.85, 0.65));
+          vec3 L2 = normalize(vec3(-0.75, 0.35, 0.55));
+          vec3 H1 = normalize(L1 + V);
+          vec3 H2 = normalize(L2 + V);
+
+          // Anisotropic brushed-gold longitudinal grooves
+          float groove = sin(vUv.y * 46.0 + sin(vUv.x * 12.0 + uTime * 0.4) * 0.6) * 0.5 + 0.5;
+          float fineGroove = sin(vUv.y * 120.0) * 0.5 + 0.5;
+
+          float diff1 = max(dot(N, L1), 0.0);
+          float diff2 = max(dot(N, L2), 0.0);
+          float spec1 = pow(max(dot(N, H1), 0.0), 34.0) * (0.75 + 0.45 * groove);
+          float spec2 = pow(max(dot(N, H2), 0.0), 18.0) * 0.55;
+          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.8);
+
+          vec3 baseGold = mix(uTintA, uTintB, diff1 * 0.72 + groove * 0.28);
+          baseGold = mix(baseGold, uAccent, 0.22);
+
+          vec3 lit = baseGold * (0.28 + diff1 * 0.88 + diff2 * 0.34);
+          lit += vec3(1.0, 0.94, 0.78) * (spec1 * 1.15 + spec2 * 0.45);
+          lit += uTintB * fresnel * (0.68 + uTreble * 0.55 + uBass * 0.25);
+          lit += vec3(1.0, 0.9, 0.68) * fineGroove * 0.06;
+
+          // Edge fade at ribbon ends
+          float endFade = smoothstep(0.0, 0.09, vUv.x) * smoothstep(1.0, 0.91, vUv.x);
+          float edgeSoft = smoothstep(0.0, 0.06, vUv.y) * smoothstep(1.0, 0.94, vUv.y);
+          float alpha = uOpacity * endFade * (0.65 + 0.35 * edgeSoft);
+
+          if (uIsReflection > 0.5) {
+            float reflFade = exp(-vHeightAboveFloor * 0.30) * 0.34;
+            lit *= 0.85;
+            alpha *= reflFade;
+          }
+
+          gl_FragColor = vec4(lit, alpha);
+        }
+      `
+    });
+  }
+
+  const primaryGeo = new THREE.PlaneGeometry(1, 1, isMobile ? 150 : 220, isMobile ? 28 : 44);
+  const harmonicGeo = new THREE.PlaneGeometry(1, 1, isMobile ? 110 : 160, 14);
+
+  const ribbonConfigs = [
+    {
+      geo: primaryGeo,
+      phase: 0.0,
+      yOffset: 0.0,
+      zOffset: 0.0,
+      widthScale: 1.08,
+      ampScale: 1.0,
+      tintA: 0x7c4e12,
+      tintB: 0xfbe5a8,
+      opacity: 0.97,
+      transparent: true
+    },
+    {
+      geo: harmonicGeo,
+      phase: 1.55,
+      yOffset: 1.25,
+      zOffset: -1.65,
+      widthScale: 0.34,
+      ampScale: 0.86,
+      tintA: 0x996926,
+      tintB: 0xfff0c8,
+      opacity: 0.72,
+      transparent: true
+    },
+    {
+      geo: harmonicGeo,
+      phase: -1.35,
+      yOffset: -0.95,
+      zOffset: 1.15,
+      widthScale: 0.28,
+      ampScale: 0.78,
+      tintA: 0x6b3a16,
+      tintB: 0xe6a856,
+      opacity: 0.64,
+      transparent: true
+    }
   ];
 
-  const targetPos = new THREE.Vector3();
-  const targetLook = new THREE.Vector3();
-  const currentLook = new THREE.Vector3(0, 2.45, 0);
+  const ribbonGroup = new THREE.Group();
+  scene.add(ribbonGroup);
+
+  ribbonConfigs.forEach((cfg) => {
+    const mainMesh = new THREE.Mesh(cfg.geo, createRibbonMaterial({ ...cfg, isReflection: false }));
+    ribbonGroup.add(mainMesh);
+
+    const reflMesh = new THREE.Mesh(
+      cfg.geo,
+      createRibbonMaterial({
+        ...cfg,
+        isReflection: true,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      })
+    );
+    ribbonGroup.add(reflMesh);
+  });
+
+  // ------------------------------------------------------------------
+  // 4. VOLUMETRIC ATMOSPHERIC CONCERT LIGHT SHAFTS (GOD-RAYS)
+  // ------------------------------------------------------------------
+  const beamGroup = new THREE.Group();
+  scene.add(beamGroup);
+
+  const beamUniforms = {
+    uTime: { value: 0 },
+    uColor: { value: new THREE.Color(0xf0bd66) },
+    uOpacity: { value: 0.14 },
+    uEnergy: { value: 0 }
+  };
+
+  const beamMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+    uniforms: beamUniforms,
+    vertexShader: /* glsl */ `
+      varying vec2 vUv;
+      varying vec3 vNormalWorld;
+      varying vec3 vWorldPos;
+      void main() {
+        vUv = uv;
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldPos = wp.xyz;
+        vNormalWorld = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uTime;
+      uniform vec3 uColor;
+      uniform float uOpacity;
+      uniform float uEnergy;
+      varying vec2 vUv;
+      varying vec3 vNormalWorld;
+      varying vec3 vWorldPos;
+      void main() {
+        vec3 V = normalize(cameraPosition - vWorldPos);
+        float edge = pow(abs(dot(normalize(vNormalWorld), V)), 2.2);
+        float vert = smoothstep(0.0, 0.35, vUv.y) * smoothstep(1.0, 0.18, vUv.y);
+        float shimmer = 0.85 + 0.15 * sin(vUv.x * 18.0 + uTime * 0.45 + vUv.y * 6.0);
+        float a = edge * vert * shimmer * (uOpacity + uEnergy * 0.08);
+        gl_FragColor = vec4(uColor, a);
+      }
+    `
+  });
+
+  const beamSpecs = [
+    { pos: [-7.2, 8.8, -5.5], rotZ: -0.36, rotX: 0.08, rTop: 0.35, rBot: 4.8, h: 24 },
+    { pos: [-1.8, 9.5, -7.2], rotZ: -0.14, rotX: 0.12, rTop: 0.45, rBot: 5.8, h: 25 },
+    { pos: [4.2, 9.2, -6.2], rotZ: 0.22, rotX: 0.1, rTop: 0.4, rBot: 5.2, h: 24 },
+    { pos: [8.6, 8.4, -4.8], rotZ: 0.4, rotX: 0.06, rTop: 0.3, rBot: 4.4, h: 23 }
+  ];
+
+  const beams = beamSpecs.map((b) => {
+    const geo = new THREE.CylinderGeometry(b.rTop, b.rBot, b.h, 32, 1, true);
+    const mesh = new THREE.Mesh(geo, beamMat);
+    mesh.position.set(b.pos[0], b.pos[1], b.pos[2]);
+    mesh.rotation.set(b.rotX, 0, b.rotZ);
+    beamGroup.add(mesh);
+    return { mesh, baseRotZ: b.rotZ };
+  });
+
+  // ------------------------------------------------------------------
+  // 5. AUDIO-REACTIVE SPECTRAL PARTICLE FIELD (720 GOLDEN MOTES)
+  // ------------------------------------------------------------------
+  const particleCount = isMobile ? 420 : 720;
+  const pPos = new Float32Array(particleCount * 3);
+  const pSeed = new Float32Array(particleCount);
+  const pSize = new Float32Array(particleCount);
+
+  for (let i = 0; i < particleCount; i++) {
+    pPos[i * 3] = (Math.random() - 0.5) * 34;
+    pPos[i * 3 + 1] = Math.random() * 13.5 - 2.2;
+    pPos[i * 3 + 2] = (Math.random() - 0.5) * 18 - 1.5;
+    pSeed[i] = Math.random() * Math.PI * 2;
+    pSize[i] = 4 + Math.random() * 11;
+  }
+
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+  pGeo.setAttribute("aSeed", new THREE.BufferAttribute(pSeed, 1));
+  pGeo.setAttribute("aSize", new THREE.BufferAttribute(pSize, 1));
+
+  const pUniforms = {
+    uTime: { value: 0 },
+    uBass: { value: 0 },
+    uTreble: { value: 0 },
+    uColor: { value: new THREE.Color(0xf7d794) }
+  };
+
+  const pMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: pUniforms,
+    vertexShader: /* glsl */ `
+      attribute float aSeed;
+      attribute float aSize;
+      uniform float uTime;
+      uniform float uBass;
+      uniform float uTreble;
+      varying float vAlpha;
+      void main() {
+        vec3 pos = position;
+        pos.y = mod(pos.y + uTime * (0.14 + uBass * 0.28) + 2.2, 13.5) - 2.2;
+        pos.x += sin(uTime * 0.35 + aSeed) * 0.42;
+        pos.z += cos(uTime * 0.28 + aSeed * 1.3) * 0.35;
+        vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = (aSize * (1.0 + uTreble * 0.45)) * (12.0 / max(2.0, -mv.z));
+        vAlpha = 0.28 + 0.55 * (0.5 + 0.5 * sin(uTime * 1.4 + aSeed * 3.0));
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uColor;
+      varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5));
+        float glow = smoothstep(0.5, 0.04, d);
+        glow = pow(glow, 1.8);
+        gl_FragColor = vec4(uColor, glow * vAlpha * 0.54);
+      }
+    `
+  });
+
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
+
+  // ------------------------------------------------------------------
+  // 6. ACOUSTIC RESONANCE WAVE FILAMENTS (OPEN 3D SINUSOIDAL CURVES)
+  // ------------------------------------------------------------------
+  const filamentUniforms = {
+    uTime: { value: 0 },
+    uBass: { value: 0 },
+    uMid: { value: 0 },
+    uColor: { value: new THREE.Color(0xe6b85c) }
+  };
+
+  const filaments = [];
+  for (let f = 0; f < 3; f++) {
+    const segs = 120;
+    const pts = new Float32Array((segs + 1) * 3);
+    const fUv = new Float32Array(segs + 1);
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      pts[i * 3] = (u - 0.5) * 30;
+      pts[i * 3 + 1] = 2.0 + (f - 1) * 1.45;
+      pts[i * 3 + 2] = -3.8 - f * 1.5;
+      fUv[i] = u;
+    }
+    const fGeo = new THREE.BufferGeometry();
+    fGeo.setAttribute("position", new THREE.BufferAttribute(pts, 3));
+    fGeo.setAttribute("aU", new THREE.BufferAttribute(fUv, 1));
+
+    const fMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: filamentUniforms.uTime,
+        uBass: filamentUniforms.uBass,
+        uMid: filamentUniforms.uMid,
+        uColor: filamentUniforms.uColor,
+        uIndex: { value: f }
+      },
+      vertexShader: /* glsl */ `
+        attribute float aU;
+        uniform float uTime;
+        uniform float uBass;
+        uniform float uMid;
+        uniform float uIndex;
+        varying float vU;
+        void main() {
+          vU = aU;
+          vec3 p = position;
+          float env = sin(aU * 3.14159);
+          p.y += sin(p.x * (0.36 + uIndex * 0.12) + uTime * (0.85 + uIndex * 0.2)) * (0.55 + uBass * 0.85) * env;
+          p.z += cos(p.x * 0.24 - uTime * 0.5 + uIndex) * (0.4 + uMid * 0.6) * env;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform vec3 uColor;
+        varying float vU;
+        void main() {
+          float fade = smoothstep(0.0, 0.18, vU) * smoothstep(1.0, 0.82, vU);
+          gl_FragColor = vec4(uColor, fade * 0.32);
+        }
+      `
+    });
+
+    const line = new THREE.Line(fGeo, fMat);
+    scene.add(line);
+    filaments.push(line);
+  }
+
+  // ------------------------------------------------------------------
+  // 7. SIX-CHAPTER CAMERA & ATMOSPHERE CHOREOGRAPHY
+  // ------------------------------------------------------------------
+  const chapters = [
+    // 0: Hero : Wide regal front-3/4, sweeping molten gold
+    {
+      cam: new THREE.Vector3(0.0, 2.35, 14.4),
+      look: new THREE.Vector3(0.0, 1.65, 0.0),
+      tension: 1.0,
+      spread: 1.0,
+      beamOpacity: 0.075,
+      beamColor: new THREE.Color(0xf2bf66),
+      cycColor: new THREE.Color(0x6e3f0f),
+      cycStrength: 0.28
+    },
+    // 1: Featured Release (Rahasin) : Intimate right sweep, soaring vocal crest
+    {
+      cam: new THREE.Vector3(3.1, 1.85, 11.4),
+      look: new THREE.Vector3(-0.6, 1.75, 0.0),
+      tension: 1.24,
+      spread: 0.88,
+      beamOpacity: 0.095,
+      beamColor: new THREE.Color(0xffb84d),
+      cycColor: new THREE.Color(0x7d420c),
+      cycStrength: 0.32
+    },
+    // 2: Discography : High crane angle, wide acoustic mixing stage
+    {
+      cam: new THREE.Vector3(-2.6, 4.45, 13.2),
+      look: new THREE.Vector3(0.3, 1.35, 0.0),
+      tension: 0.88,
+      spread: 1.34,
+      beamOpacity: 0.07,
+      beamColor: new THREE.Color(0xdcc292),
+      cycColor: new THREE.Color(0x403324),
+      cycStrength: 0.26
+    },
+    // 3: Selected Films : Deep cinema darkroom, quiet golden horizon
+    {
+      cam: new THREE.Vector3(0.5, 1.55, 15.8),
+      look: new THREE.Vector3(0.0, 1.85, 0.0),
+      tension: 0.78,
+      spread: 0.92,
+      beamOpacity: 0.055,
+      beamColor: new THREE.Color(0xc9a05b),
+      cycColor: new THREE.Color(0x3a2612),
+      cycStrength: 0.18
+    },
+    // 4: Artist Profile (The Voice) : Intimate left sculptural profile
+    {
+      cam: new THREE.Vector3(-3.3, 1.75, 11.9),
+      look: new THREE.Vector3(0.5, 1.75, 0.0),
+      tension: 1.15,
+      spread: 1.06,
+      beamOpacity: 0.085,
+      beamColor: new THREE.Color(0xf6d899),
+      cycColor: new THREE.Color(0x633c18),
+      cycStrength: 0.28
+    },
+    // 5: Press & Bookings : Grand symmetric spotlight finale
+    {
+      cam: new THREE.Vector3(0.0, 3.05, 13.6),
+      look: new THREE.Vector3(0.0, 1.65, 0.0),
+      tension: 1.05,
+      spread: 1.15,
+      beamOpacity: 0.095,
+      beamColor: new THREE.Color(0xf5c872),
+      cycColor: new THREE.Color(0x734414),
+      cycStrength: 0.32
+    }
+  ];
+
+  const camPos = new THREE.Vector3().copy(chapters[0].cam);
+  const camLook = new THREE.Vector3().copy(chapters[0].look);
+  const tmpColorA = new THREE.Color();
+  const tmpColorB = new THREE.Color();
 
   window.addEventListener("pointermove", (e) => {
-    state.pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
-    state.pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+    state.pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+    state.pointerY = -(e.clientY / window.innerHeight) * 2 + 1;
   }, { passive: true });
 
   window.addEventListener("resize", () => {
@@ -359,66 +696,97 @@ function initStage() {
     const h = window.innerHeight;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
+    renderer.setSize(w, h);
     composer.setSize(w, h);
   });
 
   const clock = new THREE.Clock();
-  state.webglReady = true;
+  let running = true;
+
+  document.addEventListener("visibilitychange", () => {
+    running = !document.hidden;
+    if (running) clock.getDelta();
+  });
 
   function animate() {
     requestAnimationFrame(animate);
-    const t = clock.getElapsedTime();
+    if (!running) return;
 
-    // Interpolate camera across 6 chapters
-    const scaled = state.scrollProgress * (camKeyframes.length - 1);
-    const i0 = Math.floor(scaled);
-    const i1 = Math.min(camKeyframes.length - 1, i0 + 1);
-    const f = scaled - i0;
-    const smoothF = f * f * (3 - 2 * f);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const t = clock.elapsedTime;
 
-    const k0 = camKeyframes[i0];
-    const k1 = camKeyframes[i1];
+    state.scroll += (state.scrollTarget - state.scroll) * Math.min(1, dt * 5.2);
+    state.smoothPX += (state.pointerX - state.smoothPX) * Math.min(1, dt * 4.0);
+    state.smoothPY += (state.pointerY - state.smoothPY) * Math.min(1, dt * 4.0);
+    state.accent.lerp(state.accentTarget, Math.min(1, dt * 3.0));
 
-    targetPos.lerpVectors(k0.pos, k1.pos, smoothF);
-    targetPos.x += state.pointerX * 0.45;
-    targetPos.y -= state.pointerY * 0.25;
+    // Interpolate between adjacent chapter keyframes
+    const fIdx = state.scroll * (chapters.length - 1);
+    const idxA = Math.min(chapters.length - 1, Math.floor(fIdx));
+    const idxB = Math.min(chapters.length - 1, idxA + 1);
+    const mixT = fIdx - idxA;
+    const easeT = mixT * mixT * (3 - 2 * mixT);
 
-    targetLook.lerpVectors(k0.look, k1.look, smoothF);
+    const chA = chapters[idxA];
+    const chB = chapters[idxB];
 
-    camera.position.lerp(targetPos, 0.06);
-    currentLook.lerp(targetLook, 0.06);
-    camera.lookAt(currentLook);
+    camPos.lerpVectors(chA.cam, chB.cam, easeT);
+    camLook.lerpVectors(chA.look, chB.look, easeT);
 
-    const targetRy = THREE.MathUtils.lerp(k0.ry, k1.ry, smoothF);
-    const targetElev = THREE.MathUtils.lerp(k0.elev, k1.elev, smoothF);
-    ribbonGroup.rotation.y += (targetRy - ribbonGroup.rotation.y) * 0.05;
-    ribbonGroup.position.y += (targetElev - ribbonGroup.position.y) * 0.05;
+    camera.position.set(
+      camPos.x + state.smoothPX * 0.68,
+      camPos.y + state.smoothPY * 0.36 + Math.sin(t * 0.4) * 0.08,
+      camPos.z
+    );
+    camera.lookAt(camLook.x + state.smoothPX * 0.22, camLook.y + state.smoothPY * 0.14, camLook.z);
 
-    // Smooth accent color transition
-    state.accentColor.lerp(state.accentTarget, 0.04);
-    state.accentMix += (state.accentMixTarget - state.accentMix) * 0.04;
+    // Update ribbon uniforms
+    sharedRibbonUniforms.uTime.value = t;
+    sharedRibbonUniforms.uScroll.value = state.scroll;
+    sharedRibbonUniforms.uPointer.value.set(state.smoothPX, state.smoothPY);
+    sharedRibbonUniforms.uBass.value += (state.bass - sharedRibbonUniforms.uBass.value) * 0.18;
+    sharedRibbonUniforms.uMid.value += (state.mid - sharedRibbonUniforms.uMid.value) * 0.18;
+    sharedRibbonUniforms.uTreble.value += (state.treble - sharedRibbonUniforms.uTreble.value) * 0.18;
+    sharedRibbonUniforms.uTension.value = THREE.MathUtils.lerp(chA.tension, chB.tension, easeT);
+    sharedRibbonUniforms.uSpread.value = THREE.MathUtils.lerp(chA.spread, chB.spread, easeT);
+    sharedRibbonUniforms.uAccent.value.copy(state.accent);
 
-    const mats = [mainMat, overtoneMat, reflMat];
-    for (const m of mats) {
-      m.uniforms.uTime.value = t;
-      m.uniforms.uCam.value.copy(camera.position);
-      m.uniforms.uBass.value = state.bass;
-      m.uniforms.uVocal.value = state.vocal;
-      m.uniforms.uAccent.value.copy(state.accentColor);
-      m.uniforms.uAccentMix.value = state.accentMix;
-    }
+    // Update cyclorama & floor
+    tmpColorA.copy(chA.cycColor).lerp(chB.cycColor, easeT);
+    cycUniforms.uGlowColor.value.copy(tmpColorA);
+    cycUniforms.uGlowStrength.value = THREE.MathUtils.lerp(chA.cycStrength, chB.cycStrength, easeT);
+    cycUniforms.uScroll.value = state.scroll;
+    cycUniforms.uEnergy.value = state.energy;
 
-    cycUniforms.uScroll.value = state.scrollProgress;
-    cycUniforms.uGlowStrength.value = 0.42 + state.bass * 0.35;
+    floorUniforms.uTime.value = t;
+    floorUniforms.uGlowColor.value.copy(state.accent).multiplyScalar(0.75);
+    floorUniforms.uGlowStrength.value = 0.20 + 0.12 * (1.0 - Math.abs(state.scroll - 0.5));
+    floorUniforms.uEnergy.value = state.energy;
 
-    particles.rotation.y = t * 0.015;
-    particles.position.y = Math.sin(t * 0.35) * 0.18;
+    // Update volumetric concert light shafts
+    tmpColorB.copy(chA.beamColor).lerp(chB.beamColor, easeT);
+    beamUniforms.uTime.value = t;
+    beamUniforms.uColor.value.copy(tmpColorB);
+    beamUniforms.uOpacity.value = THREE.MathUtils.lerp(chA.beamOpacity, chB.beamOpacity, easeT);
+    beamUniforms.uEnergy.value = state.energy;
+
+    beams.forEach((b, i) => {
+      b.mesh.rotation.z = b.baseRotZ + Math.sin(t * 0.25 + i * 1.3) * 0.045 + (state.scroll - 0.5) * 0.09;
+    });
+
+    // Update spectral particles & resonance filaments
+    pUniforms.uTime.value = t;
+    pUniforms.uBass.value = sharedRibbonUniforms.uBass.value;
+    pUniforms.uTreble.value = sharedRibbonUniforms.uTreble.value;
+
+    filamentUniforms.uTime.value = t;
+    filamentUniforms.uBass.value = sharedRibbonUniforms.uBass.value;
+    filamentUniforms.uMid.value = sharedRibbonUniforms.uMid.value;
+    filamentUniforms.uColor.value.copy(state.accent);
 
     composer.render();
   }
 
+  state.webglReady = true;
   animate();
-}
-
-initStage();
+})();

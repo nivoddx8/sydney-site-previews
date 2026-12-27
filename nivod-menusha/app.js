@@ -1,19 +1,14 @@
-(() => {
-  "use strict";
-
-  // =========================================================================
-  // 1. VERIFIED MUSIC & FILM DATA
-  // =========================================================================
+(function initApp() {
   const TRACKS = [
     {
       num: "01",
       title: "Rahasin",
       year: "2026",
-      subtitle: "2026 · Indu Music Studio Sydney",
+      subtitle: "2026 · Sydney Studio Single",
       credit: "Produced by RITHMAL · 30-second studio preview",
       cover: "assets/covers/01-rahasin.webp",
       audio: "assets/audio/01-rahasin.mp3",
-      accent: "#e2aa4b",
+      accent: "#e6b85c",
       spotify: "https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK",
       apple: "https://music.apple.com/au/album/rahasin/1893231518?i=1893231519",
       youtube: "https://www.youtube.com/watch?v=KB5rYmqE53E"
@@ -158,9 +153,9 @@
     }
   ];
 
-  // =========================================================================
-  // 2. DX8 CONTENT PROTECTION
-  // =========================================================================
+  // ------------------------------------------------------------------
+  // 1. DX8 CONTENT PROTECTION
+  // ------------------------------------------------------------------
   document.addEventListener("contextmenu", (e) => {
     const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
     if (tag === "input" || tag === "textarea" || tag === "select") return;
@@ -168,319 +163,33 @@
   });
 
   document.addEventListener("dragstart", (e) => {
-    const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
-    if (tag === "img" || tag === "canvas" || tag === "svg") e.preventDefault();
+    e.preventDefault();
   });
 
   document.addEventListener("keydown", (e) => {
     const key = (e.key || "").toLowerCase();
-    const mod = e.ctrlKey || e.metaKey;
-    if (
-      key === "f12" ||
-      (mod && (key === "s" || key === "u")) ||
-      (mod && e.shiftKey && (key === "i" || key === "j" || key === "c"))
-    ) {
+    if (key === "f12") {
+      e.preventDefault();
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && (key === "s" || key === "u")) {
+      e.preventDefault();
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (key === "i" || key === "j" || key === "c")) {
       e.preventDefault();
     }
   });
 
-  // =========================================================================
-  // 3. AUDIO ENGINE + WEB AUDIO API ANALYSER
-  // =========================================================================
-  const audio = document.getElementById("audioEngine");
-  const navAudioPill = document.getElementById("navAudioPill");
-  const navAudioLabel = document.getElementById("navAudioLabel");
-  const heroCapsule = document.getElementById("heroCapsule");
-  const heroPlayBtn = document.getElementById("heroPlayBtn");
-  const releasePlayBtn = document.getElementById("releasePlayBtn");
-  const releasePlayText = document.getElementById("releasePlayText");
-  const releaseProgressRail = document.getElementById("releaseProgressRail");
-  const releaseProgressFill = document.getElementById("releaseProgressFill");
-  const releaseTime = document.getElementById("releaseTime");
-
-  const activeTrackCover = document.getElementById("activeTrackCover");
-  const activeTrackNum = document.getElementById("activeTrackNum");
-  const activeTrackTitle = document.getElementById("activeTrackTitle");
-  const activeTrackSubtitle = document.getElementById("activeTrackSubtitle");
-  const activeTrackCredit = document.getElementById("activeTrackCredit");
-  const activeSpotify = document.getElementById("activeSpotify");
-  const activeApple = document.getElementById("activeApple");
-  const activeYoutube = document.getElementById("activeYoutube");
-  const discPlayBtn = document.getElementById("discPlayBtn");
-  const discPlayLabel = document.getElementById("discPlayLabel");
-  const discProgressRail = document.getElementById("discProgressRail");
-  const discProgressFill = document.getElementById("discProgressFill");
-  const discTime = document.getElementById("discTime");
-  const trackListEl = document.getElementById("trackList");
-
-  let activeTrackIdx = 0;
-  let audioCtx = null;
-  let analyser = null;
-  let freqData = null;
-
-  function ensureAnalyser() {
-    if (audioCtx) {
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      return;
-    }
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    try {
-      audioCtx = new Ctx();
-      const src = audioCtx.createMediaElementSource(audio);
-      analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 1024;
-      analyser.smoothingTimeConstant = 0.82;
-      src.connect(analyser);
-      analyser.connect(audioCtx.destination);
-      freqData = new Uint8Array(analyser.frequencyBinCount);
-    } catch (_) {
-      analyser = null;
-    }
-  }
-
-  function formatTime(sec) {
-    if (!isFinite(sec) || sec < 0) return "0:00";
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return m + ":" + (s < 10 ? "0" : "") + s;
-  }
-
-  function updatePlayingUI() {
-    const playing = !audio.paused && !audio.ended;
-    const isRahasin = activeTrackIdx === 0;
-    const track = TRACKS[activeTrackIdx];
-
-    navAudioPill.classList.toggle("is-playing", playing);
-    navAudioLabel.textContent = playing ? track.title : "Listen";
-
-    heroCapsule.classList.toggle("is-playing", playing && isRahasin);
-    heroPlayBtn.classList.toggle("is-playing", playing && isRahasin);
-
-    releasePlayBtn.classList.toggle("is-playing", playing && isRahasin);
-    releasePlayText.textContent = playing && isRahasin ? "Pause Preview" : "Play 30s Preview";
-
-    discPlayBtn.classList.toggle("is-playing", playing);
-    discPlayLabel.textContent = playing ? "Pause" : "Play Preview";
-  }
-
-  function selectTrack(idx, autoplay = false) {
-    activeTrackIdx = idx;
-    const t = TRACKS[idx];
-
-    activeTrackCover.src = t.cover;
-    activeTrackCover.alt = t.title + " single artwork";
-    activeTrackNum.textContent = t.num + " / 08 · " + t.year;
-    activeTrackTitle.textContent = t.title;
-    activeTrackSubtitle.textContent = t.subtitle;
-    activeTrackCredit.textContent = t.credit;
-    activeSpotify.href = t.spotify;
-    activeApple.href = t.apple;
-    activeYoutube.href = t.youtube;
-
-    document.querySelectorAll(".track-row-btn").forEach((btn, i) => {
-      btn.classList.toggle("is-active", i === idx);
-      btn.setAttribute("aria-current", i === idx ? "true" : "false");
-    });
-
-    if (window.__STAGE3D__) {
-      window.__STAGE3D__.setAccentColor(t.accent, idx === 0 ? 0.14 : 0.34);
-    }
-
-    if (autoplay) {
-      const srcNeedsUpdate = !audio.src || !audio.src.endsWith(t.audio);
-      if (srcNeedsUpdate) {
-        audio.src = t.audio;
-        audio.load();
-      }
-    }
-
-    if (autoplay) {
-      ensureAnalyser();
-      audio.play().catch(() => {});
-    }
-    updatePlayingUI();
-  }
-
-  function toggleTrack(idx) {
-    if (activeTrackIdx === idx && !audio.paused) {
-      audio.pause();
-      updatePlayingUI();
-    } else {
-      selectTrack(idx, true);
-    }
-  }
-
-  // Render Discography list
-  TRACKS.forEach((t, i) => {
-    const li = document.createElement("li");
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "track-row-btn" + (i === 0 ? " is-active" : "");
-    btn.innerHTML =
-      '<span class="track-row-num">' + t.num + "</span>" +
-      '<span class="track-row-title">' + t.title + "</span>" +
-      '<span class="track-row-year">' + t.year + "</span>";
-    btn.addEventListener("click", () => selectTrack(i, true));
-    li.appendChild(btn);
-    trackListEl.appendChild(li);
-  });
-
-  heroPlayBtn.addEventListener("click", () => toggleTrack(0));
-  releasePlayBtn.addEventListener("click", () => toggleTrack(0));
-  discPlayBtn.addEventListener("click", () => toggleTrack(activeTrackIdx));
-  navAudioPill.addEventListener("click", () => toggleTrack(activeTrackIdx));
-
-  function bindSeek(railEl, onlyRahasin = false) {
-    railEl.addEventListener("click", (e) => {
-      if (onlyRahasin && activeTrackIdx !== 0) {
-        selectTrack(0, true);
-        return;
-      }
-      if (!audio.duration) return;
-      const rect = railEl.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      audio.currentTime = ratio * audio.duration;
-    });
-  }
-  bindSeek(releaseProgressRail, true);
-  bindSeek(discProgressRail, false);
-
-  audio.addEventListener("play", updatePlayingUI);
-  audio.addEventListener("pause", updatePlayingUI);
-  audio.addEventListener("ended", updatePlayingUI);
-  audio.addEventListener("timeupdate", () => {
-    const dur = audio.duration || 30;
-    const pct = Math.min(100, (audio.currentTime / dur) * 100);
-    const label = formatTime(audio.currentTime) + " / " + formatTime(dur);
-
-    discProgressFill.style.width = pct + "%";
-    discProgressRail.setAttribute("aria-valuenow", String(Math.round(pct)));
-    discTime.textContent = label;
-
-    if (activeTrackIdx === 0) {
-      releaseProgressFill.style.width = pct + "%";
-      releaseProgressRail.setAttribute("aria-valuenow", String(Math.round(pct)));
-      releaseTime.textContent = label;
-    }
-  });
-
-  // Audio analyser loop feeding Stage 3D
-  function audioTick() {
-    requestAnimationFrame(audioTick);
-    if (!window.__STAGE3D__) return;
-    if (analyser && freqData && !audio.paused) {
-      analyser.getByteFrequencyData(freqData);
-      let bass = 0, mid = 0, vocal = 0;
-      for (let i = 1; i < 12; i++) bass += freqData[i];
-      for (let i = 12; i < 48; i++) mid += freqData[i];
-      for (let i = 48; i < 140; i++) vocal += freqData[i];
-      window.__STAGE3D__.setAudioLevels(
-        bass / (11 * 255),
-        mid / (36 * 255),
-        vocal / (92 * 255)
-      );
-    } else {
-      window.__STAGE3D__.setAudioLevels(0, 0, 0);
-    }
-  }
-  audioTick();
-
-  // =========================================================================
-  // 4. DARKROOM FILMS SCREENING ROOM + YOUTUBE MODAL
-  // =========================================================================
-  const filmIndexEl = document.getElementById("filmIndex");
-  const screeningThumb = document.getElementById("screeningThumb");
-  const screeningNum = document.getElementById("screeningNum");
-  const screeningTitle = document.getElementById("screeningTitle");
-  const screeningMeta = document.getElementById("screeningMeta");
-  const screeningYoutubeLink = document.getElementById("screeningYoutubeLink");
-  const screeningPlayBtn = document.getElementById("screeningPlayBtn");
-
-  const cinemaModal = document.getElementById("cinemaModal");
-  const cinemaBackdrop = document.getElementById("cinemaBackdrop");
-  const cinemaCloseBtn = document.getElementById("cinemaCloseBtn");
-  const cinemaModalTitle = document.getElementById("cinemaModalTitle");
-  const cinemaStage = document.getElementById("cinemaStage");
-
-  let activeFilmIdx = 0;
-
-  function selectFilm(idx) {
-    activeFilmIdx = idx;
-    const f = FILMS[idx];
-    screeningThumb.src = f.thumb;
-    screeningThumb.alt = f.alt;
-    screeningNum.textContent = "FILM " + f.num + " / 04";
-    screeningTitle.textContent = f.title;
-    screeningMeta.textContent = f.meta;
-    screeningYoutubeLink.href = f.url;
-
-    document.querySelectorAll(".film-row-btn").forEach((btn, i) => {
-      btn.classList.toggle("is-active", i === idx);
-      btn.setAttribute("aria-current", i === idx ? "true" : "false");
-    });
-  }
-
-  function openFilmModal(idx) {
-    const f = FILMS[idx];
-    if (!audio.paused) audio.pause();
-    cinemaModalTitle.textContent = f.title + " · " + f.subtitle;
-    cinemaStage.innerHTML =
-      '<iframe src="https://www.youtube-nocookie.com/embed/' + f.videoId + '?autoplay=1&rel=0" ' +
-      'title="' + f.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    cinemaModal.classList.add("is-open");
-    cinemaModal.setAttribute("aria-hidden", "false");
-  }
-
-  function closeFilmModal() {
-    cinemaModal.classList.remove("is-open");
-    cinemaModal.setAttribute("aria-hidden", "true");
-    cinemaStage.innerHTML = "";
-  }
-
-  FILMS.forEach((f, i) => {
-    const li = document.createElement("li");
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "film-row-btn" + (i === 0 ? " is-active" : "");
-    btn.innerHTML =
-      '<span class="film-row-num">' + f.num + "</span>" +
-      '<span class="film-row-copy">' +
-        '<span class="film-row-title">' + f.title + "</span>" +
-        '<span class="film-row-sub">' + f.subtitle + "</span>" +
-      "</span>" +
-      '<span class="film-row-year">' + f.year + "</span>";
-    btn.addEventListener("mouseenter", () => selectFilm(i));
-    btn.addEventListener("focus", () => selectFilm(i));
-    btn.addEventListener("click", () => selectFilm(i));
-    li.appendChild(btn);
-    filmIndexEl.appendChild(li);
-  });
-
-  screeningPlayBtn.addEventListener("click", () => openFilmModal(activeFilmIdx));
-  cinemaBackdrop.addEventListener("click", closeFilmModal);
-  cinemaCloseBtn.addEventListener("click", closeFilmModal);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && cinemaModal.classList.contains("is-open")) {
-      closeFilmModal();
-    }
-  });
-
-  // =========================================================================
-  // 5. LENIS + GSAP SCROLLTRIGGER + CHAPTER SPINE
-  // =========================================================================
-  const scenes = Array.from(document.querySelectorAll(".scene"));
-  const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
-  const spineCounter = document.getElementById("spineCounter");
-  const spineFill = document.getElementById("spineFill");
-  const spineName = document.getElementById("spineName");
-
+  // ------------------------------------------------------------------
+  // 2. LENIS + GSAP SCROLLTRIGGER CHOREOGRAPHY
+  // ------------------------------------------------------------------
   let lenis = null;
-  if (typeof window.Lenis === "function") {
+  if (window.Lenis) {
     lenis = new window.Lenis({
       duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true
+      smoothWheel: true,
+      wheelMultiplier: 0.95
     });
     function raf(time) {
       lenis.raf(time);
@@ -489,47 +198,49 @@
     requestAnimationFrame(raf);
   }
 
-  document.querySelectorAll("[data-nav]").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      const id = link.getAttribute("data-nav");
-      const target = document.getElementById(id);
-      if (!target) return;
-      e.preventDefault();
-      if (lenis) {
-        lenis.scrollTo(target, { offset: 0 });
-      } else {
-        target.scrollIntoView({ behavior: "smooth" });
-      }
-    });
-  });
+  const topbar = document.getElementById("topbar");
+  const spineIndex = document.getElementById("spineIndex");
+  const spineFill = document.getElementById("spineFill");
+  const chapters = Array.from(document.querySelectorAll(".chapter"));
+  const navLinks = Array.from(document.querySelectorAll(".topnav a"));
 
   function updateScrollState() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const p = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
     if (window.__STAGE3D__) {
-      window.__STAGE3D__.setScrollProgress(p);
+      window.__STAGE3D__.setScrollProgress(progress);
+    }
+    if (topbar) {
+      topbar.classList.toggle("is-scrolled", window.scrollY > 36);
+    }
+    if (spineFill) {
+      spineFill.style.height = Math.max(16.6, progress * 100) + "%";
     }
 
-    let currentIdx = 0;
     const midY = window.innerHeight * 0.45;
-    scenes.forEach((sec, idx) => {
+    let activeChapter = 0;
+    chapters.forEach((sec, idx) => {
       const rect = sec.getBoundingClientRect();
-      if (rect.top <= midY) currentIdx = idx;
+      if (rect.top <= midY && rect.bottom >= midY * 0.4) {
+        activeChapter = idx;
+      }
     });
 
-    const total = scenes.length;
-    spineCounter.textContent = "0" + (currentIdx + 1) + " / 0" + total;
-    spineFill.style.height = ((currentIdx + 1) / total) * 100 + "%";
-    spineName.textContent = scenes[currentIdx].getAttribute("data-label") || "";
+    if (spineIndex) {
+      spineIndex.textContent = "0" + (activeChapter + 1);
+    }
+    if (window.__STAGE3D__) {
+      window.__STAGE3D__.setChapter(activeChapter);
+    }
 
-    const activeId = scenes[currentIdx].id;
+    const activeId = chapters[activeChapter] ? chapters[activeChapter].id : "";
     navLinks.forEach((a) => {
-      a.classList.toggle("is-active", a.getAttribute("data-nav") === activeId);
+      a.classList.toggle("is-active", a.getAttribute("href") === "#" + activeId);
     });
   }
 
   window.addEventListener("scroll", updateScrollState, { passive: true });
-  window.addEventListener("resize", updateScrollState);
+  window.addEventListener("resize", updateScrollState, { passive: true });
   updateScrollState();
 
   if (window.gsap && window.ScrollTrigger) {
@@ -537,55 +248,418 @@
     if (lenis) {
       lenis.on("scroll", window.ScrollTrigger.update);
     }
+    document.querySelectorAll(".glass-panel, .tilt-plate, .film-monitor").forEach((el) => {
+      window.gsap.fromTo(
+        el,
+        { y: 22 },
+        {
+          y: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true
+          }
+        }
+      );
+    });
+  }
 
-    // Subtle hero wordmark parallax on scroll
-    window.gsap.to("#wordmarkUpper", {
-      yPercent: -14,
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#overture",
-        start: "top top",
-        end: "bottom top",
-        scrub: true
+  // Smooth anchor scrolling
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const targetId = anchor.getAttribute("href");
+      if (!targetId || targetId === "#") return;
+      const target = document.querySelector(targetId);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -20 });
+      } else {
+        target.scrollIntoView({ behavior: "smooth" });
       }
     });
-    window.gsap.to("#wordmarkLower", {
-      yPercent: 10,
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#overture",
-        start: "top top",
-        end: "bottom top",
-        scrub: true
+  });
+
+  // ------------------------------------------------------------------
+  // 3. SUBTLE 3D PERSPECTIVE TILT ON ARTWORK & PORTRAIT PLATES
+  // ------------------------------------------------------------------
+  document.querySelectorAll("[data-tilt]").forEach((plate) => {
+    plate.addEventListener("pointermove", (e) => {
+      const rect = plate.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      plate.style.transform = `perspective(900px) rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg) translateY(-3px)`;
+    });
+    plate.addEventListener("pointerleave", () => {
+      plate.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)";
+    });
+  });
+
+  // ------------------------------------------------------------------
+  // 4. WEB AUDIO ENGINE + DISCOGRAPHY + FLOATING CAPSULE
+  // ------------------------------------------------------------------
+  const audio = document.getElementById("audioEngine");
+  const topListenBtn = document.getElementById("topListenBtn");
+  const topListenLabel = document.getElementById("topListenLabel");
+  const releasePlayBtn = document.getElementById("releasePlayBtn");
+  const releaseTime = document.getElementById("releaseTime");
+  const releaseScrub = document.getElementById("releaseScrub");
+  const releaseScrubFill = document.getElementById("releaseScrubFill");
+
+  const nowCover = document.getElementById("nowCover");
+  const nowNum = document.getElementById("nowNum");
+  const nowTitle = document.getElementById("nowTitle");
+  const nowSubtitle = document.getElementById("nowSubtitle");
+  const nowCredit = document.getElementById("nowCredit");
+  const nowPlayBtn = document.getElementById("nowPlayBtn");
+  const nowTime = document.getElementById("nowTime");
+  const nowScrub = document.getElementById("nowScrub");
+  const nowScrubFill = document.getElementById("nowScrubFill");
+  const nowSpotify = document.getElementById("nowSpotify");
+  const nowApple = document.getElementById("nowApple");
+  const nowYoutube = document.getElementById("nowYoutube");
+  const tracklistEl = document.getElementById("tracklist");
+
+  const capsulePlayBtn = document.getElementById("capsulePlayBtn");
+  const capsuleTitle = document.getElementById("capsuleTitle");
+  const capsuleSub = document.getElementById("capsuleSub");
+  const capsuleTime = document.getElementById("capsuleTime");
+  const capsuleBars = Array.from(document.querySelectorAll("#capsuleBars i"));
+
+  let currentTrackIndex = 0;
+  let audioCtx = null;
+  let analyser = null;
+  let freqData = null;
+
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function ensureWebAudio() {
+    if (audioCtx || !audio) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.82;
+      const src = audioCtx.createMediaElementSource(audio);
+      src.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+    } catch (_err) {
+      analyser = null;
+    }
+  }
+
+  function renderTracklist() {
+    if (!tracklistEl) return;
+    tracklistEl.innerHTML = "";
+    TRACKS.forEach((t, idx) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "track-row" + (idx === currentTrackIndex ? " is-active" : "");
+      btn.innerHTML = `
+        <span class="track-num">${t.num}</span>
+        <span class="track-name">${t.title}</span>
+        <span class="track-year">${t.year}</span>
+      `;
+      btn.addEventListener("click", () => {
+        selectTrack(idx, true);
+      });
+      li.appendChild(btn);
+      tracklistEl.appendChild(li);
+    });
+  }
+
+  function syncPlayerUI() {
+    const t = TRACKS[currentTrackIndex];
+    const playing = audio && !audio.paused && !audio.ended;
+
+    document.body.classList.toggle("is-playing", Boolean(playing));
+    if (topListenLabel) topListenLabel.textContent = playing ? "Pause" : "Listen";
+    if (capsulePlayBtn) capsulePlayBtn.textContent = playing ? "❚❚" : "▶";
+    if (capsuleTitle) capsuleTitle.textContent = t.title;
+    if (capsuleSub) capsuleSub.textContent = "TRACK " + t.num + " · " + t.year;
+
+    if (nowPlayBtn) {
+      nowPlayBtn.querySelector(".btn-icon").textContent = playing ? "❚❚" : "▶";
+      nowPlayBtn.querySelector(".btn-text").textContent = playing ? "Pause Preview" : "Play Preview";
+    }
+    if (releasePlayBtn) {
+      const isRahasinPlaying = playing && currentTrackIndex === 0;
+      releasePlayBtn.querySelector(".btn-icon").textContent = isRahasinPlaying ? "❚❚" : "▶";
+      releasePlayBtn.querySelector(".btn-text").textContent = isRahasinPlaying ? "Pause Preview" : "Play 30s Preview";
+    }
+  }
+
+  function selectTrack(idx, autoPlay) {
+    currentTrackIndex = idx;
+    const t = TRACKS[idx];
+
+    if (nowCover) {
+      nowCover.src = t.cover;
+      nowCover.alt = t.title + " single artwork";
+    }
+    if (nowNum) nowNum.textContent = t.num + " / 08 · " + t.year;
+    if (nowTitle) nowTitle.textContent = t.title;
+    if (nowSubtitle) nowSubtitle.textContent = t.subtitle;
+    if (nowCredit) nowCredit.textContent = t.credit;
+    if (nowSpotify) nowSpotify.href = t.spotify;
+    if (nowApple) nowApple.href = t.apple;
+    if (nowYoutube) nowYoutube.href = t.youtube;
+
+    if (window.__STAGE3D__) {
+      window.__STAGE3D__.setAccentColor(t.accent);
+    }
+
+    renderTracklist();
+
+    if (audio) {
+      const needsLoad = !audio.getAttribute("data-src") || audio.getAttribute("data-src") !== t.audio;
+      if (needsLoad) {
+        audio.src = t.audio;
+        audio.setAttribute("data-src", t.audio);
+      }
+      if (autoPlay) {
+        ensureWebAudio();
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        audio.play().catch(() => {});
+      }
+    }
+    syncPlayerUI();
+  }
+
+  function togglePlay(idx) {
+    if (typeof idx === "number" && idx !== currentTrackIndex) {
+      selectTrack(idx, true);
+      return;
+    }
+    if (!audio) return;
+    if (!audio.getAttribute("data-src")) {
+      selectTrack(currentTrackIndex, true);
+      return;
+    }
+    if (audio.paused) {
+      ensureWebAudio();
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      audio.play().catch(() => {});
+    } else {
+      audio.pause();
+    }
+    syncPlayerUI();
+  }
+
+  if (topListenBtn) topListenBtn.addEventListener("click", () => togglePlay());
+  if (capsulePlayBtn) capsulePlayBtn.addEventListener("click", () => togglePlay());
+  if (nowPlayBtn) nowPlayBtn.addEventListener("click", () => togglePlay());
+  if (releasePlayBtn) releasePlayBtn.addEventListener("click", () => togglePlay(0));
+
+  function bindScrub(railEl, onlyTrackZero) {
+    if (!railEl || !audio) return;
+    railEl.addEventListener("click", (e) => {
+      if (onlyTrackZero && currentTrackIndex !== 0) {
+        selectTrack(0, true);
+        return;
+      }
+      if (!audio.duration || !Number.isFinite(audio.duration)) return;
+      const rect = railEl.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+    });
+  }
+  bindScrub(nowScrub, false);
+  bindScrub(releaseScrub, true);
+
+  if (audio) {
+    audio.addEventListener("play", syncPlayerUI);
+    audio.addEventListener("pause", syncPlayerUI);
+    audio.addEventListener("ended", () => {
+      syncPlayerUI();
+    });
+    audio.addEventListener("timeupdate", () => {
+      const dur = audio.duration && Number.isFinite(audio.duration) ? audio.duration : 30;
+      const pct = Math.min(100, (audio.currentTime / dur) * 100);
+      if (nowScrubFill) nowScrubFill.style.width = pct + "%";
+      if (nowTime) nowTime.textContent = formatTime(audio.currentTime) + " / " + formatTime(dur);
+      if (capsuleTime) capsuleTime.textContent = formatTime(audio.currentTime);
+      if (currentTrackIndex === 0) {
+        if (releaseScrubFill) releaseScrubFill.style.width = pct + "%";
+        if (releaseTime) releaseTime.textContent = formatTime(audio.currentTime) + " / " + formatTime(dur);
       }
     });
   }
 
-  // =========================================================================
-  // 6. BOOKING FORM HANDLER
-  // =========================================================================
+  function audioFrameLoop() {
+    requestAnimationFrame(audioFrameLoop);
+    if (analyser && freqData && audio && !audio.paused) {
+      analyser.getByteFrequencyData(freqData);
+      let bassSum = 0, midSum = 0, trebleSum = 0;
+      for (let i = 0; i < 12; i++) bassSum += freqData[i];
+      for (let i = 12; i < 48; i++) midSum += freqData[i];
+      for (let i = 48; i < 96; i++) trebleSum += freqData[i];
+
+      const bass = bassSum / (12 * 255);
+      const mid = midSum / (36 * 255);
+      const treble = trebleSum / (48 * 255);
+      const energy = (bass * 0.5 + mid * 0.35 + treble * 0.15);
+
+      if (window.__STAGE3D__) {
+        window.__STAGE3D__.setAudioEnergy({ bass, mid, treble, energy });
+      }
+      capsuleBars.forEach((bar, i) => {
+        const v = freqData[4 + i * 7] / 255;
+        bar.style.height = Math.max(4, Math.round(v * 18)) + "px";
+      });
+    } else {
+      if (window.__STAGE3D__) {
+        window.__STAGE3D__.setAudioEnergy({ bass: 0, mid: 0, treble: 0, energy: 0 });
+      }
+      capsuleBars.forEach((bar, i) => {
+        bar.style.height = (4 + ((i * 3) % 7)) + "px";
+      });
+    }
+  }
+  audioFrameLoop();
+  renderTracklist();
+  syncPlayerUI();
+
+  // ------------------------------------------------------------------
+  // 5. SELECTED FILMS DARKROOM SCREENING ROOM (CROSSFADE + MODAL)
+  // ------------------------------------------------------------------
+  const filmIndexEl = document.getElementById("filmIndex");
+  const monitorImgA = document.getElementById("monitorImgA");
+  const monitorImgB = document.getElementById("monitorImgB");
+  const monitorNum = document.getElementById("monitorNum");
+  const monitorTitle = document.getElementById("monitorTitle");
+  const monitorMeta = document.getElementById("monitorMeta");
+  const monitorYoutube = document.getElementById("monitorYoutube");
+  const screenPlayBtn = document.getElementById("screenPlayBtn");
+
+  const filmModal = document.getElementById("filmModal");
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalClose = document.getElementById("modalClose");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalMeta = document.getElementById("modalMeta");
+  const modalYoutube = document.getElementById("modalYoutube");
+  const modalFrame = document.getElementById("modalFrame");
+
+  let activeFilmIdx = 0;
+  let showingA = true;
+
+  function renderFilmIndex() {
+    if (!filmIndexEl) return;
+    filmIndexEl.innerHTML = "";
+    FILMS.forEach((f, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "film-item" + (idx === activeFilmIdx ? " is-active" : "");
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", String(idx === activeFilmIdx));
+      btn.setAttribute("data-film-index", String(idx));
+      btn.innerHTML = `
+        <span class="film-item-num">${f.num}</span>
+        <span>
+          <span class="film-item-title">${f.title}</span>
+          <span class="film-item-sub">${f.subtitle}</span>
+        </span>
+        <span class="film-item-year">${f.year}</span>
+      `;
+      btn.addEventListener("click", () => selectFilm(idx));
+      btn.addEventListener("mouseenter", () => {
+        if (window.innerWidth > 980) selectFilm(idx);
+      });
+      filmIndexEl.appendChild(btn);
+    });
+  }
+
+  function selectFilm(idx) {
+    if (idx === activeFilmIdx && monitorTitle && monitorTitle.textContent === FILMS[idx].title) return;
+    activeFilmIdx = idx;
+    const f = FILMS[idx];
+
+    const incoming = showingA ? monitorImgB : monitorImgA;
+    const outgoing = showingA ? monitorImgA : monitorImgB;
+    if (incoming && outgoing) {
+      incoming.src = f.thumb;
+      incoming.alt = f.alt;
+      incoming.classList.add("is-active");
+      outgoing.classList.remove("is-active");
+      showingA = !showingA;
+    }
+
+    if (monitorNum) monitorNum.textContent = "FILM " + f.num + " / 04 · " + f.year;
+    if (monitorTitle) monitorTitle.textContent = f.title;
+    if (monitorMeta) monitorMeta.textContent = f.meta;
+    if (monitorYoutube) monitorYoutube.href = f.url;
+
+    document.querySelectorAll(".film-item").forEach((el, i) => {
+      el.classList.toggle("is-active", i === idx);
+      el.setAttribute("aria-selected", String(i === idx));
+    });
+  }
+
+  function openFilmModal() {
+    const f = FILMS[activeFilmIdx];
+    if (!filmModal || !modalFrame) return;
+    if (audio && !audio.paused) audio.pause();
+    if (modalTitle) modalTitle.textContent = f.title;
+    if (modalMeta) modalMeta.textContent = f.meta;
+    if (modalYoutube) modalYoutube.href = f.url;
+    modalFrame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${f.videoId}?autoplay=1&rel=0" title="${f.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    filmModal.hidden = false;
+  }
+
+  function closeFilmModal() {
+    if (!filmModal || !modalFrame) return;
+    filmModal.hidden = true;
+    modalFrame.innerHTML = "";
+  }
+
+  if (screenPlayBtn) screenPlayBtn.addEventListener("click", openFilmModal);
+  if (modalClose) modalClose.addEventListener("click", closeFilmModal);
+  if (modalBackdrop) modalBackdrop.addEventListener("click", closeFilmModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && filmModal && !filmModal.hidden) closeFilmModal();
+  });
+
+  renderFilmIndex();
+
+  // ------------------------------------------------------------------
+  // 6. BOOKING ENQUIRY FORM
+  // ------------------------------------------------------------------
   const bookingForm = document.getElementById("bookingForm");
   const formStatus = document.getElementById("formStatus");
 
-  bookingForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("bfName").value.trim();
-    const email = document.getElementById("bfEmail").value.trim();
-    const type = document.getElementById("bfType").value;
-    const message = document.getElementById("bfMessage").value.trim();
+  if (bookingForm && formStatus) {
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(bookingForm);
+      const name = String(data.get("name") || "").trim();
+      const email = String(data.get("email") || "").trim();
+      const type = String(data.get("type") || "Booking Enquiry").trim();
+      const message = String(data.get("message") || "").trim();
 
-    if (!name || !email || !message) {
-      formStatus.textContent = "Please complete your name, email, and message.";
-      return;
-    }
+      if (!name || !email || !message) {
+        formStatus.textContent = "Please complete your name, email, and brief.";
+        return;
+      }
 
-    const subject = encodeURIComponent(type + " from " + name);
-    const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nInquiry: " + type + "\n\n" + message);
-    formStatus.textContent = "Opening your mail client to send to info@nivodmenusha.com.";
-    window.location.href = "mailto:info@nivodmenusha.com?subject=" + subject + "&body=" + body;
-  });
-
-  // Initialize default track & film
-  selectTrack(0, false);
-  selectFilm(0);
+      const subject = encodeURIComponent(type + " from " + name);
+      const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nEnquiry Type: " + type + "\n\n" + message);
+      window.location.href = "mailto:info@nivodmenusha.com?subject=" + subject + "&body=" + body;
+      formStatus.textContent = "Opening your mail app to send to info@nivodmenusha.com.";
+    });
+  }
 })();

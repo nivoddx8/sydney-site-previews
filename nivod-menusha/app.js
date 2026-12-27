@@ -1,12 +1,9 @@
-/* ==========================================================================
-   NIVOD MENUSHA V5 — GSAP SCROLLTRIGGER + LENIS + KLEOS LISTENING ENGINE
-   ========================================================================== */
 (() => {
   "use strict";
 
-  const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // All 8 Verified Original Tracks with Bespoke KLEOS 3D Color Worlds
+  // =========================================================================
+  // 1. VERIFIED MUSIC & FILM DATA
+  // =========================================================================
   const TRACKS = [
     {
       num: "01",
@@ -16,10 +13,7 @@
       credit: "Produced by RITHMAL · 30-second studio preview",
       cover: "assets/covers/01-rahasin.webp",
       audio: "assets/audio/01-rahasin.mp3",
-      colorA: "#f0c478",
-      colorB: "#b8333a",
-      bg: "#0e0608",
-      rgb: "184, 51, 58",
+      accent: "#e2aa4b",
       spotify: "https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK",
       apple: "https://music.apple.com/au/album/rahasin/1893231518?i=1893231519",
       youtube: "https://www.youtube.com/watch?v=KB5rYmqE53E"
@@ -32,10 +26,7 @@
       credit: "Melody by Waruna Gunatilake · 30-second studio preview",
       cover: "assets/covers/02-sansara-ganudenuwa.webp",
       audio: "assets/audio/02-sansara-ganudenuwa.mp3",
-      colorA: "#f4cf82",
-      colorB: "#c87d32",
-      bg: "#0f0a06",
-      rgb: "200, 125, 50",
+      accent: "#d68d38",
       spotify: "https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK",
       apple: "https://music.apple.com/au/album/sansara-ganudenuwa/1892918161?i=1892918162",
       youtube: "https://www.youtube.com/watch?v=mWHR1R728B8"
@@ -45,13 +36,10 @@
       title: "Mage Ahasema Paya",
       year: "2018",
       subtitle: "2018 · Duet ft. Falan Andrea",
-      credit: "Mixed & Mastered by Mayura Liyanage · 30-second studio preview",
+      credit: "Mixed and Mastered by Mayura Liyanage · 30-second studio preview",
       cover: "assets/covers/03-mage-ahasema-paya.webp",
       audio: "assets/audio/03-mage-ahasema-paya.mp3",
-      colorA: "#a7e3cf",
-      colorB: "#2d7c6b",
-      bg: "#060e0d",
-      rgb: "45, 124, 107",
+      accent: "#72c9b3",
       spotify: "https://open.spotify.com/track/4h9XYedby5hsGPVKOcHubh",
       apple: "https://music.apple.com/au/artist/nivod-menusha/1892846524",
       youtube: "https://www.youtube.com/watch?v=gRQ2UXuQ4r0"
@@ -64,10 +52,7 @@
       credit: "Sirasa TV Production · 30-second studio preview",
       cover: "assets/covers/04-nil-ahasa-ananthai.webp",
       audio: "assets/audio/04-nil-ahasa-ananthai.mp3",
-      colorA: "#9ec8f6",
-      colorB: "#2c5ea8",
-      bg: "#060a12",
-      rgb: "44, 94, 168",
+      accent: "#76a8e8",
       spotify: "https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK",
       apple: "https://music.apple.com/au/album/nil-ahasa-ananthai/1893649085?i=1893649086",
       youtube: "https://www.youtube.com/watch?v=BeBBygZQAbM"
@@ -80,10 +65,7 @@
       credit: "Music by Krishantha Weerasinghe · Arranged by Waruna Gunathilaka",
       cover: "assets/covers/05-maha-asani-wehi.webp",
       audio: "assets/audio/05-maha-asani-wehi.mp3",
-      colorA: "#c5d2de",
-      colorB: "#5a728a",
-      bg: "#080b0f",
-      rgb: "90, 114, 138",
+      accent: "#9eb4c8",
       spotify: "https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK",
       apple: "https://music.apple.com/au/album/maha-asani-wehi/1893649051?i=6762284444",
       youtube: "https://www.youtube.com/watch?v=61E3iUJIJn4"
@@ -96,10 +78,7 @@
       credit: "Music by Ashanthi De Alwis · Ethno Entertainment",
       cover: "assets/covers/06-mudu-haduwa.webp",
       audio: "assets/audio/06-mudu-haduwa.mp3",
-      colorA: "#ebb4b8",
-      colorB: "#9e4856",
-      bg: "#10070a",
-      rgb: "158, 72, 86",
+      accent: "#d68692",
       spotify: "https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK",
       apple: "https://music.apple.com/au/artist/nivod-menusha/1892846524",
       youtube: "https://www.youtube.com/watch?v=QGaQeD2c06M"
@@ -108,14 +87,11 @@
       num: "07",
       title: "Harima Sundarai",
       year: "2013",
-      subtitle: "2013 · ft. Lasantha Roshan & Ensemble",
+      subtitle: "2013 · ft. Lasantha Roshan and Ensemble",
       credit: "Composed by Nalin Perera · Recorded at Marians Studios",
       cover: "assets/covers/07-harima-sundarai.webp",
       audio: "assets/audio/07-harima-sundarai.mp3",
-      colorA: "#f2d394",
-      colorB: "#b88a44",
-      bg: "#0e0b06",
-      rgb: "184, 138, 68",
+      accent: "#e2bf78",
       spotify: "https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK",
       apple: "https://music.apple.com/au/album/harima-sundarai-feat-lasantha-roshan/1893230983?i=1893230985",
       youtube: "https://www.youtube.com/watch?v=fFE2-DXt5Gc"
@@ -128,581 +104,488 @@
       credit: "Music by Jananath Warakagoda · Lyrics by Geeth Tharanga",
       cover: "assets/covers/08-api-nagam-yanava.webp",
       audio: "assets/audio/08-api-nagam-yanava.mp3",
-      colorA: "#8ee0d8",
-      colorB: "#2b8682",
-      bg: "#060e0e",
-      rgb: "43, 134, 130",
+      accent: "#6ec7be",
       spotify: "https://open.spotify.com/artist/2nDjcwAl9aCCiqzcaP7DzK",
       apple: "https://music.apple.com/au/album/api-nagam-yanava-feat-savani-tilani-akila-sudesh-lasantha/1893649204?i=1893649416",
       youtube: "https://www.youtube.com/watch?v=8Lf0_6aE2qQ"
     }
   ];
 
-  // DOM References
+  const FILMS = [
+    {
+      num: "01",
+      title: "Rahasin",
+      subtitle: "Official Music Video",
+      year: "2026",
+      meta: "Official Music Video · 2026",
+      videoId: "KB5rYmqE53E",
+      url: "https://www.youtube.com/watch?v=KB5rYmqE53E",
+      thumb: "assets/films/01-rahasin-official.jpg",
+      alt: "Rahasin official music video YouTube thumbnail"
+    },
+    {
+      num: "02",
+      title: "Male Ruwata",
+      subtitle: "Live Duet with T.M. Jayarathne",
+      year: "Live",
+      meta: "Live Concert Duet with T.M. Jayarathne",
+      videoId: "w7o6GO8lY5U",
+      url: "https://www.youtube.com/watch?v=w7o6GO8lY5U",
+      thumb: "assets/films/02-male-ruwata-official.jpg",
+      alt: "Male Ruwata live duet with T.M. Jayarathne YouTube thumbnail"
+    },
+    {
+      num: "03",
+      title: "SAFAL Awards 2025",
+      subtitle: "Live in Concert · Duet with Ishi Yogya",
+      year: "2025",
+      meta: "SAFAL Awards 2025 Live in Concert · Duet with Ishi Yogya",
+      videoId: "IKG-8HVWmcw",
+      url: "https://www.youtube.com/watch?v=IKG-8HVWmcw",
+      thumb: "assets/films/03-safal-2025-official.jpg",
+      alt: "SAFAL Awards 2025 live in concert duet with Ishi Yogya YouTube thumbnail"
+    },
+    {
+      num: "04",
+      title: "Mage Ahasema Paya",
+      subtitle: "Official Music Video ft. Falan Andrea",
+      year: "2018",
+      meta: "Official Music Video ft. Falan Andrea · 2018",
+      videoId: "gRQ2UXuQ4r0",
+      url: "https://www.youtube.com/watch?v=gRQ2UXuQ4r0",
+      thumb: "assets/films/04-mage-ahasema-paya-official.jpg",
+      alt: "Mage Ahasema Paya featuring Falan Andrea official YouTube thumbnail"
+    }
+  ];
+
+  // =========================================================================
+  // 2. DX8 CONTENT PROTECTION
+  // =========================================================================
+  document.addEventListener("contextmenu", (e) => {
+    const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    e.preventDefault();
+  });
+
+  document.addEventListener("dragstart", (e) => {
+    const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+    if (tag === "img" || tag === "canvas" || tag === "svg") e.preventDefault();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    const key = (e.key || "").toLowerCase();
+    const mod = e.ctrlKey || e.metaKey;
+    if (
+      key === "f12" ||
+      (mod && (key === "s" || key === "u")) ||
+      (mod && e.shiftKey && (key === "i" || key === "j" || key === "c"))
+    ) {
+      e.preventDefault();
+    }
+  });
+
+  // =========================================================================
+  // 3. AUDIO ENGINE + WEB AUDIO API ANALYSER
+  // =========================================================================
   const audio = document.getElementById("audioEngine");
   const navAudioPill = document.getElementById("navAudioPill");
   const navAudioLabel = document.getElementById("navAudioLabel");
+  const heroCapsule = document.getElementById("heroCapsule");
   const heroPlayBtn = document.getElementById("heroPlayBtn");
-  const stagePlayBtn = document.getElementById("stagePlayBtn");
-  const stageRingFill = document.getElementById("stageRingFill");
-  const stagePlayState = document.getElementById("stagePlayState");
-  const stagePlayTime = document.getElementById("stagePlayTime");
-  const trackDisplayTitle = document.getElementById("trackDisplayTitle");
-  const trackSubtitle = document.getElementById("trackSubtitle");
-  const trackCredit = document.getElementById("trackCredit");
-  const linkSpotify = document.getElementById("linkSpotify");
-  const linkApple = document.getElementById("linkApple");
-  const linkYoutube = document.getElementById("linkYoutube");
-  const chapterDiscsBar = document.getElementById("chapterDiscsBar");
-  const trackIndexRail = document.getElementById("trackIndexRail");
-  const spineCounter = document.getElementById("spineCounter");
-  const spineFill = document.getElementById("spineFill");
-  const spineName = document.getElementById("spineName");
-  const irisVeil = document.getElementById("irisVeil");
+  const releasePlayBtn = document.getElementById("releasePlayBtn");
+  const releasePlayText = document.getElementById("releasePlayText");
+  const releaseProgressRail = document.getElementById("releaseProgressRail");
+  const releaseProgressFill = document.getElementById("releaseProgressFill");
+  const releaseTime = document.getElementById("releaseTime");
+
+  const activeTrackCover = document.getElementById("activeTrackCover");
+  const activeTrackNum = document.getElementById("activeTrackNum");
+  const activeTrackTitle = document.getElementById("activeTrackTitle");
+  const activeTrackSubtitle = document.getElementById("activeTrackSubtitle");
+  const activeTrackCredit = document.getElementById("activeTrackCredit");
+  const activeSpotify = document.getElementById("activeSpotify");
+  const activeApple = document.getElementById("activeApple");
+  const activeYoutube = document.getElementById("activeYoutube");
+  const discPlayBtn = document.getElementById("discPlayBtn");
+  const discPlayLabel = document.getElementById("discPlayLabel");
+  const discProgressRail = document.getElementById("discProgressRail");
+  const discProgressFill = document.getElementById("discProgressFill");
+  const discTime = document.getElementById("discTime");
+  const trackListEl = document.getElementById("trackList");
 
   let activeTrackIdx = 0;
-  let isPlaying = false;
-  const RING_CIRCUMFERENCE = 2 * Math.PI * 29; // 182.21
+  let audioCtx = null;
+  let analyser = null;
+  let freqData = null;
 
-  function formatTime(sec) {
-    if (!Number.isFinite(sec) || sec < 0) return "0:00";
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return m + ":" + String(s).padStart(2, "0");
-  }
-
-  function syncPlayUI() {
-    [navAudioPill, heroPlayBtn, stagePlayBtn].forEach((el) => {
-      if (el) el.classList.toggle("is-playing", isPlaying);
-    });
-    if (navAudioLabel) {
-      navAudioLabel.textContent = isPlaying ? TRACKS[activeTrackIdx].title : "Listen";
-    }
-    if (stagePlayState) {
-      stagePlayState.textContent = isPlaying ? "Now Spinning · Preview" : "Drop Needle · Listen";
-    }
-    if (window.NivodStage) {
-      window.NivodStage.setPlaying(isPlaying);
-    }
-  }
-
-  function applyTrackTheme(idx, animateTitle = true) {
-    const t = TRACKS[idx];
-    activeTrackIdx = idx;
-
-    document.documentElement.style.setProperty("--accent", t.colorB);
-    document.documentElement.style.setProperty("--accent-rgb", t.rgb);
-
-    if (window.NivodStage) {
-      window.NivodStage.setTrackTheme({
-        colorA: t.colorA,
-        colorB: t.colorB,
-        bg: t.bg,
-        coverUrl: t.cover
-      });
-    }
-
-    if (animateTitle && window.gsap && !REDUCED_MOTION && trackDisplayTitle) {
-      window.gsap.fromTo(
-        trackDisplayTitle,
-        { yPercent: 100, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.65, ease: "power3.out" }
-      );
-    }
-
-    if (trackDisplayTitle) trackDisplayTitle.textContent = t.title;
-    if (trackSubtitle) trackSubtitle.textContent = t.subtitle;
-    if (trackCredit) trackCredit.textContent = t.credit;
-    if (linkSpotify) linkSpotify.href = t.spotify;
-    if (linkApple) linkApple.href = t.apple;
-    if (linkYoutube) linkYoutube.href = t.youtube;
-
-    // Update circular chapter discs & right-edge index
-    chapterDiscsBar?.querySelectorAll(".chapter-disc").forEach((btn, i) => {
-      const active = i === idx;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
-    trackIndexRail?.querySelectorAll("button").forEach((btn, i) => {
-      btn.classList.toggle("is-active", i === idx);
-    });
-
-    if (audio && audio.getAttribute("data-src") !== t.audio) {
-      audio.setAttribute("data-src", t.audio);
-      audio.src = t.audio;
-      if (stageRingFill) stageRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
-      if (stagePlayTime) stagePlayTime.textContent = "0:00 / 0:30";
-    }
-  }
-
-  function playTrack(idx, toggleIfSame = false) {
-    const same = idx === activeTrackIdx;
-    if (same && toggleIfSame && isPlaying) {
-      pauseAudio();
+  function ensureAnalyser() {
+    if (audioCtx) {
+      if (audioCtx.state === "suspended") audioCtx.resume();
       return;
     }
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    try {
+      audioCtx = new Ctx();
+      const src = audioCtx.createMediaElementSource(audio);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 1024;
+      analyser.smoothingTimeConstant = 0.82;
+      src.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+    } catch (_) {
+      analyser = null;
+    }
+  }
 
-    applyTrackTheme(idx, !same);
+  function formatTime(sec) {
+    if (!isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
 
-    if (window.NivodStage) {
-      window.NivodStage.connectAudioElement(audio);
-      window.NivodStage.resumeAudio();
+  function updatePlayingUI() {
+    const playing = !audio.paused && !audio.ended;
+    const isRahasin = activeTrackIdx === 0;
+    const track = TRACKS[activeTrackIdx];
+
+    navAudioPill.classList.toggle("is-playing", playing);
+    navAudioLabel.textContent = playing ? track.title : "Listen";
+
+    heroCapsule.classList.toggle("is-playing", playing && isRahasin);
+    heroPlayBtn.classList.toggle("is-playing", playing && isRahasin);
+
+    releasePlayBtn.classList.toggle("is-playing", playing && isRahasin);
+    releasePlayText.textContent = playing && isRahasin ? "Pause Preview" : "Play 30s Preview";
+
+    discPlayBtn.classList.toggle("is-playing", playing);
+    discPlayLabel.textContent = playing ? "Pause" : "Play Preview";
+  }
+
+  function selectTrack(idx, autoplay = false) {
+    activeTrackIdx = idx;
+    const t = TRACKS[idx];
+
+    activeTrackCover.src = t.cover;
+    activeTrackCover.alt = t.title + " single artwork";
+    activeTrackNum.textContent = t.num + " / 08 · " + t.year;
+    activeTrackTitle.textContent = t.title;
+    activeTrackSubtitle.textContent = t.subtitle;
+    activeTrackCredit.textContent = t.credit;
+    activeSpotify.href = t.spotify;
+    activeApple.href = t.apple;
+    activeYoutube.href = t.youtube;
+
+    document.querySelectorAll(".track-row-btn").forEach((btn, i) => {
+      btn.classList.toggle("is-active", i === idx);
+      btn.setAttribute("aria-current", i === idx ? "true" : "false");
+    });
+
+    if (window.__STAGE3D__) {
+      window.__STAGE3D__.setAccentColor(t.accent, idx === 0 ? 0.14 : 0.34);
     }
 
-    const playPromise = audio.play();
-    if (playPromise && typeof playPromise.then === "function") {
-      playPromise
-        .then(() => {
-          isPlaying = true;
-          syncPlayUI();
-        })
-        .catch(() => {
-          isPlaying = false;
-          syncPlayUI();
-        });
+    if (autoplay) {
+      const srcNeedsUpdate = !audio.src || !audio.src.endsWith(t.audio);
+      if (srcNeedsUpdate) {
+        audio.src = t.audio;
+        audio.load();
+      }
+    }
+
+    if (autoplay) {
+      ensureAnalyser();
+      audio.play().catch(() => {});
+    }
+    updatePlayingUI();
+  }
+
+  function toggleTrack(idx) {
+    if (activeTrackIdx === idx && !audio.paused) {
+      audio.pause();
+      updatePlayingUI();
     } else {
-      isPlaying = true;
-      syncPlayUI();
+      selectTrack(idx, true);
     }
   }
 
-  function pauseAudio() {
-    if (audio) audio.pause();
-    isPlaying = false;
-    syncPlayUI();
-  }
+  // Render Discography list
+  TRACKS.forEach((t, i) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "track-row-btn" + (i === 0 ? " is-active" : "");
+    btn.innerHTML =
+      '<span class="track-row-num">' + t.num + "</span>" +
+      '<span class="track-row-title">' + t.title + "</span>" +
+      '<span class="track-row-year">' + t.year + "</span>";
+    btn.addEventListener("click", () => selectTrack(i, true));
+    li.appendChild(btn);
+    trackListEl.appendChild(li);
+  });
 
-  // Build 8 KLEOS Circular Chapter Discs + Right-Edge Index
-  function buildTrackSelectors() {
-    if (!chapterDiscsBar || !trackIndexRail) return;
-    TRACKS.forEach((t, i) => {
-      const disc = document.createElement("button");
-      disc.type = "button";
-      disc.className = "chapter-disc" + (i === 0 ? " is-active" : "");
-      disc.setAttribute("role", "tab");
-      disc.setAttribute("aria-selected", String(i === 0));
-      disc.setAttribute("aria-label", `Select ${t.title} (${t.year})`);
-      disc.title = `${t.num} · ${t.title} (${t.year})`;
-      disc.innerHTML = `<img src="${t.cover}" alt="${t.title} cover" width="48" height="48" loading="lazy">`;
-      disc.addEventListener("click", () => {
-        if (isPlaying) {
-          playTrack(i, false);
-        } else {
-          applyTrackTheme(i, true);
-        }
-      });
-      chapterDiscsBar.appendChild(disc);
+  heroPlayBtn.addEventListener("click", () => toggleTrack(0));
+  releasePlayBtn.addEventListener("click", () => toggleTrack(0));
+  discPlayBtn.addEventListener("click", () => toggleTrack(activeTrackIdx));
+  navAudioPill.addEventListener("click", () => toggleTrack(activeTrackIdx));
 
-      const li = document.createElement("li");
-      const idxBtn = document.createElement("button");
-      idxBtn.type = "button";
-      idxBtn.textContent = t.num;
-      idxBtn.className = i === 0 ? "is-active" : "";
-      idxBtn.setAttribute("aria-label", `Track ${t.num}: ${t.title}`);
-      idxBtn.addEventListener("click", () => {
-        if (isPlaying) {
-          playTrack(i, false);
-        } else {
-          applyTrackTheme(i, true);
-        }
-      });
-      li.appendChild(idxBtn);
-      trackIndexRail.appendChild(li);
-    });
-  }
-
-  // Audio events
-  if (audio) {
-    audio.addEventListener("timeupdate", () => {
-      const dur = audio.duration || 30;
-      const pct = Math.min(1, audio.currentTime / dur);
-      if (stageRingFill) {
-        stageRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - pct));
+  function bindSeek(railEl, onlyRahasin = false) {
+    railEl.addEventListener("click", (e) => {
+      if (onlyRahasin && activeTrackIdx !== 0) {
+        selectTrack(0, true);
+        return;
       }
-      if (stagePlayTime) {
-        stagePlayTime.textContent = `${formatTime(audio.currentTime)} / ${formatTime(dur)}`;
-      }
-    });
-    audio.addEventListener("ended", () => {
-      const next = (activeTrackIdx + 1) % TRACKS.length;
-      playTrack(next, false);
+      if (!audio.duration) return;
+      const rect = railEl.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
     });
   }
+  bindSeek(releaseProgressRail, true);
+  bindSeek(discProgressRail, false);
 
-  heroPlayBtn?.addEventListener("click", () => playTrack(0, true));
-  stagePlayBtn?.addEventListener("click", () => playTrack(activeTrackIdx, true));
-  navAudioPill?.addEventListener("click", () => playTrack(activeTrackIdx, true));
+  audio.addEventListener("play", updatePlayingUI);
+  audio.addEventListener("pause", updatePlayingUI);
+  audio.addEventListener("ended", updatePlayingUI);
+  audio.addEventListener("timeupdate", () => {
+    const dur = audio.duration || 30;
+    const pct = Math.min(100, (audio.currentTime / dur) * 100);
+    const label = formatTime(audio.currentTime) + " / " + formatTime(dur);
 
-  // --------------------------------------------------------------------------
-  // DARKROOM CINEMA VIDEO MODAL (pauses audio automatically)
-  // --------------------------------------------------------------------------
+    discProgressFill.style.width = pct + "%";
+    discProgressRail.setAttribute("aria-valuenow", String(Math.round(pct)));
+    discTime.textContent = label;
+
+    if (activeTrackIdx === 0) {
+      releaseProgressFill.style.width = pct + "%";
+      releaseProgressRail.setAttribute("aria-valuenow", String(Math.round(pct)));
+      releaseTime.textContent = label;
+    }
+  });
+
+  // Audio analyser loop feeding Stage 3D
+  function audioTick() {
+    requestAnimationFrame(audioTick);
+    if (!window.__STAGE3D__) return;
+    if (analyser && freqData && !audio.paused) {
+      analyser.getByteFrequencyData(freqData);
+      let bass = 0, mid = 0, vocal = 0;
+      for (let i = 1; i < 12; i++) bass += freqData[i];
+      for (let i = 12; i < 48; i++) mid += freqData[i];
+      for (let i = 48; i < 140; i++) vocal += freqData[i];
+      window.__STAGE3D__.setAudioLevels(
+        bass / (11 * 255),
+        mid / (36 * 255),
+        vocal / (92 * 255)
+      );
+    } else {
+      window.__STAGE3D__.setAudioLevels(0, 0, 0);
+    }
+  }
+  audioTick();
+
+  // =========================================================================
+  // 4. DARKROOM FILMS SCREENING ROOM + YOUTUBE MODAL
+  // =========================================================================
+  const filmIndexEl = document.getElementById("filmIndex");
+  const screeningThumb = document.getElementById("screeningThumb");
+  const screeningNum = document.getElementById("screeningNum");
+  const screeningTitle = document.getElementById("screeningTitle");
+  const screeningMeta = document.getElementById("screeningMeta");
+  const screeningYoutubeLink = document.getElementById("screeningYoutubeLink");
+  const screeningPlayBtn = document.getElementById("screeningPlayBtn");
+
   const cinemaModal = document.getElementById("cinemaModal");
   const cinemaBackdrop = document.getElementById("cinemaBackdrop");
   const cinemaCloseBtn = document.getElementById("cinemaCloseBtn");
   const cinemaModalTitle = document.getElementById("cinemaModalTitle");
   const cinemaStage = document.getElementById("cinemaStage");
 
-  function openCinemaModal(ytId, title) {
-    pauseAudio();
-    if (!cinemaModal || !cinemaStage) return;
-    if (cinemaModalTitle) cinemaModalTitle.textContent = title || "Screening";
-    cinemaStage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0" title="${(title || "Video").replace(/"/g, "&quot;")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  let activeFilmIdx = 0;
+
+  function selectFilm(idx) {
+    activeFilmIdx = idx;
+    const f = FILMS[idx];
+    screeningThumb.src = f.thumb;
+    screeningThumb.alt = f.alt;
+    screeningNum.textContent = "FILM " + f.num + " / 04";
+    screeningTitle.textContent = f.title;
+    screeningMeta.textContent = f.meta;
+    screeningYoutubeLink.href = f.url;
+
+    document.querySelectorAll(".film-row-btn").forEach((btn, i) => {
+      btn.classList.toggle("is-active", i === idx);
+      btn.setAttribute("aria-current", i === idx ? "true" : "false");
+    });
+  }
+
+  function openFilmModal(idx) {
+    const f = FILMS[idx];
+    if (!audio.paused) audio.pause();
+    cinemaModalTitle.textContent = f.title + " · " + f.subtitle;
+    cinemaStage.innerHTML =
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + f.videoId + '?autoplay=1&rel=0" ' +
+      'title="' + f.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
     cinemaModal.classList.add("is-open");
     cinemaModal.setAttribute("aria-hidden", "false");
   }
 
-  function closeCinemaModal() {
-    if (!cinemaModal || !cinemaStage) return;
+  function closeFilmModal() {
     cinemaModal.classList.remove("is-open");
     cinemaModal.setAttribute("aria-hidden", "true");
     cinemaStage.innerHTML = "";
   }
 
-  // --------------------------------------------------------------------------
-  // SCENE 03 — DARKROOM SCREENING ROOM (Official YouTube Thumbnails)
-  // --------------------------------------------------------------------------
-  const FILMS = [
-    {
-      num: "01",
-      yt: "KB5rYmqE53E",
-      title: "Rahasin",
-      modalTitle: "Rahasin — Official Music Video (2026)",
-      sub: "Official Music Video · Sydney · 2026",
-      thumb: "assets/films/film-01-rahasin.webp",
-      colorA: "#f0c478",
-      colorB: "#b8333a",
-      bg: "#0d0608"
-    },
-    {
-      num: "02",
-      yt: "w7o6GO8lY5U",
-      title: "Male Ruwata",
-      modalTitle: "Male Ruwata — Live Duet with T.M. Jayarathne",
-      sub: "Live Concert Duet with T.M. Jayarathne",
-      thumb: "assets/films/film-02-tm-jayarathne.webp",
-      colorA: "#f4cf82",
-      colorB: "#b56c2b",
-      bg: "#0e0906"
-    },
-    {
-      num: "03",
-      yt: "IKG-8HVWmcw",
-      title: "SAFAL Awards",
-      modalTitle: "SAFAL Festival Awards — Live in Sydney (2025)",
-      sub: "Live Festival Stage · Sydney · 2025",
-      thumb: "assets/films/film-03-safal-2025.webp",
-      colorA: "#a9cef8",
-      colorB: "#2d5ea6",
-      bg: "#060911"
-    },
-    {
-      num: "04",
-      yt: "gRQ2UXuQ4r0",
-      title: "Mage Ahasema Paya",
-      modalTitle: "Mage Ahasema Paya — ft. Falan Andrea (2018)",
-      sub: "Original Duet ft. Falan Andrea · 2018",
-      thumb: "assets/films/film-04-mage-ahasema.webp",
-      colorA: "#9de3d2",
-      colorB: "#2b6c8c",
-      bg: "#060b10"
+  FILMS.forEach((f, i) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "film-row-btn" + (i === 0 ? " is-active" : "");
+    btn.innerHTML =
+      '<span class="film-row-num">' + f.num + "</span>" +
+      '<span class="film-row-copy">' +
+        '<span class="film-row-title">' + f.title + "</span>" +
+        '<span class="film-row-sub">' + f.subtitle + "</span>" +
+      "</span>" +
+      '<span class="film-row-year">' + f.year + "</span>";
+    btn.addEventListener("mouseenter", () => selectFilm(i));
+    btn.addEventListener("focus", () => selectFilm(i));
+    btn.addEventListener("click", () => selectFilm(i));
+    li.appendChild(btn);
+    filmIndexEl.appendChild(li);
+  });
+
+  screeningPlayBtn.addEventListener("click", () => openFilmModal(activeFilmIdx));
+  cinemaBackdrop.addEventListener("click", closeFilmModal);
+  cinemaCloseBtn.addEventListener("click", closeFilmModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && cinemaModal.classList.contains("is-open")) {
+      closeFilmModal();
     }
-  ];
+  });
 
-  let activeFilmIdx = 0;
-  const monitorThumb = document.getElementById("monitorThumb");
-  const monitorCounter = document.getElementById("monitorCounter");
-  const monitorTitle = document.getElementById("monitorTitle");
-  const monitorSub = document.getElementById("monitorSub");
-  const monitorPlayTrigger = document.getElementById("monitorPlayTrigger");
-  const monitorWatchBtn = document.getElementById("monitorWatchBtn");
-  const filmItems = document.querySelectorAll(".film-index-item");
-  const filmRowBtns = document.querySelectorAll(".film-row-btn");
+  // =========================================================================
+  // 5. LENIS + GSAP SCROLLTRIGGER + CHAPTER SPINE
+  // =========================================================================
+  const scenes = Array.from(document.querySelectorAll(".scene"));
+  const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
+  const spineCounter = document.getElementById("spineCounter");
+  const spineFill = document.getElementById("spineFill");
+  const spineName = document.getElementById("spineName");
 
-  function selectFilm(idx, applyStageTint = true) {
-    const f = FILMS[idx];
-    if (!f) return;
-    const changed = idx !== activeFilmIdx;
-    activeFilmIdx = idx;
-
-    filmItems.forEach((li, i) => li.classList.toggle("is-active", i === idx));
-    filmRowBtns.forEach((btn, i) => btn.setAttribute("aria-selected", String(i === idx)));
-
-    if (monitorCounter) monitorCounter.textContent = `${f.num} / 04`;
-    if (monitorTitle) monitorTitle.textContent = f.title;
-    if (monitorSub) monitorSub.textContent = f.sub;
-    if (monitorPlayTrigger) monitorPlayTrigger.setAttribute("aria-label", `Watch ${f.title} in darkroom cinema`);
-
-    if (monitorThumb && (changed || !monitorThumb.src.endsWith(f.thumb))) {
-      monitorThumb.classList.add("is-switching");
-      setTimeout(() => {
-        monitorThumb.src = f.thumb;
-        monitorThumb.alt = `${f.title} official YouTube thumbnail`;
-        monitorThumb.classList.remove("is-switching");
-      }, 110);
+  let lenis = null;
+  if (typeof window.Lenis === "function") {
+    lenis = new window.Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
     }
-
-    if (applyStageTint && window.NivodStage && window.NivodStage.setAmbientTint) {
-      window.NivodStage.setAmbientTint({ colorA: f.colorA, colorB: f.colorB, bg: f.bg });
-    }
+    requestAnimationFrame(raf);
   }
 
-  filmRowBtns.forEach((btn) => {
-    const idx = Number(btn.getAttribute("data-film-idx"));
-    btn.addEventListener("mouseenter", () => {
-      if (window.innerWidth >= 1024) selectFilm(idx, true);
-    });
-    btn.addEventListener("focus", () => selectFilm(idx, true));
-    btn.addEventListener("click", () => {
-      if (idx === activeFilmIdx) {
-        const f = FILMS[idx];
-        openCinemaModal(f.yt, f.modalTitle);
+  document.querySelectorAll("[data-nav]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const id = link.getAttribute("data-nav");
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(target, { offset: 0 });
       } else {
-        selectFilm(idx, true);
+        target.scrollIntoView({ behavior: "smooth" });
       }
     });
   });
 
-  const openActiveFilm = () => {
-    const f = FILMS[activeFilmIdx];
-    if (f) openCinemaModal(f.yt, f.modalTitle);
-  };
-  monitorPlayTrigger?.addEventListener("click", openActiveFilm);
-  monitorWatchBtn?.addEventListener("click", openActiveFilm);
-
-  cinemaBackdrop?.addEventListener("click", closeCinemaModal);
-  cinemaCloseBtn?.addEventListener("click", closeCinemaModal);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && cinemaModal?.classList.contains("is-open")) {
-      closeCinemaModal();
+  function updateScrollState() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const p = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    if (window.__STAGE3D__) {
+      window.__STAGE3D__.setScrollProgress(p);
     }
-  });
 
-  // --------------------------------------------------------------------------
-  // BOOKING FORM (4-Field Inline Confirmation)
-  // --------------------------------------------------------------------------
+    let currentIdx = 0;
+    const midY = window.innerHeight * 0.45;
+    scenes.forEach((sec, idx) => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= midY) currentIdx = idx;
+    });
+
+    const total = scenes.length;
+    spineCounter.textContent = "0" + (currentIdx + 1) + " / 0" + total;
+    spineFill.style.height = ((currentIdx + 1) / total) * 100 + "%";
+    spineName.textContent = scenes[currentIdx].getAttribute("data-label") || "";
+
+    const activeId = scenes[currentIdx].id;
+    navLinks.forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === activeId);
+    });
+  }
+
+  window.addEventListener("scroll", updateScrollState, { passive: true });
+  window.addEventListener("resize", updateScrollState);
+  updateScrollState();
+
+  if (window.gsap && window.ScrollTrigger) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    if (lenis) {
+      lenis.on("scroll", window.ScrollTrigger.update);
+    }
+
+    // Subtle hero wordmark parallax on scroll
+    window.gsap.to("#wordmarkUpper", {
+      yPercent: -14,
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#overture",
+        start: "top top",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+    window.gsap.to("#wordmarkLower", {
+      yPercent: 10,
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#overture",
+        start: "top top",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+  }
+
+  // =========================================================================
+  // 6. BOOKING FORM HANDLER
+  // =========================================================================
   const bookingForm = document.getElementById("bookingForm");
   const formStatus = document.getElementById("formStatus");
-  bookingForm?.addEventListener("submit", (e) => {
+
+  bookingForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = document.getElementById("bfName")?.value.trim();
-    const email = document.getElementById("bfEmail")?.value.trim();
-    const msg = document.getElementById("bfMessage")?.value.trim();
-    if (!name || !email || !email.includes("@") || !msg) {
-      if (formStatus) formStatus.textContent = "Please fill in your name, a valid email, and message.";
+    const name = document.getElementById("bfName").value.trim();
+    const email = document.getElementById("bfEmail").value.trim();
+    const type = document.getElementById("bfType").value;
+    const message = document.getElementById("bfMessage").value.trim();
+
+    if (!name || !email || !message) {
+      formStatus.textContent = "Please complete your name, email, and message.";
       return;
     }
-    if (formStatus) {
-      formStatus.textContent = `Thank you, ${name}. Your inquiry has been noted — direct replies go via info@nivodmenusha.com.`;
-    }
-    bookingForm.reset();
+
+    const subject = encodeURIComponent(type + " from " + name);
+    const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nInquiry: " + type + "\n\n" + message);
+    formStatus.textContent = "Opening your mail client to send to info@nivodmenusha.com.";
+    window.location.href = "mailto:info@nivodmenusha.com?subject=" + subject + "&body=" + body;
   });
 
-  // --------------------------------------------------------------------------
-  // GSAP SCROLLTRIGGER + LENIS PINNED SCENE CHOREOGRAPHY
-  // --------------------------------------------------------------------------
-  function updateSpine(sceneIdx, label, globalPct) {
-    if (spineCounter) spineCounter.textContent = `0${sceneIdx + 1} / 05`;
-    if (spineName) spineName.textContent = label;
-    if (spineFill) spineFill.style.height = `${Math.max(8, Math.min(100, globalPct * 100))}%`;
-
-    const navMap = ["", "music", "films", "story", "contact"];
-    document.querySelectorAll(".top-nav a").forEach((a) => {
-      a.classList.toggle("is-active", a.getAttribute("data-nav") === navMap[sceneIdx]);
-    });
-  }
-
-  function initMotion() {
-    let lenis = null;
-    if (window.Lenis && !REDUCED_MOTION) {
-      lenis = new window.Lenis({
-        duration: 1.15,
-        easing: (x) => Math.min(1, 1.001 - Math.pow(2, -10 * x)),
-        smoothWheel: true
-      });
-      if (window.gsap && window.ScrollTrigger) {
-        lenis.on("scroll", window.ScrollTrigger.update);
-        window.gsap.ticker.add((time) => lenis.raf(time * 1000));
-        window.gsap.ticker.lagSmoothing(0);
-      } else {
-        const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
-        requestAnimationFrame(raf);
-      }
-    }
-
-    // Smooth anchor navigation
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener("click", (e) => {
-        const target = document.querySelector(anchor.getAttribute("href"));
-        if (!target) return;
-        e.preventDefault();
-        if (lenis) {
-          lenis.scrollTo(target, { offset: 0, duration: 1.2 });
-        } else {
-          target.scrollIntoView({ behavior: "smooth" });
-        }
-      });
-    });
-
-    if (!window.gsap || !window.ScrollTrigger) return;
-    window.gsap.registerPlugin(window.ScrollTrigger);
-
-    // Entrance reveal on Overture wordmark
-    if (!REDUCED_MOTION) {
-      window.gsap.from("#wordmarkBack", { y: 36, opacity: 0, duration: 1.1, ease: "power3.out" });
-      window.gsap.from("#wordmarkFront", { y: 28, opacity: 0, duration: 1.1, delay: 0.14, ease: "power3.out" });
-      window.gsap.from("#overtureSub", { y: 16, opacity: 0, duration: 0.9, delay: 0.28, ease: "power3.out" });
-    }
-
-    const desktop = window.innerWidth >= 900;
-
-    // Scene 01 — Overture Pinned Cinema Push-In + Circular Iris Aperture Transition
-    window.ScrollTrigger.create({
-      trigger: "#overture",
-      start: "top top",
-      end: desktop ? "+=75%" : "+=35%",
-      pin: desktop && !REDUCED_MOTION,
-      scrub: true,
-      onUpdate: (self) => {
-        const p = self.progress;
-        if (window.NivodStage) window.NivodStage.setScrollState(0, p);
-        updateSpine(0, "Overture", p * 0.2);
-
-        // Wordmark Z-split on scroll
-        if (!REDUCED_MOTION) {
-          window.gsap.set("#wordmarkBack", { y: -p * 48, opacity: Math.max(0.05, 1 - p * 1.1) });
-          window.gsap.set("#wordmarkFront", { y: -p * 26, opacity: Math.max(0, 1 - p * 1.25) });
-          // Circular spotlight iris pulse at end of Overture
-          if (irisVeil) {
-            const irisPeak = Math.sin(Math.max(0, (p - 0.58) / 0.42) * Math.PI);
-            irisVeil.style.opacity = String((irisPeak * 0.65).toFixed(3));
-            irisVeil.style.transform = `scale(${(1.8 - irisPeak * 0.92).toFixed(3)})`;
-          }
-        }
-      },
-      onLeave: () => {
-        if (irisVeil) irisVeil.style.opacity = "0";
-      }
-    });
-
-    // Scene 02 — KLEOS Color-Morphing Listening Stage (Pinned on Desktop)
-    window.ScrollTrigger.create({
-      trigger: "#music",
-      start: "top top",
-      end: desktop ? "+=85%" : "bottom center",
-      pin: desktop && !REDUCED_MOTION,
-      scrub: true,
-      onEnter: () => applyTrackTheme(activeTrackIdx, false),
-      onEnterBack: () => applyTrackTheme(activeTrackIdx, false),
-      onUpdate: (self) => {
-        if (window.NivodStage) window.NivodStage.setScrollState(1, self.progress);
-        updateSpine(1, "Listening Stage", 0.2 + self.progress * 0.22);
-      }
-    });
-
-    // Scene 03 — Cinematic Films Orbital Stage
-    window.ScrollTrigger.create({
-      trigger: "#films",
-      start: "top 65%",
-      end: "bottom 35%",
-      onUpdate: (self) => {
-        if (window.NivodStage) window.NivodStage.setScrollState(2, self.progress);
-        updateSpine(2, "Selected Films", 0.42 + self.progress * 0.2);
-      }
-    });
-
-    // Scene 04 — Candlelit Story & Portrait Parallax
-    window.ScrollTrigger.create({
-      trigger: "#story",
-      start: "top 65%",
-      end: "bottom 35%",
-      onUpdate: (self) => {
-        if (window.NivodStage) window.NivodStage.setScrollState(3, self.progress);
-        updateSpine(3, "Story", 0.62 + self.progress * 0.2);
-      }
-    });
-
-    if (!REDUCED_MOTION && desktop) {
-      window.gsap.fromTo(
-        "#storyPortraitPlane",
-        { y: 42 },
-        {
-          y: -36,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#story",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true
-          }
-        }
-      );
-    }
-
-    // Scene 05 — Spotlight Finale & Bookings
-    window.ScrollTrigger.create({
-      trigger: "#contact",
-      start: "top 65%",
-      end: "bottom bottom",
-      onUpdate: (self) => {
-        if (window.NivodStage) window.NivodStage.setScrollState(4, self.progress);
-        updateSpine(4, "Bookings", 0.82 + self.progress * 0.18);
-      }
-    });
-  }
-
-  // --------------------------------------------------------------------------
-  // DX8 CONTENT PROTECTION (allows form inputs while blocking right-click/save/devtools)
-  // --------------------------------------------------------------------------
-  function initContentProtection() {
-    const isEditable = (el) => {
-      if (!el) return false;
-      const tag = el.tagName;
-      return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
-    };
-
-    document.addEventListener("contextmenu", (e) => {
-      if (!isEditable(e.target)) e.preventDefault();
-    });
-
-    document.addEventListener("dragstart", (e) => {
-      if (!isEditable(e.target)) e.preventDefault();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      const k = (e.key || "").toLowerCase();
-      if (e.key === "F12") {
-        e.preventDefault();
-        return;
-      }
-      if ((e.ctrlKey || e.metaKey) && (k === "s" || k === "u")) {
-        e.preventDefault();
-        return;
-      }
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === "i" || k === "j" || k === "c")) {
-        e.preventDefault();
-      }
-    });
-  }
-
-  // Expose helper for QA verification (allows switching tracks cleanly in automated tests)
-  window.NivodApp = {
-    selectTrack: (idx) => applyTrackTheme(idx, true),
-    playTrack: (idx) => playTrack(idx, false),
-    pauseAudio,
-    selectFilm: (idx) => selectFilm(idx, true),
-    tracks: TRACKS,
-    films: FILMS
-  };
-
-  // Boot
-  buildTrackSelectors();
-  applyTrackTheme(0, false);
-  initContentProtection();
-  window.addEventListener("load", () => {
-    // Wait a tick for ES module stage3d.js to register window.NivodStage
-    setTimeout(() => {
-      applyTrackTheme(0, false);
-      initMotion();
-    }, 80);
-  });
+  // Initialize default track & film
+  selectTrack(0, false);
+  selectFilm(0);
 })();

@@ -177,12 +177,12 @@
     </section>
 
     <!-- ============================================================
-         SCENE 03 — CINEMATIC FILMS ORBITAL STAGE (PIERCE x HORIZON)
+         SCENE 03 — THE DARKROOM SCREENING ROOM (OBSCURA x HORIZON)
          ============================================================ -->
     <section class="scene scene-films" id="films" data-scene="2" data-label="Selected Films">
       <div class="scene-inner films-inner">
         <header class="films-header">
-          <p class="scene-kicker">03 / 05 &middot; SELECTED FILMS</p>
+          <p class="scene-kicker">03 / 05 &middot; DARKROOM SCREENINGS</p>
           <h2 class="films-display-title">
             <span>LIVE</span>
             <span class="inline-pill-video" aria-hidden="true">
@@ -192,74 +192,93 @@
             </span>
             <em>&amp; Films</em>
           </h2>
-          <p class="films-lead">Official music videos and live Sydney concert screenings. Select any frame for darkroom playback.</p>
         </header>
 
-        <!-- Spatial Horizontal Arc Filmstrip (NOT a 2x2 YouTube grid) -->
-        <div class="films-orbital-track" id="filmsOrbitalTrack" role="list">
-          <article class="film-plate is-featured" role="listitem">
-            <button type="button" class="film-trigger" data-yt="KB5rYmqE53E" data-title="Rahasin — Official Music Video (2026)">
-              <div class="film-frame">
-                <img src="assets/films/film-01-rahasin.webp" alt="Rahasin official music video frame" width="1280" height="720" loading="lazy" decoding="async">
-                <span class="film-play-badge" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"></polygon></svg>
+        <div class="screening-stage" id="screeningStage">
+          <!-- Left Column: Typographic Film Index -->
+          <ol class="film-index-list" id="filmIndexList" role="tablist" aria-label="Select film screening">
+            <li class="film-index-item is-active" data-film-idx="0">
+              <button type="button" class="film-row-btn" role="tab" aria-selected="true" data-film-idx="0">
+                <span class="film-row-head">
+                  <span class="film-row-num">01 &middot; 2026</span>
+                  <span class="film-row-arrow" aria-hidden="true">&nearr;</span>
                 </span>
-              </div>
-              <div class="film-meta">
-                <span class="film-num">01 &middot; 2026</span>
-                <h3 class="film-name">Rahasin</h3>
-                <p class="film-sub">Official Music Video &middot; Sydney</p>
-              </div>
-            </button>
-          </article>
+                <span class="film-row-title">Rahasin</span>
+                <span class="film-row-sub">Official Music Video &middot; Sydney</span>
+              </button>
+            </li>
+            <li class="film-index-item" data-film-idx="1">
+              <button type="button" class="film-row-btn" role="tab" aria-selected="false" data-film-idx="1">
+                <span class="film-row-head">
+                  <span class="film-row-num">02 &middot; LIVE</span>
+                  <span class="film-row-arrow" aria-hidden="true">&nearr;</span>
+                </span>
+                <span class="film-row-title">Male Ruwata</span>
+                <span class="film-row-sub">Live Concert Duet with T.M. Jayarathne</span>
+              </button>
+            </li>
+            <li class="film-index-item" data-film-idx="2">
+              <button type="button" class="film-row-btn" role="tab" aria-selected="false" data-film-idx="2">
+                <span class="film-row-head">
+                  <span class="film-row-num">03 &middot; 2025</span>
+                  <span class="film-row-arrow" aria-hidden="true">&nearr;</span>
+                </span>
+                <span class="film-row-title">SAFAL Awards</span>
+                <span class="film-row-sub">Live Festival Stage &middot; Sydney</span>
+              </button>
+            </li>
+            <li class="film-index-item" data-film-idx="3">
+              <button type="button" class="film-row-btn" role="tab" aria-selected="false" data-film-idx="3">
+                <span class="film-row-head">
+                  <span class="film-row-num">04 &middot; 2018</span>
+                  <span class="film-row-arrow" aria-hidden="true">&nearr;</span>
+                </span>
+                <span class="film-row-title">Mage Ahasema Paya</span>
+                <span class="film-row-sub">Original Duet ft. Falan Andrea</span>
+              </button>
+            </li>
+          </ol>
 
-          <article class="film-plate" role="listitem">
-            <button type="button" class="film-trigger" data-yt="w7o6GO8lY5U" data-title="Male Ruwata — Live with T.M. Jayarathne">
-              <div class="film-frame">
-                <img src="assets/films/film-02-tm-jayarathne.webp" alt="Live concert performance with T.M. Jayarathne" width="1280" height="720" loading="lazy" decoding="async">
-                <span class="film-play-badge" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"></polygon></svg>
-                </span>
+          <!-- Right Column: Single Focal 16:9 Cinema Screening Monitor -->
+          <div class="screening-monitor-wrap">
+            <div class="screening-bezel">
+              <div class="monitor-hud-bar">
+                <span class="monitor-hud-left"><i class="rec-dot" aria-hidden="true"></i>SCREENING &middot; 16:9 &middot; HD</span>
+                <span class="monitor-hud-right" id="monitorCounter">01 / 04</span>
               </div>
-              <div class="film-meta">
-                <span class="film-num">02 &middot; LIVE</span>
-                <h3 class="film-name">Male Ruwata</h3>
-                <p class="film-sub">Live Duet with T.M. Jayarathne</p>
-              </div>
-            </button>
-          </article>
 
-          <article class="film-plate" role="listitem">
-            <button type="button" class="film-trigger" data-yt="IKG-8HVWmcw" data-title="SAFAL Festival Awards — Live in Sydney">
-              <div class="film-frame">
-                <img src="assets/films/film-03-safal-2025.webp" alt="Nivod Menusha performing live at SAFAL Festival Awards in Sydney" width="1280" height="720" loading="lazy" decoding="async">
-                <span class="film-play-badge" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"></polygon></svg>
-                </span>
-              </div>
-              <div class="film-meta">
-                <span class="film-num">03 &middot; 2025</span>
-                <h3 class="film-name">SAFAL Awards</h3>
-                <p class="film-sub">Live Concert Stage &middot; Sydney</p>
-              </div>
-            </button>
-          </article>
+              <button type="button" class="monitor-aperture" id="monitorPlayTrigger" aria-label="Watch Rahasin in darkroom cinema">
+                <span class="vf-tick vf-tl" aria-hidden="true"></span>
+                <span class="vf-tick vf-tr" aria-hidden="true"></span>
+                <span class="vf-tick vf-bl" aria-hidden="true"></span>
+                <span class="vf-tick vf-br" aria-hidden="true"></span>
 
-          <article class="film-plate" role="listitem">
-            <button type="button" class="film-trigger" data-yt="gRQ2UXuQ4r0" data-title="Mage Ahasema Paya — ft. Falan Andrea (2018)">
-              <div class="film-frame">
-                <img src="assets/films/film-04-mage-ahasema.webp" alt="Mage Ahasema Paya duet with Falan Andrea" width="1280" height="720" loading="lazy" decoding="async">
-                <span class="film-play-badge" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"></polygon></svg>
+                <img
+                  src="assets/films/film-01-rahasin.webp"
+                  alt="Rahasin official YouTube thumbnail"
+                  class="monitor-thumb"
+                  id="monitorThumb"
+                  width="1280"
+                  height="720"
+                  decoding="async"
+                >
+
+                <span class="monitor-vignette" aria-hidden="true"></span>
+
+                <span class="monitor-play-circle" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"></polygon></svg>
                 </span>
+              </button>
+
+              <div class="monitor-caption-bar">
+                <div class="monitor-caption-text">
+                  <span class="monitor-title" id="monitorTitle">Rahasin</span>
+                  <span class="monitor-sub" id="monitorSub">Official Music Video &middot; Sydney &middot; 2026</span>
+                </div>
+                <button type="button" class="monitor-watch-btn" id="monitorWatchBtn">Watch Film &nearr;</button>
               </div>
-              <div class="film-meta">
-                <span class="film-num">04 &middot; 2018</span>
-                <h3 class="film-name">Mage Ahasema Paya</h3>
-                <p class="film-sub">Original Duet ft. Falan Andrea</p>
-              </div>
-            </button>
-          </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>

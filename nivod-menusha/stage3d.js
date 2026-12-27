@@ -835,6 +835,11 @@ function initStage() {
       if (coverUrl) loadLabelTexture(coverUrl);
       state.trackFlipImpulse = 1.0;
     },
+    setAmbientTint({ colorA, colorB, bg }) {
+      if (colorA) state.targetColorA.set(colorA);
+      if (colorB) state.targetColorB.set(colorB);
+      if (bg) state.targetBg.set(bg);
+    },
     setPlaying(isPlaying) {
       state.playing = Boolean(isPlaying);
     },

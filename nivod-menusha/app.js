@@ -358,13 +358,116 @@
     cinemaStage.innerHTML = "";
   }
 
-  document.querySelectorAll(".film-trigger").forEach((btn) => {
+  // --------------------------------------------------------------------------
+  // SCENE 03 — DARKROOM SCREENING ROOM (Official YouTube Thumbnails)
+  // --------------------------------------------------------------------------
+  const FILMS = [
+    {
+      num: "01",
+      yt: "KB5rYmqE53E",
+      title: "Rahasin",
+      modalTitle: "Rahasin — Official Music Video (2026)",
+      sub: "Official Music Video · Sydney · 2026",
+      thumb: "assets/films/film-01-rahasin.webp",
+      colorA: "#f0c478",
+      colorB: "#b8333a",
+      bg: "#0d0608"
+    },
+    {
+      num: "02",
+      yt: "w7o6GO8lY5U",
+      title: "Male Ruwata",
+      modalTitle: "Male Ruwata — Live Duet with T.M. Jayarathne",
+      sub: "Live Concert Duet with T.M. Jayarathne",
+      thumb: "assets/films/film-02-tm-jayarathne.webp",
+      colorA: "#f4cf82",
+      colorB: "#b56c2b",
+      bg: "#0e0906"
+    },
+    {
+      num: "03",
+      yt: "IKG-8HVWmcw",
+      title: "SAFAL Awards",
+      modalTitle: "SAFAL Festival Awards — Live in Sydney (2025)",
+      sub: "Live Festival Stage · Sydney · 2025",
+      thumb: "assets/films/film-03-safal-2025.webp",
+      colorA: "#a9cef8",
+      colorB: "#2d5ea6",
+      bg: "#060911"
+    },
+    {
+      num: "04",
+      yt: "gRQ2UXuQ4r0",
+      title: "Mage Ahasema Paya",
+      modalTitle: "Mage Ahasema Paya — ft. Falan Andrea (2018)",
+      sub: "Original Duet ft. Falan Andrea · 2018",
+      thumb: "assets/films/film-04-mage-ahasema.webp",
+      colorA: "#9de3d2",
+      colorB: "#2b6c8c",
+      bg: "#060b10"
+    }
+  ];
+
+  let activeFilmIdx = 0;
+  const monitorThumb = document.getElementById("monitorThumb");
+  const monitorCounter = document.getElementById("monitorCounter");
+  const monitorTitle = document.getElementById("monitorTitle");
+  const monitorSub = document.getElementById("monitorSub");
+  const monitorPlayTrigger = document.getElementById("monitorPlayTrigger");
+  const monitorWatchBtn = document.getElementById("monitorWatchBtn");
+  const filmItems = document.querySelectorAll(".film-index-item");
+  const filmRowBtns = document.querySelectorAll(".film-row-btn");
+
+  function selectFilm(idx, applyStageTint = true) {
+    const f = FILMS[idx];
+    if (!f) return;
+    const changed = idx !== activeFilmIdx;
+    activeFilmIdx = idx;
+
+    filmItems.forEach((li, i) => li.classList.toggle("is-active", i === idx));
+    filmRowBtns.forEach((btn, i) => btn.setAttribute("aria-selected", String(i === idx)));
+
+    if (monitorCounter) monitorCounter.textContent = `${f.num} / 04`;
+    if (monitorTitle) monitorTitle.textContent = f.title;
+    if (monitorSub) monitorSub.textContent = f.sub;
+    if (monitorPlayTrigger) monitorPlayTrigger.setAttribute("aria-label", `Watch ${f.title} in darkroom cinema`);
+
+    if (monitorThumb && (changed || !monitorThumb.src.endsWith(f.thumb))) {
+      monitorThumb.classList.add("is-switching");
+      setTimeout(() => {
+        monitorThumb.src = f.thumb;
+        monitorThumb.alt = `${f.title} official YouTube thumbnail`;
+        monitorThumb.classList.remove("is-switching");
+      }, 110);
+    }
+
+    if (applyStageTint && window.NivodStage && window.NivodStage.setAmbientTint) {
+      window.NivodStage.setAmbientTint({ colorA: f.colorA, colorB: f.colorB, bg: f.bg });
+    }
+  }
+
+  filmRowBtns.forEach((btn) => {
+    const idx = Number(btn.getAttribute("data-film-idx"));
+    btn.addEventListener("mouseenter", () => {
+      if (window.innerWidth >= 1024) selectFilm(idx, true);
+    });
+    btn.addEventListener("focus", () => selectFilm(idx, true));
     btn.addEventListener("click", () => {
-      const ytId = btn.getAttribute("data-yt");
-      const title = btn.getAttribute("data-title");
-      if (ytId) openCinemaModal(ytId, title);
+      if (idx === activeFilmIdx) {
+        const f = FILMS[idx];
+        openCinemaModal(f.yt, f.modalTitle);
+      } else {
+        selectFilm(idx, true);
+      }
     });
   });
+
+  const openActiveFilm = () => {
+    const f = FILMS[activeFilmIdx];
+    if (f) openCinemaModal(f.yt, f.modalTitle);
+  };
+  monitorPlayTrigger?.addEventListener("click", openActiveFilm);
+  monitorWatchBtn?.addEventListener("click", openActiveFilm);
 
   cinemaBackdrop?.addEventListener("click", closeCinemaModal);
   cinemaCloseBtn?.addEventListener("click", closeCinemaModal);
@@ -586,7 +689,9 @@
     selectTrack: (idx) => applyTrackTheme(idx, true),
     playTrack: (idx) => playTrack(idx, false),
     pauseAudio,
-    tracks: TRACKS
+    selectFilm: (idx) => selectFilm(idx, true),
+    tracks: TRACKS,
+    films: FILMS
   };
 
   // Boot
